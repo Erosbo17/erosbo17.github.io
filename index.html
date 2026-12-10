@@ -283,12 +283,45 @@ body.fs-dark #stage{background:#24272d}
 #pageHead .ph-r{display:block;flex:none}
 @media (max-width:600px){#pageHead .ph-r{font-size:9.5px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}}
 @media (max-width:430px){header .brand{display:none}}
+.qadd{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.qadd .qdd{flex:1 1 30%;min-width:0;padding:0 8px;font-size:13px;white-space:nowrap}
+.qadd .car{opacity:.6;font-size:11px}
+.lgrp{font-size:11px;font-weight:700;color:var(--muted);margin:8px 0 4px}
+.btn.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg3{display:flex}.seg3 button{flex:1}
+#dCtl select{font:inherit;font-size:12.5px;min-height:36px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:inherit;padding:0 6px;max-width:100%}
+#defList8.fedit .frm{display:flex;gap:4px;align-items:center;margin:0 0 6px}
+#defList8.fedit .frm>.btn:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ddMenu{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.18)}
+#ddMenu[hidden]{display:none}
+#ddMenu .ddbox{position:absolute;background:var(--panel);color:inherit;border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:min(78vh,720px);overflow:hidden}
+#ddMenu .ddbox.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;border-radius:16px 16px 0 0;max-height:86vh;padding-bottom:env(safe-area-inset-bottom)}
+.ddhead,.ddprev,.ddfoot{flex:none}
+.ddhead{display:flex;gap:8px;align-items:center;padding:10px 10px 8px 14px;border-bottom:1px solid var(--border)}
+.ddhead b{font-size:15px;white-space:nowrap}.ddhead input{flex:1;min-width:0;min-height:38px}
+.ddprev{padding:8px 12px;border-bottom:1px solid var(--border);min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.ddprev .pvsvg svg,#libPrev .pvsvg svg{width:100%;height:140px;display:block;background:#fff;border-radius:8px;border:1px solid var(--border)}
+.pvcap{font-size:12px;margin-top:4px;color:var(--muted)}
+.ddlist{overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 8px 8px;flex:1;min-height:120px}
+.ddgrp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--muted);margin:10px 6px 4px}
+.dditem{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:600;padding:10px 10px;min-height:44px;border-radius:9px;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.dditem small{font-weight:500;color:var(--muted);font-size:11.5px}
+.dditem:hover,.dditem.hl{background:var(--accent2);color:var(--accentT)}
+.ddfoot{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--border)}.ddfoot .btn{flex:1}
+#libPrev{position:sticky;top:0;z-index:2;background:var(--panel);padding:6px 0;border-bottom:1px solid var(--border)}
+.litem{display:flex;gap:4px;align-items:center;margin:0 0 6px;-webkit-touch-callout:none}
+.litem .lname{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--border);background:var(--panel);color:inherit;font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;padding:7px 10px;min-height:44px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.litem .lname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.litem .lname small{font-weight:500;color:var(--muted);font-size:11px}
+.litem .btn.icon{min-width:36px;padding:0}
+.lmrow select{font:inherit;font-size:13px;min-height:36px;max-width:230px;border-radius:8px}
+@media (max-width:899px){.ptab{font-size:12px;padding:0 2px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v8-2026-12-05-short-link';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v9-2026-12-10-library';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -318,6 +351,7 @@ body.fs-dark #stage{background:#24272d}
       <button class="tool desk" data-act="flip" title="Flip play left/right"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>Flip</button>
       <button class="tool mob" data-act="panel" data-tab="formations"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="15" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="15" r="2"/><circle cx="12" cy="21" r="1.6"/><path d="M5 7l3 3M8 7l-3 3M16 6l3 3M19 6l-3 3"/></svg>Forms</button>
       <button class="tool mob" data-act="panel" data-tab="routes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 9 6 3M12 9l6-6M12 14l6-2"/></svg>Routes</button>
+      <button class="tool mob" data-act="panel" data-tab="library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Library</button>
       <button class="tool mob" data-act="panel" data-tab="book"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Book</button>
       <button class="tool mob" data-act="panel" data-tab="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
     </nav>
@@ -363,15 +397,18 @@ body.fs-dark #stage{background:#24272d}
       <div class="ptabs">
         <button class="ptab" data-act="panel" data-tab="formations">Formations</button>
         <button class="ptab" data-act="panel" data-tab="routes">Routes</button>
+        <button class="ptab" data-act="panel" data-tab="library">Library</button>
         <button class="ptab" data-act="panel" data-tab="book">Playbook</button>
         <button class="ptab" data-act="panel" data-tab="more">More</button>
       </div>
       <div class="pbody">
         <section class="tab" data-tab="formations">
-          <h3>Offense <button class="fe" data-act="fedit" data-team="O">Edit buttons</button></h3><div class="grid" id="offList"></div>
-          <h3>Defense <button class="fe" data-act="fedit" data-team="D">Edit buttons</button></h3><div class="grid" id="defList"></div>
-          <h3>DL fronts <span style="text-transform:none;letter-spacing:0;font-weight:600">(snap to the O-line)</span> <button class="fe" data-act="fedit" data-team="F">Edit buttons</button></h3><div class="grid" id="frontList"></div>
-          <p class="muted"><b>Your own buttons:</b> set up players on the field (drag, rename, shape, color), then <b>Edit buttons</b> → ⤓ to save over a button or <b>+ Save field as new button</b>. Rename, reorder, delete, or reset to the defaults any time.</p>
+          <div class="qadd" id="qAdd"></div>
+          <p class="muted" style="margin:2px 0 0">Point at (or press and hold) a name to preview it · tap to draw it on this play.</p>
+          <h3>Offense <button class="fe" data-act="libOpen" data-cat="form">Edit / save</button></h3><div id="offList8"></div>
+          <h3>Defense <button class="fe" data-act="dedit">Edit buttons</button></h3><div id="dCtl"></div><div id="defList8"></div>
+          <p class="muted"><b>Defenses follow the formation:</b> every button stores alignment rules (techniques, apex, leverage on #1/#2/#3, deep landmarks) and re-sets to strength whenever the offense moves. Drag a defender to nudge him: the nudge sticks until the formation changes or you tap Realign. Tap a defender → <b>Align</b> to change his rule.</p>
+          <div hidden><div class="grid" id="offList"></div><div class="grid" id="defList"></div><div class="grid" id="frontList"></div></div>
           <p class="muted"><b>Shade the O-line:</b> tap a lineman or TE, then Inside / Head-up / Outside to fill that half of his circle (or draw the head-up line). <b>Techniques:</b> tap a defender and pick 0, Shade, 1, 2i … 9 — he snaps 1 yd off the ball and follows the line when you move it (dragging him frees him).</p>
           <h3>Adjust</h3>
           <div class="row"><button class="btn" data-act="flip">⇄ Flip L/R</button><button class="btn" data-act="clearTeam" data-team="O">Clear offense</button><button class="btn" data-act="clearTeam" data-team="D">Clear defense</button></div>
@@ -407,6 +444,15 @@ body.fs-dark #stage{background:#24272d}
           <h3>Clean up</h3>
           <div class="row"><button class="btn" data-act="clearRoutes">Clear all routes</button></div>
         </section>
+        <section class="tab" data-tab="library">
+          <div class="qadd" id="qAdd2"></div>
+          <div id="libPrev" hidden></div>
+          <div class="chips wrap" id="libCats" style="margin:10px 0 8px"></div>
+          <input type="search" id="libQ" placeholder="Search templates…" style="width:100%" autocomplete="off">
+          <div id="libList" style="margin-top:8px"></div>
+          <div class="row" style="margin-top:10px"><button class="btn primary" id="libSaveBtn" data-act="libSave" data-cat="form">+ Save current</button><button class="btn" id="libRestoreBtn" data-act="libRestore" data-cat="form">Restore defaults</button></div>
+          <p class="muted"><b>Formations</b> keep the routes of players who stay in the set. <b>Pass concepts</b> fit onto any formation by receiver number (#1/#2/#3 strong/weak) or by letter. <b>Protections</b> are rules (slide, half-slide, BOB, 6- and 7-man): they recount the box, ID the Mike and re-block whenever the front changes. <b>Defenses</b> are the same buttons as on the Formations tab. Backups (Playbook → Export) include this library.</p>
+        </section>
         <section class="tab" data-tab="book">
           <div class="row" style="margin-top:10px"><button class="btn primary" data-act="save">Save</button><button class="btn" data-act="saveAs">Save as new</button><button class="btn" data-act="newPlay">+ New play</button></div>
           <h3>My playbook</h3>
@@ -441,6 +487,7 @@ body.fs-dark #stage{background:#24272d}
           <div class="field"><label>Backfield <b id="vBack"></b></label><input type="range" min="5" max="20" step="1" data-set="back"></div>
           <div class="field"><label>Ball on <b id="vBallOn"></b></label><input type="range" min="1" max="99" step="1" data-set="ballOn"></div>
           <div class="field"><label>Field look</label><div class="seg" data-seg="fieldStyle"><button data-act="set" data-key="fieldStyle" data-val="playbook">Playbook</button><button data-act="set" data-key="fieldStyle" data-val="white">Whiteboard</button><button data-act="set" data-key="fieldStyle" data-val="green">Grass</button></div></div>
+          <div class="field"><label>Playbook look</label><div class="seg" data-seg="pbLook"><button data-act="set" data-key="pbLook" data-val="pro">Pro sheet</button><button data-act="set" data-key="pbLook" data-val="classic">Classic</button></div></div>
           <div class="field"><label>Faint yard lines &amp; hashes</label><label class="switch"><input type="checkbox" data-set="marks"><span></span></label></div>
           <div class="field"><label>Yard numbers</label><label class="switch"><input type="checkbox" data-set="numbers"><span></span></label></div>
           <div class="field"><label>Hash marks</label><div class="seg" data-seg="hash"><button data-act="set" data-key="hash" data-val="hs">HS</button><button data-act="set" data-key="hash" data-val="college">College</button><button data-act="set" data-key="hash" data-val="nfl">NFL</button></div></div>
@@ -2882,8 +2929,587 @@ window.PDupdBar=PDupdBar;
 /* backup single-file copies point people at the live link */
 function fileBanner(){if(location.protocol!=='file:')return;setTimeout(()=>toast('Backup copy · the live app is erosbo17.github.io (More → Share & open anywhere)'),1200)}
 
+/* ================= phase 8: rule-based defense, auto-align, protections, template library ================= */
+/* ---------- offense analysis (motion end-states count) ---------- */
+function offPos8(play){const M=[];play.players.forEach(p=>{if(p.team!=='O')return;let x=p.x,y=p.y;
+  const r=play.routes.find(r=>r.pid===p.id&&r.style==='motion');if(r){const a=routeAbs0(play,r);if(a&&a.length>1){const e=a[a.length-1];x=e[0];y=Math.max(1,e[1])}}M.push({p,x,y})});return M}
+function offInfo8(play){
+  const O=offPos8(play),bx=play.ball,ol=O.filter(o=>OL.has(o.p.label)).sort((a,b)=>a.x-b.x);
+  const qb=O.find(o=>o.p.label==='QB');
+  const C=ol.length?ol.reduce((a,b)=>Math.abs(b.x-bx)<Math.abs(a.x-bx)?b:a):null,cx=C?C.x:bx;
+  const eL=ol.length?ol[0].x:cx-4.4,eR=ol.length?ol[ol.length-1].x:cx+4.4,edge=s=>s>0?eR:eL;
+  const el=O.filter(o=>!OL.has(o.p.label)&&o!==qb);
+  const backs=el.filter(o=>o.y>=2.9&&o.x>=eL-0.6&&o.x<=eR+0.6);
+  const rec=el.filter(o=>!backs.includes(o));
+  rec.forEach(o=>{const s=o.x>=cx?1:-1,d=(o.x-edge(s))*s;o.s=s;o.att=o.y<=1.9&&d>0.2&&d<4.6});
+  const emo0=s=>{const a=rec.filter(o=>o.s===s&&o.att).sort((a,b)=>(b.x-a.x)*s)[0];return a?a.x:edge(s)};
+  rec.forEach(o=>{if(o.att){o.wing=false;o.det=false;return}const d2=(o.x-emo0(o.s))*o.s;o.wing=o.y>1.9&&o.y<=3.8&&d2>-0.6&&d2<2.1;o.det=!o.wing});
+  const side={};[-1,1].forEach(s=>{side[s]=rec.filter(o=>o.s===s).sort((a,b)=>(b.x-a.x)*s)});
+  const emol=s=>{const a=side[s].filter(o=>o.att).sort((a,b)=>(b.x-a.x)*s)[0];return a?a.x:edge(s)};
+  const te=s=>side[s].some(o=>o.att);
+  const field=bx<MID-0.6?1:bx>MID+0.6?-1:0;
+  const nL=side[-1].length,nR=side[1].length,teL=te(-1),teR=te(1);
+  let pass=nR>nL?1:nL>nR?-1:(teR!==teL?(teR?1:-1):(field||1));
+  let front=teR!==teL?(teR?1:-1):pass;
+  if(S.settings.strRule==='te'&&teR!==teL)pass=front;
+  if(play.str===1||play.str===-1){pass=play.str;front=play.str}
+  return{O,ol,qb,C,cx,eL,eR,edge,backs,rec,side,emol,te,field,pass,front,bx,empty:!backs.length};
+}
+function offSig8(play){/* structural: 1-yd buckets relative to the ball, so a small nudge isn't a new formation */return offPos8(play).map(o=>o.p.label+':'+Math.round(o.x-play.ball)+','+Math.round(o.y)).sort().join('|')+'|'+(play.str||0)+'|'+(S.settings.strRule||'')+'|'+f(play.ball)}
+/* ---------- landmarks ---------- */
+const LMK={tech:'Technique',box:'Box',apex:'Apex',rcv:'On receiver',deep:'Deep',fix:'Spot'};
+function lmSide8(I,ar){const s=ar.s||'S';if(s==='F')return I.field||I.pass;if(s==='B')return-(I.field||I.pass);const b=(ar.k==='tech'||ar.k==='box')?I.front:I.pass;return s==='W'?-b:b}
+function lmBase8(play,I,sl,ar,cover){
+  const s=lmSide8(I,ar),d=ar.d!=null?+ar.d:null,L=I.side[s]||[],det=L.filter(o=>o.det);
+  switch(ar.k){
+    case'tech':{const sp=techSpot(sl,ar.t,s);if(!sp)return null;return{x:sp.x,y:-(d!=null?d:1),tech:{t:ar.t,s}}}
+    case'box':{const ref=ar.ref==='C'?sl.C.x:ar.ref==='G'?sl[String(s)].G.x:ar.ref==='T'?sl[String(s)].T.x:I.emol(s);return{x:ref+s*(+ar.o||0),y:-(d!=null?d:4.5),box:s}}
+    case'apex':{const n=+ar.n||2,t=L[n-1];const inner=I.emol(s);
+      if(t&&t.det){cover.add(t.p.id);const g=Math.min(Math.abs(t.x-inner)/2,6.5);return{x:inner+s*g,y:-(d!=null?d:5)}}
+      if(n>2&&det.length){const t2=det[det.length-1];cover.add(t2.p.id);return{x:inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5),y:-(d!=null?d:5)}}
+      return{x:inner+s*2,y:-(d!=null?d:(+ar.d||4))}}
+    case'rcv':{const n=+ar.n||1;let t=L[n-1];let dd=d!=null?d:6,lev=ar.lev||'out';
+      if(!t){if(n===1)return{x:I.cx+s*11,y:-dd};const inner=I.emol(s);return{x:inner+s*3,y:-Math.max(dd,4)}}
+      cover.add(t.p.id);
+      const nb=L[n]||L[n-2];const bunch=nb&&Math.abs(nb.x-t.x)<3;
+      if(bunch&&dd<4){dd=n===1?6:5;if(n===1)lev='out'}
+      const lo=lev==='out'?s:lev==='in'?-s:0;return{x:t.x+lo*1.1,y:-dd}}
+    case'deep':{const z=ar.z||'mof',n1=L[0],dist=n1?Math.abs(n1.x-I.cx):10,other=(I.side[-s]||[]).length,mine=L.length;
+      if(z==='mof')return{x:I.cx+I.pass*1,y:-(d!=null?d:12)};
+      if(z==='half'){let g=clamp(dist*0.55,6,12);if(mine<=1&&other>=3)g=clamp(dist*0.35,4.5,7);return{x:I.cx+s*g,y:-(d!=null?d:12)}}
+      if(z==='qtr'){const t2=L[1];if(t2)return{x:t2.x-s*1.6,y:-(d!=null?d:9)};return{x:I.cx+s*(other>=3?3.5:5),y:-(d!=null?d:9)}}
+      return{x:I.cx+s*8,y:-(d!=null?d:12)}}
+    case'fix':return{x:I.cx+s*(+ar.x||0),y:-(d!=null?d:5)};
+  }
+  return null;
+}
+function alignBase8(play,D){
+  const I=offInfo8(play),sl=lineSlots(play),cover=new Set(),out={};
+  D.forEach(p=>{const b=lmBase8(play,I,sl,p.ar,cover);if(b)out[p.id]=b});
+  /* receivers nobody is aligned on: in empty, or a side with 3+ detached, the outside box backer walks out to the apex */
+  [-1,1].forEach(s=>{const L=(I.side[s]||[]).filter(o=>o.det);if(!L.length)return;const free=L.filter(o=>!cover.has(o.p.id));if(!free.length)return;
+    if(!(I.empty||L.length>=4))return;
+    const boxers=D.filter(p=>out[p.id]&&out[p.id].box===s&&p.ar.k==='box').sort((a,b)=>(out[b.id].x-out[a.id].x)*s);
+    free.slice(-1).forEach((t,i)=>{const p=boxers[i];if(!p)return;const inner=I.emol(s);out[p.id]={x:inner+s*Math.min(Math.abs(t.x-inner)/2,6.5),y:-5,walk:1};cover.add(t.p.id)})});
+  return{out,I};
+}
+function autoAlign8(play,o){o=o||{};const D=play.players.filter(p=>p.team==='D'&&p.ar&&typeof p.ar==='object'&&p.ar.k);if(!D.length)return false;
+  if(play.dlock&&!o.force)return false;
+  const sig=offSig8(play),reset=!!o.force||sig!==play.dsig,ids=o.ids||null;
+  const{out}=alignBase8(play,D);
+  D.forEach(p=>{const b=out[p.id];if(!b)return;const a=p.ar;
+    /* the technique chips changed him: take the new technique as his rule */
+    if(p.tech&&!p.tech.free&&a._tt&&(p.tech.t!==a._tt.t||p.tech.s!==a._tt.s)&&!reset){const I=offInfo8(play);a.k='tech';a.t=p.tech.t;a.s=p.tech.s===I.front?'S':'W';a.ox=0;a.oy=0;const b2=lmBase8(play,I,lineSlots(play),a,new Set());if(b2)Object.assign(b,b2)}
+    if(reset||(ids&&ids.includes(p.id))){a.ox=0;a.oy=0}
+    else{a.ox=f(p.x-b.x);a.oy=f(p.y-b.y);if(Math.abs(a.ox)<0.05)a.ox=0;if(Math.abs(a.oy)<0.05)a.oy=0}
+    p.x=f(clampX(b.x+(a.ox||0)));p.y=f(b.y+(a.oy||0));
+    if(b.tech){p.tech={t:b.tech.t,s:b.tech.s,d:f(b.y)};if(a.ox||a.oy)p.tech.free=true;a._tt={t:b.tech.t,s:b.tech.s}}else{delete p.tech;delete a._tt}
+    if(!a.ox)delete a.ox;if(!a.oy)delete a.oy});
+  play.dsig=sig;return true;
+}
+/* infer the closest landmark for a defender (used when saving a preset from the field or realigning an old play) */
+function inferAr8(play,p,I,sl){I=I||offInfo8(play);sl=sl||lineSlots(play);
+  const sideL=s=>s===I.pass?'S':'W',sideF=s=>s===I.front?'S':'W';const s=p.x>=I.cx?1:-1;
+  if(p.tech&&!p.tech.free&&TECHS.includes(p.tech.t))return{k:'tech',t:p.tech.t,s:sideF(p.tech.s>0?1:-1),d:f(Math.max(0.5,-p.y))};
+  const lo=I.eL-1.6,hi=I.eR+1.6,inBox=p.x>=lo&&p.x<=hi;
+  if(p.y>=-2.6&&inBox){let best=null,bd=1e9;TECHS.forEach(t=>[-1,1].forEach(ss=>{const sp=techSpot(sl,t,ss);if(!sp)return;const dd=Math.abs(sp.x-p.x);if(dd<bd-0.01){bd=dd;best={t,ss}}}));
+    if(best&&bd<1.6)return{k:'tech',t:best.t,s:sideF(best.ss),d:f(Math.max(0.5,-p.y))}}
+  if(p.y<=-8.5){const cands=[];const tst=ar=>{const b=lmBase8(play,I,sl,ar,new Set());if(b)cands.push({ar,dd:Math.hypot(b.x-p.x,(b.y-p.y)*0.5)})};
+    tst({k:'deep',z:'mof',s:'S',d:f(-p.y)});[-1,1].forEach(ss=>{tst({k:'deep',z:'half',s:sideL(ss),d:f(-p.y)});tst({k:'deep',z:'qtr',s:sideL(ss),d:f(-p.y)})});
+    cands.sort((a,b)=>a.dd-b.dd);if(cands[0]&&cands[0].dd<5)return cands[0].ar}
+  const L=I.side[s]||[];
+  for(let i=0;i<L.length;i++){const t=L[i];if(!t.det)continue;const dx=(p.x-t.x)*s;if(Math.abs(dx)<2.6&&p.y<-0.5)return{k:'rcv',n:i+1,lev:dx>0.4?'out':dx<-0.4?'in':'head',s:sideL(s),d:f(-p.y)}}
+  if(inBox||Math.abs(p.x-I.cx)<7){const refs=[['C',sl.C.x],['G',sl[String(s)].G.x],['T',sl[String(s)].T.x],['E',I.emol(s)]];let b=refs[0],bd=1e9;refs.forEach(r=>{const dd=Math.abs(r[1]-p.x);if(dd<bd){bd=dd;b=r}});
+    if(Math.abs(p.x-I.emol(s))*1<=Math.abs(p.x-I.cx)+6&&(p.x-I.emol(s))*s<2.2)return{k:'box',ref:b[0],o:f((p.x-b[1])*s),s:sideF(s),d:f(Math.max(0.5,-p.y))}}
+  const det=L.filter(o=>o.det);if(det.length){const inner=I.emol(s);for(let i=0;i<L.length;i++){const t=L[i];if(!t.det)continue;const mid=inner+(t.x-inner)/2;if(Math.abs(mid-p.x)<2.5&&(p.x-inner)*s>0)return{k:'apex',n:i+1,s:sideL(s),d:f(-p.y)}}}
+  return{k:'fix',x:f((p.x-I.cx)*s),s:sideL(s),d:f(-p.y)};
+}
+function lmLabel8(ar){if(!ar)return'Free';const sd={S:'strong',W:'weak',F:'field',B:'boundary'}[ar.s||'S'];
+  switch(ar.k){case'tech':return`${TECH_NAME(ar.t)}${ar.t==='sh'?'':' tech'} · ${sd}`;case'box':return`Box over ${{C:'C',G:'G',T:'T',E:'end man'}[ar.ref]||ar.ref}${ar.o?(ar.o>0?' +':' ')+ar.o:''} · ${sd} · ${ar.d||4.5} yd`;
+    case'apex':return`Apex #${ar.n||2} · ${sd} · ${ar.d||5} yd`;case'rcv':return`On #${ar.n||1} ${ar.lev==='in'?'inside':ar.lev==='head'?'head-up':'outside'} · ${sd} · ${ar.d!=null?ar.d:6} yd`;
+    case'deep':return`${{mof:'Deep middle',half:'Deep half',qtr:'Quarter'}[ar.z]||'Deep'}${ar.z==='mof'?'':' · '+sd} · ${ar.d||12} yd`;case'fix':return`Spot ${ar.x} · ${sd} · ${ar.d} yd`}return'?'}
+function lmKey8(ar){if(!ar)return'none';switch(ar.k){case'tech':return`tech|${ar.t}|${ar.s||'S'}`;case'box':return`box|${ar.ref}|${ar.s||'S'}`;case'apex':return`apex|${ar.n||2}|${ar.s||'S'}`;case'rcv':return`rcv|${ar.n||1}|${ar.s||'S'}|${ar.lev||'out'}`;case'deep':return`deep|${ar.z}|${ar.z==='mof'?'S':ar.s||'S'}`;case'fix':return'fix'}return'none'}
+function lmOptions8(cur){const o=[];const sd=[['S','strong'],['W','weak']];
+  TECHS.forEach(t=>sd.forEach(([s,n])=>o.push([`tech|${t}|${s}`,`${TECH_NAME(t)}${t==='sh'?'':' tech'} · ${n}`,'Line'])));
+  [['C','Box · over C'],['G','Box · over G'],['T','Box · over T'],['E','Box · over end man']].forEach(([r,n])=>sd.forEach(([s,sn])=>o.push([`box|${r}|${s}`,`${n} · ${sn}`,'Box backers'])));
+  [2,3].forEach(n=>sd.forEach(([s,sn])=>o.push([`apex|${n}|${s}`,`Apex #${n} · ${sn}`,'Apex / overhang'])));
+  [1,2,3].forEach(n=>sd.forEach(([s,sn])=>['out','in','head'].forEach(l=>o.push([`rcv|${n}|${s}|${l}`,`On #${n} · ${sn} · ${l==='out'?'outside':l==='in'?'inside':'head-up'} leverage`,'Leverage on receivers']))));
+  o.push(['deep|mof|S','Deep middle (1-high)','Deep']);sd.forEach(([s,sn])=>{o.push([`deep|half|${s}`,`Deep half · ${sn}`,'Deep']);o.push([`deep|qtr|${s}`,`Quarter (over #2) · ${sn}`,'Deep'])});
+  o.push(['fix','Fixed spot (keeps distance from the ball)','Other']);o.push(['none','No rule (stays where I put him)','Other']);
+  if(cur&&!o.some(x=>x[0]===cur))o.unshift([cur,cur,'Current']);return o}
+function arFromKey8(k,old,play,p){const a=k.split('|');const d=old&&old.d!=null?old.d:null;
+  switch(a[0]){case'tech':return{k:'tech',t:a[1],s:a[2],d:d!=null&&d<=2.5?d:1};case'box':return{k:'box',ref:a[1],s:a[2],o:0,d:d!=null&&d>=2.5&&d<=8?d:4.5};
+    case'apex':return{k:'apex',n:+a[1],s:a[2],d:d!=null&&d>=2&&d<=8?d:5};case'rcv':return{k:'rcv',n:+a[1],s:a[2],lev:a[3],d:d!=null&&d<=9?d:6};
+    case'deep':return{k:'deep',z:a[1],s:a[2],d:a[1]==='qtr'?9:12};case'fix':{const I=offInfo8(play),s=p.x>=I.cx?1:-1;return{k:'fix',x:f((p.x-I.cx)*s),s:s===I.pass?'S':'W',d:f(-p.y)}}}return null}
+
+/* ---------- default defensive presets (rules, not coordinates) ---------- */
+const P8={T:(l,t,s,d)=>({l,ar:{k:'tech',t,s,d:d||1}}),B:(l,ref,o,s,d)=>({l,ar:{k:'box',ref,o,s,d}}),AP:(l,n,s,d)=>({l,ar:{k:'apex',n,s,d}}),
+  RC:(l,n,s,lev,d)=>({l,ar:{k:'rcv',n,s,lev,d}}),DP:(l,z,s,d)=>({l,ar:{k:'deep',z,s,d}})};
+function defPresets8(){const{T,B,AP,RC,DP}=P8;
+  const over=[T('E','5','W'),T('N','1','W'),T('T','3','S'),T('E','5','S')],under=[T('E','5','W'),T('T','3','W'),T('N','sh','S'),T('E','5','S')];
+  const okie=[T('E','5','W'),T('N','0','S'),T('E','5','S')],tite=[T('E','4i','W'),T('N','0','S'),T('E','4i','S')],dl425=[T('E','5','W'),T('N','1','W'),T('T','3','S'),T('E','5','S')];
+  const cb=(lev,d)=>[RC('C',1,'W',lev,d),RC('C',1,'S',lev,d)];
+  const L=[
+   ['4-3 Over · Cover 3','4-3','Cover 3',[...over,B('W','T',-0.6,'W',4.5),B('M','C',1.5,'S',5),B('S','E',1.0,'S',2.2),AP('SS',2,'S',6),...cb('out',7),DP('FS','mof','S',12)]],
+   ['4-3 Over · Cover 1','4-3','Cover 1',[...over,B('W','T',-0.6,'W',4.5),B('M','C',1.5,'S',5),B('S','E',1.0,'S',2.2),RC('SS',2,'S','in',6),...cb('in',6),DP('FS','mof','S',12.5)]],
+   ['4-3 Under · Cover 3','4-3','Cover 3',[...under,T('S','9','S',1),B('W','T',1,'W',4.5),B('M','G',0,'S',4.5),AP('SS',2,'S',6),...cb('out',7),DP('FS','mof','S',12)]],
+   ['4-3 Under · Quarters','4-3','Quarters',[...under,T('S','9','S',1),AP('W',2,'W',4.5),B('M','C',0.6,'S',4.5),...cb('out',7),DP('FS','qtr','W',9),DP('SS','qtr','S',9)]],
+   ['3-4 Okie · Cover 3','Odd / 3-4','Cover 3',[...okie,T('B','9','W',1),B('W','G',0,'W',4.5),B('M','G',0,'S',4.5),AP('S',2,'S',4),AP('SS',2,'W',6),...cb('out',7),DP('FS','mof','S',12)]],
+   ['3-4 Okie · Cover 1','Odd / 3-4','Cover 1',[...okie,T('B','9','W',1),B('W','G',0,'W',4.5),B('M','G',0,'S',4.5),AP('S',2,'S',4),RC('SS',2,'W','in',6),...cb('in',6),DP('FS','mof','S',12.5)]],
+   ['Tite · Quarters','Odd / 3-4','Quarters',[...tite,AP('B',2,'W',4.5),B('W','G',0,'W',4.5),B('M','G',0,'S',4.5),AP('S',2,'S',4.5),...cb('out',7),DP('FS','qtr','W',9),DP('SS','qtr','S',9)]],
+   ['Tite · Cover 3','Odd / 3-4','Cover 3',[...tite,AP('B',2,'W',4.5),B('W','G',0,'W',4.5),B('M','G',0,'S',4.5),AP('S',2,'S',4.5),B('SS','E',3,'S',7),...cb('out',7),DP('FS','mof','S',12)]],
+   ['4-2-5 · Cover 2','Nickel 4-2-5','Cover 2',[...dl425,B('W','G',0.6,'W',4.5),B('M','G',0.6,'S',4.5),AP('$',2,'S',5),...cb('out',5),DP('FS','half','W',12),DP('SS','half','S',12)]],
+   ['4-2-5 · Quarters','Nickel 4-2-5','Quarters',[...dl425,B('W','G',0.6,'W',4.5),B('M','G',0.6,'S',4.5),AP('$',2,'S',5),...cb('out',7),DP('FS','qtr','W',9),DP('SS','qtr','S',9)]],
+   ['4-2-5 · Cover 6','Nickel 4-2-5','Cover 6',[...dl425,B('W','G',0.6,'W',4.5),B('M','G',0.6,'S',4.5),AP('$',2,'S',5),RC('C',1,'W','out',5),RC('C',1,'S','out',7),DP('FS','half','W',12),DP('SS','qtr','S',9)]],
+   ['4-2-5 · Cover 1','Nickel 4-2-5','Cover 1',[...dl425,B('W','G',0.6,'W',4.5),B('M','G',0.6,'S',4.5),RC('$',2,'S','in',5),RC('SS',2,'W','in',6),...cb('in',6),DP('FS','mof','S',12.5)]],
+   ['3-3-5 Stack · Cover 3','3-3-5','Cover 3',[...okie,B('W','T',0.6,'W',4.5),B('M','C',0,'S',4.5),B('S','T',0.6,'S',4.5),AP('$',2,'S',5),AP('BN',2,'W',5),...cb('out',7),DP('FS','mof','S',12)]],
+   ['3-3-5 Stack · Cover 1','3-3-5','Cover 1',[...okie,B('W','T',0.6,'W',4.5),B('M','C',0,'S',4.5),B('S','T',0.6,'S',4.5),RC('$',2,'S','in',5),RC('BN',2,'W','in',5),...cb('in',6),DP('FS','mof','S',12.5)]],
+   ['Bear / 46 · Cover 1','Other','Cover 1',[T('E','5','W'),T('T','3','W'),T('N','0','S'),T('T','3','S'),T('E','5','S'),B('W','T',0,'W',5),B('M','G',-0.6,'S',5),B('SS','E',2.5,'S',5.5),...cb('in',6),DP('FS','mof','S',12)]],
+   ['Wide 9 · Cover 3','Other','Cover 3',[T('E','9','W'),T('T','3','W'),T('N','1','S'),T('E','9','S'),B('W','T',0,'W',4.5),B('M','C',0.5,'S',5),AP('S',2,'S',4.5),AP('SS',2,'W',6),...cb('out',7),DP('FS','mof','S',12)]],
+   ['7v7 Cover 3','7v7','Cover 3',[RC('C',1,'W','out',7),AP('W',2,'W',5),B('M','C',3.5,'W',5.5),DP('FS','mof','S',13),B('S','C',3.5,'S',5.5),AP('SS',2,'S',5),RC('C',1,'S','out',7)]],
+  ];
+  return L.map(([name,group,cov,pl])=>({id:'d:'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),cat:'def',name,group,builtin:1,data:{cov,pl}}));
+}
+/* old built-in button names → new rule presets (for anything that still calls them by name) */
+const LEGACY_DEF8={'4-3':'4-3 Over · Cover 3','3-4':'3-4 Okie · Cover 3','Nickel':'4-2-5 · Cover 2','4-2-5':'4-2-5 · Cover 2','3-3-5':'3-3-5 Stack · Cover 3','Cover 2':'4-2-5 · Cover 2','Cover 3':'4-3 Over · Cover 3','7v7 Cover 3':'7v7 Cover 3',
+  '4-3 Over':'4-3 Over · Cover 3','4-3 Under':'4-3 Under · Cover 3','Bear / 46':'Bear / 46 · Cover 1','3-4 Okie':'3-4 Okie · Cover 3','Tite (4i-0-4i)':'Tite · Quarters','Wide 9':'Wide 9 · Cover 3','3-3-5 Stack':'3-3-5 Stack · Cover 3'};
+function applyDefPreset8(play,it){const d=it.data||it;
+  const gone=new Set(play.players.filter(p=>p.team==='D').map(p=>p.id));play.players=play.players.filter(p=>p.team!=='D');play.routes=play.routes.filter(r=>!gone.has(r.pid));play.zones=play.zones.filter(z=>!z.preset);
+  play.texts=play.texts.filter(t=>!t.mk8);
+  (d.pl||[]).forEach(q=>{const p={id:uid(),team:'D',label:q.l,color:q.c||'#111827',shape:q.sh||'tri',x:play.ball,y:-4};if(q.ar)p.ar=clone(q.ar);else{p.x=f(clampX(play.ball+(q.x||0)));p.y=q.y||-5}play.players.push(p)});
+  play.defense=it.name||play.defense;play.dpre=it.id||'';play.dlock=false;delete play.dsig;autoAlign8(play,{force:true});return play}
+/* snapshot the defense on the field as a rule preset */
+function snapDef8(play){const I=offInfo8(play),sl=lineSlots(play);
+  return{pl:play.players.filter(p=>p.team==='D').map(p=>{const q={l:p.label};if(p.color&&p.color!=='#111827')q.c=p.color;if(p.shape&&p.shape!=='tri')q.sh=p.shape;
+    const a=p.ar&&p.ar.k?clone(p.ar):inferAr8(play,p,I,sl);delete a.ox;delete a.oy;delete a._tt;
+    /* fold a manual nudge into the rule's depth */
+    if(p.ar&&p.ar.oy&&a.d!=null)a.d=f(Math.max(0.5,a.d-p.ar.oy));q.ar=a;return q})}}
+/* legacy coordinate buttons → rule presets, inferred against a reference offense */
+function legacyToPreset8(it,team){const ref=blankPlay();placeFormation(ref,'O',team==='D7'?'7v7 2x2':'Singleback');
+  const tmp=clone(ref);placeCustom(tmp,team==='F'?'F':'D',it);tmp.players.filter(p=>p.team==='D').forEach(p=>{if(p.tech)delete p.tech.free});
+  return snapDef8(tmp)}
+
+/* ---------- protections (rule-based, recomputed against the front) ---------- */
+const PROT8={slide:'Slide',half:'Half-slide',bob:'Big-on-big (BOB)',six:'6-man · RB check-release',seven:'7-man with TE'};
+function protName8(P){const dn={L:'Left',R:'Right',S:'to strength',W:'away from strength'}[P.dir]||'';
+  if(P.scheme==='slide')return`Slide ${dn}`;if(P.scheme==='half')return`Half-slide ${dn} (man ${P.dir==='L'?'right':P.dir==='R'?'left':P.dir==='S'?'weak':'strong'})`;
+  return PROT8[P.scheme]||'Protection'}
+function protDefaults8(){const L=[['Slide Left',{scheme:'slide',dir:'L',rb:'check'}],['Slide Right',{scheme:'slide',dir:'R',rb:'check'}],['Slide to strength',{scheme:'slide',dir:'S',rb:'check'}],
+  ['Half-slide Left (man right)',{scheme:'half',dir:'L',rb:'check'}],['Half-slide Right (man left)',{scheme:'half',dir:'R',rb:'check'}],['Big-on-big (BOB)',{scheme:'bob',dir:'S',rb:'check'}],
+  ['6-man · RB check-release',{scheme:'six',dir:'S',rb:'check'}],['7-man with TE',{scheme:'seven',dir:'S',rb:'check',te:1}]];
+  return L.map(([name,data])=>({id:'p:'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),cat:'prot',group:'Schemes',name,builtin:1,data}))}
+function protSig8(play){return offSig8(play)+'#'+play.players.filter(p=>p.team==='D').map(p=>Math.round(p.x*2)+','+Math.round(p.y*2)).sort().join('|')}
+function applyProt8(play,P,o){o=o||{};const I=offInfo8(play);const ol=I.ol.map(x=>x.p);if(ol.length<3)return false;
+  const dir=P.dir==='L'?-1:P.dir==='R'?1:P.dir==='W'?-I.pass:I.pass;const sp=(I.eR-I.eL)/Math.max(1,ol.length-1)||2.2,cx=I.cx;
+  const te=P.scheme==='seven'||P.te?I.rec.filter(o=>o.att).sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx)).map(o=>o.p):[];
+  const teB=te.length?(te.find(t=>(t.x-cx)*I.front>0)||te[0]):null;
+  const BK=I.backs.map(o=>o.p);const rb=P.rb==='release'?null:(BK.find(p=>play.routes.some(r=>r.pid===p.id&&/check/i.test(r.name||'')))||BK.find(p=>['RB','TB','HB','H'].includes(p.label))||BK.slice().sort((a,b)=>b.y-a.y)[0]||null);
+  const lo=Math.min(I.eL,teB&&teB.x<cx?teB.x:I.eL)-5.5,hi=Math.max(I.eR,teB&&teB.x>cx?teB.x:I.eR)+5.5;
+  const D=play.players.filter(q=>q.team==='D'&&q.y>=-7.5&&q.x>=lo&&q.x<=hi);
+  const DL=D.filter(q=>q.y>=-2.8),LB=D.filter(q=>q.y<-2.8).sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx));
+  const mike=LB.find(q=>/^(M|MIKE|MLB|MI)$/i.test(q.label)&&Math.abs(q.x-cx)<6)||LB[0]||null;
+  const blockers=[...ol,...(teB?[teB]:[]),...(rb?[rb]:[])];
+  blockers.forEach(p=>{play.routes=play.routes.filter(r=>!(r.pid===p.id&&(r.style==='block'||r.tgt||r.p8)))});
+  play.texts=play.texts.filter(t=>!t.mk8);
+  const used=new Set(),asg=new Map();const take=(p,q)=>{asg.set(p.id,q);used.add(q.id)};
+  const threat=q=>!used.has(q.id);
+  const manOn=(p,cands,maxd)=>{let best=null,bd=1e9;cands.forEach(q=>{if(!threat(q))return;const dd=Math.abs(q.x-p.x);if(dd<bd&&dd<=maxd){bd=dd;best=q}});return best};
+  const slideGroup=(grp,d)=>{/* gap slide: pair the slide OL outside-in with the rushers in the slide zone (DL first, then the most playside box LBs) */
+    if(!grp.length)return;const g=grp.slice().sort((a,b)=>(b.x-a.x)*d),inner=g[g.length-1],outer=g[0];
+    const inZone=q=>threat(q)&&(q.x-inner.x)*d>=-0.7&&(q.x-outer.x)*d<=sp+3.5;
+    const dl=DL.filter(inZone).sort((a,b)=>(b.x-a.x)*d),lb=LB.filter(q=>q.y>=-5.6&&inZone(q)).sort((a,b)=>(b.x-a.x)*d);
+    const pick=[...dl,...lb].slice(0,g.length).sort((a,b)=>(b.x-a.x)*d);
+    /* if fewer rushers than blockers, the outside men take them and inside men stay home */
+    pick.forEach((q,k)=>{let best=null,bd=1e9;g.forEach(p=>{if(asg.has(p.id))return;const dd=Math.abs(q.x-p.x)+(q.y<-2.8?0.4:0);if(dd<bd&&dd<=sp*2.6){bd=dd;best=p}});if(best)take(best,q)})};
+  const bobGroup=(grp,side)=>{const L2=grp.slice().sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx));const ok=q=>!side||(q.x-cx)*side>-0.3;
+    DL.filter(q=>threat(q)&&ok(q)).slice().sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx)).forEach(q=>{let best=null,bd=1e9;L2.forEach(p=>{if(asg.has(p.id))return;const dd=Math.abs(q.x-p.x);if(dd<bd&&dd<=sp*1.35){bd=dd;best=p}});if(best)take(best,q)});
+    L2.forEach(p=>{if(asg.has(p.id))return;const q=manOn(p,LB.filter(q=>q.y>=-6),sp*1.3);if(q)take(p,q)})};
+  const sch=P.scheme;
+  if(teB){const sg=Math.sign(teB.x-cx);const edge=[...DL,...LB].filter(q=>threat(q)&&q.y>=-5.6&&(q.x-teB.x)*sg>-1.2).sort((a,b)=>((b.y>=-2.8)-(a.y>=-2.8))||Math.abs(a.x-teB.x)-Math.abs(b.x-teB.x));if(edge[0])take(teB,edge[0])}
+  if(sch==='slide')slideGroup(ol.slice(),dir);
+  else if(sch==='half'){const C=I.C&&I.C.p||ol[Math.floor(ol.length/2)];const slide=ol.filter(p=>p===C||(p.x-C.x)*dir>0.1),man=ol.filter(p=>!slide.includes(p));slideGroup(slide,dir);bobGroup(man,-dir)}
+  else if(sch==='seven'&&P.sl)slideGroup(ol.slice(),dir);
+  else bobGroup(ol.slice());
+  /* RB: most dangerous unblocked box defender, man side first; nobody → check-release */
+  let rbT=null;if(rb){const manSide=sch==='slide'||sch==='half'||(sch==='seven'&&P.sl)?-dir:(rb.x>=cx?-1:1);
+    const free=[...DL,...LB].filter(q=>threat(q)&&q.y>=-6.5);
+    const score=q=>(q.y>=-2.8?0:2)+(Math.sign(q.x-cx)===manSide?0:1.5)+(q===mike?-0.5:0)+Math.abs(q.x-cx)*0.05;
+    free.sort((a,b)=>score(a)-score(b));rbT=free[0]||null;if(rbT)take(rb,rbT)}
+  /* draw (phase 5 conventions: attached block lines + T, doubles bracketed automatically) */
+  const drawn=new Set();
+  ol.forEach(p=>{const q=asg.get(p.id);if(q){const r=blk(play,p,q,'base',{keep:true});r.p8=1;drawn.add(p.id)}
+    else{const d2=sch==='slide'||(sch==='half'&&(I.C&&p===I.C.p||(p.x-cx)*dir>0.1))?dir:(p.x>=cx?1:-1)*0.4;const r=freeBlk(play,p,[[f(d2*1.1),1.2]],sch==='slide'||sch==='half'?'zone':'hinge',{keep:true});r.p8=1}});
+  if(teB){const q=asg.get(teB.id);if(q){const r=blk(play,teB,q,'base',{keep:true});r.p8=1}else{const r=freeBlk(play,teB,[[0,1.2]],'base',{keep:true});r.p8=1}}
+  if(rb){const rel=(rb.x>=cx?1:-1);
+    const own=play.routes.some(r=>r.pid===rb.id&&!r.p8&&/check/i.test(r.name||''));
+    if(rbT){const r=blk(play,rb,rbT,'base',{keep:true});r.p8=1;if(!own&&(P.rb==='check'||sch==='six')){r.br=[{at:r.pts.length,pts:[[f(rel*2.2),-1.6],[f(rel*5),-3.2]],style:'option',end:'arrow',curved:true}]}}
+    else if(P.rb!=='block'&&!own){const r=mkRoute(rb.id,[[f(rel*1.5),0.2],[f(rel*4.5),-2.5]],'option',true);r.name='Check-release';r.p8=1;play.routes.push(r)}}
+  [...new Set([...asg.values()].map(q=>q.id))].forEach(id=>doubleFix(play,id));
+  if(mike)play.texts.push({id:uid(),x:f(mike.x),y:f(mike.y-1.7),text:'MIKE',color:'#dc2626',size:0.8,f:'sans',b:true,mk8:1});
+  play.prot=Object.assign({},P,{sig:protSig8(play),mike:mike?mike.id:null});
+  play.protection=(P.name||protName8(P))+(mike?` · ID ${mike.label}`:'');
+  return true;
+}
+/* run concepts from the library: the built-in run engine, with the side picked relative to the formation */
+function applyRunTpl8(play,d){const I=offInfo8(play);let dir=d.dir==='L'?-1:d.dir==='R'?1:d.dir==='W'?-I.front:I.front;
+  const prev=window.__pdQuiet;const ok=applyRun(play,d.runc,dir);if(ok){try{tidyRun(play)}catch(_){}play.concept=d.name||RUNC[d.runc]||play.concept}return ok}
+
+/* ---------- template library: formations, pass concepts, run concepts, protections, defenses ---------- */
+const LIB_KEY='pd_lib_v1';
+const LIB_CATS=[['form','Formations'],['pass','Pass concepts'],['run','Run concepts'],['prot','Protections'],['def','Defenses']];
+const LIB_NAME=Object.fromEntries(LIB_CATS);
+let SEEDS8=[];/* seed templates from the coach's own playbooks (filled below when available) */
+function builtinForms8(){return Object.keys(OFF).filter(n=>OFF[n]).map(n=>({id:'f:'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),cat:'form',group:n.startsWith('7v7')?'7v7':'App basics',name:n,builtin:1,data:{pers:'',pl:OFF[n].map(([l,x,y])=>({l,x,y}))}}))}
+function builtinPass8(){return Object.keys(CONCEPTS).map(k=>({id:'c:'+k,cat:'pass',group:'App basics',name:CONCEPTS[k],builtin:1,data:{concept:k}}))}
+function builtinRun8(){return Object.keys(RUNC).map(k=>({id:'r:'+k,cat:'run',group:'App basics',name:RUNC[k],builtin:1,data:{runc:k,dir:'S'}}))}
+function libDefaults8(cat){const sd=SEEDS8.filter(x=>x.cat===cat);
+  const bi=cat==='form'?builtinForms8():cat==='pass'?builtinPass8():cat==='run'?builtinRun8():cat==='prot'?protDefaults8():defPresets8();
+  return clone([...sd,...bi])}
+function libGet8(){const v=lsGet(LIB_KEY,null);return v&&typeof v==='object'&&v.lists?v:{v:1,lists:{}}}
+function libList8(cat){const v=libGet8(),l=v.lists[cat];return Array.isArray(l)?l.filter(x=>x&&x.name&&x.data):libDefaults8(cat)}
+function libSet8(cat,list){const v=libGet8();if(list)v.lists[cat]=list;else delete v.lists[cat];lsSet(LIB_KEY,v)}
+function libAll8(){return LIB_CATS.flatMap(([c])=>libList8(c).map(x=>({...x,cat:c})))}
+function libFind8(id){return libAll8().find(x=>x.id===id)}
+function libRestore8(cat){const cur=libList8(cat),defs=libDefaults8(cat),ids=new Set(defs.map(x=>x.id));libSet8(cat,[...defs,...cur.filter(x=>!ids.has(x.id))])}
+/* migrate: custom coordinate buttons from the old Offense / Defense / DL-front lists */
+function libMigrate8(){const v=libGet8();if(v.mig)return;const F=lsGet(FORMS_KEY,{})||{};
+  const addTo=(cat,items)=>{if(!items.length)return;const l=libList8(cat);items.forEach(it=>{if(!l.some(x=>x.name===it.name))l.push(it)});libSet8(cat,l)};
+  try{addTo('form',(Array.isArray(F.O)?F.O:[]).filter(x=>x&&Array.isArray(x.pl)).map(x=>({id:'u:'+uid(),cat:'form',group:'My formations',name:x.name,data:{pers:'',pl:x.pl.map(q=>({l:q.l,x:q.x,y:q.y,...(q.sh?{sh:q.sh}:{}),...(q.c?{c:q.c}:{})}))}})));
+    addTo('def',[...(Array.isArray(F.D)?F.D:[]).map(x=>[x,'D']),...(Array.isArray(F.F)?F.F:[]).map(x=>[x,'F'])].filter(([x])=>x&&Array.isArray(x.pl)).map(([x,t])=>({id:'u:'+uid(),cat:'def',group:'My defenses',name:x.name,data:{cov:'',...legacyToPreset8(x,t)}})))}catch(e){console.warn('migrate',e)}
+  const v2=libGet8();v2.mig=1;lsSet(LIB_KEY,v2)}
+/* ---------- formation: keep routes on the players who stay ---------- */
+function snapForm8(play){return{pers:play.personnel||'',pl:play.players.filter(p=>p.team==='O').map(p=>{const q={l:p.label,x:f(p.x-play.ball),y:p.y};if(p.shape&&p.shape!=='circle')q.sh=p.shape;if(p.color&&p.color!==colorFor('O',p.label))q.c=p.color;return q})}}
+function mirrorRoute8(r){r.ox=-(r.ox||0);r.pts=r.pts.map(q=>[-q[0],q[1],...q.slice(2)]);(r.br||[]).forEach(b=>{b.pts=b.pts.map(q=>[-q[0],q[1],...q.slice(2)])})}
+function applyFormation8(play,it){const d=it.data||it,bx=play.ball;
+  const cur=play.players.filter(p=>p.team==='O'),byL={};cur.slice().sort((a,b)=>a.x-b.x).forEach(p=>(byL[p.label]=byL[p.label]||[]).push(p));
+  const keep=new Set();const nw=[];
+  const groups={};(d.pl||[]).slice().sort((a,b)=>a.x-b.x).forEach(q=>(groups[q.l]=groups[q.l]||[]).push(q));
+  Object.keys(groups).forEach(l=>groups[l].forEach((q,i)=>{const p=(byL[l]||[])[i];const nx=f(clampX(bx+q.x));
+    if(p){const was=Math.sign(p.x-bx),now=Math.sign(nx-bx);if(was&&now&&was!==now&&!OL.has(l))play.routes.filter(r=>r.pid===p.id&&!r.tgt).forEach(mirrorRoute8);p.x=nx;p.y=q.y;if(q.sh)p.shape=q.sh;if(q.c)p.color=q.c;keep.add(p.id)}
+    else nw.push({id:uid(),team:'O',label:l,color:q.c||colorFor('O',l),shape:q.sh||'circle',x:nx,y:q.y})}));
+  const gone=new Set(cur.filter(p=>!keep.has(p.id)).map(p=>p.id));
+  play.players=play.players.filter(p=>!gone.has(p.id)).concat(nw);play.routes=play.routes.filter(r=>!gone.has(r.pid));
+  play.formation=it.name||play.formation;if(d.pers)play.personnel=d.pers;anchorDL(play);return play}
+/* ---------- route packages: mapped by receiver number (#1/#2/#3 strong/weak) or by letter ---------- */
+function rKey8(I,p){const b=I.backs.find(o=>o.p===p);if(p.label==='QB')return{lab:'QB',side:'Q',n:1};
+  if(b){const bs=I.backs.slice().sort((a,c)=>a.y-c.y);return{lab:p.label,side:'B',n:bs.indexOf(b)+1}}
+  const o=I.rec.find(o=>o.p===p);if(!o)return null;return{lab:p.label,side:o.s===I.pass?'S':'W',n:I.side[o.s].indexOf(o)+1}}
+function rDir8(I,p,k){return k.side==='Q'||k.side==='B'?I.pass:(I.rec.find(o=>o.p===p)||{s:1}).s}
+function snapRoutes8(play,by){const I=offInfo8(play),rt=[];
+  play.players.filter(p=>p.team==='O'&&!OL.has(p.label)).forEach(p=>{const k=rKey8(I,p);if(!k)return;const dir=rDir8(I,p,k);
+    play.routes.filter(r=>r.pid===p.id&&!r.tgt&&!r.p8).forEach(r=>{const c={pts:r.pts.map(q=>[f(q[0]*dir),q[1],...q.slice(2)]),style:r.style||'route',curved:!!r.curved};
+      ['name','end','dash','w','color'].forEach(x=>{if(r[x]!=null)c[x]=r[x]});if(r.ox||r.oy){c.ox=f((r.ox||0)*dir);c.oy=r.oy||0}
+      if(r.br&&r.br.length)c.br=r.br.filter(b=>!b.tgt).map(b=>{const o={at:b.at,pts:b.pts.map(q=>[f(q[0]*dir),q[1],...q.slice(2)]),style:b.style||'option',curved:!!b.curved};['end','dash','w','color'].forEach(x=>{if(b[x]!=null)o[x]=b[x]});return o});
+      rt.push({key:k,r:c})})});
+  return{by:by||'slot',rt,concept:play.concept||''}}
+function applyRoutes8(play,it){const d=it.data||it;if(d.concept&&!d.rt){applyConcept(play,d.concept);return{mapped:1,missed:0}}
+  const I=offInfo8(play),O=play.players.filter(p=>p.team==='O'&&!OL.has(p.label));const keys=O.map(p=>({p,k:rKey8(I,p)})).filter(x=>x.k);
+  const find=k=>{const bySlot=()=>keys.find(x=>x.k.side===k.side&&x.k.n===k.n&&k.side!=='Q'),byLab=()=>keys.find(x=>x.p.label===k.lab);
+    if(k.side==='Q')return byLab();const a=d.by==='letter'?(byLab()||bySlot()):(bySlot()||byLab());return a};
+  const cleared=new Set();let mapped=0,missed=0;
+  /* resolve slots first, then let leftovers fall back by letter to players nobody else claimed */
+  const res=(d.rt||[]).map(e=>{if(e.key.side==='Q')return keys.find(x=>x.p.label===e.key.lab)||null;
+    if(d.by==='letter')return keys.find(x=>x.p.label===e.key.lab)||keys.find(x=>x.k.side===e.key.side&&x.k.n===e.key.n)||null;
+    return keys.find(x=>x.k.side===e.key.side&&x.k.n===e.key.n)||null});
+  const claimed=new Set(res.filter(Boolean).map(x=>x.p.id));
+  (d.rt||[]).forEach((e,i)=>{if(!res[i]){const m=keys.find(x=>x.p.label===e.key.lab&&!claimed.has(x.p.id));if(m){res[i]=m;claimed.add(m.p.id)}}});
+  if(d.full!==false)O.forEach(p=>{play.routes=play.routes.filter(r=>!(r.pid===p.id&&!r.tgt&&!r.p8&&r.style!=='block'));cleared.add(p.id)});
+  (d.rt||[]).forEach((e,i)=>{const m=res[i];if(!m){missed++;return}const p=m.p,dir=rDir8(I,p,m.k);
+    if(!cleared.has(p.id)){play.routes=play.routes.filter(r=>!(r.pid===p.id&&!r.tgt&&!r.p8));cleared.add(p.id)}
+    const c=e.r,r=mkRoute(p.id,c.pts.map(q=>{let dx=q[0]*dir;const ax=clamp(p.x+dx,0.6,YW-0.6);return[f(ax-p.x),q[1],...q.slice(2)]}),c.style,c.curved);
+    ['name','end','dash','w','color'].forEach(x=>{if(c[x]!=null)r[x]=c[x]});if(c.ox||c.oy){r.ox=f((c.ox||0)*dir);r.oy=c.oy||0}
+    if(c.br)r.br=c.br.map(b=>({...b,pts:b.pts.map(q=>[f(q[0]*dir),q[1],...q.slice(2)])}));play.routes.push(r);mapped++});
+  if(it.name)play.concept=it.name;return{mapped,missed}}
+/* ---------- apply any library item ---------- */
+function applyLib8(play,it,o){o=o||{};const d=it.data||{};let res=true;
+  switch(it.cat){
+    case'form':applyFormation8(play,it);break;
+    case'pass':{const r=applyRoutes8(play,it);if(d.prot)applyProt8(play,{...d.prot});if(play.category==='Run')play.category='Pass';res=r;break}
+    case'run':if(d.runc)res=applyRunTpl8(play,{...d,name:it.name});else{delete play.prot;res=applyRoutes8(play,it);play.category='Run'}if(res!==false)delete play.prot;break;
+    case'prot':res=applyProt8(play,{...d,name:it.name});break;
+    case'def':applyDefPreset8(play,it);break;
+  }
+  return res}
+function previewSVG8(it){const pl=normPlay(clone(S.play));if(!pl.players.some(p=>p.team==='O')&&it.cat!=='form'){placeFormation(pl,'O','Shotgun 2x2')}
+  const t0=window.toast;try{applyLib8(pl,it,{preview:true});autoAlign8(pl)}catch(e){console.warn('preview',e)}return pvSVG8(pl)}
+function pvSVG8(pl){const xs=pl.players.map(p=>p.x);allRoutePts(pl).forEach(a=>a.forEach(q=>xs.push(q[0])));const ys=pl.players.map(p=>p.y);allRoutePts(pl).forEach(a=>a.forEach(q=>ys.push(q[1])));
+  let x0=Math.max(-1,Math.min(...xs,pl.ball-8)-2.5),x1=Math.min(YW+1,Math.max(...xs,pl.ball+8)+2.5),y0=Math.max(-24,Math.min(-6,...ys)-2),y1=Math.min(10,Math.max(4,...ys)+2);
+  const w=x1-x0,h=y1-y0,ar=2.6;if(w/h<ar){const d=(h*ar-w)/2;x0-=d;x1+=d}else{const d=(w/ar-h)/2;y0-=d;y1+=d}
+  return standaloneSVG(pl,{x0,x1,y0,y1},{...S.settings,full:false},{thumb:true,sw:0.45},'preserveAspectRatio="xMidYMid meet"')}
+/* ---------- the commit hook: realign the defense, recompute rule protections ---------- */
+function hook8(play){if(!play)return;
+  try{autoAlign8(play)}catch(e){console.warn('align',e)}
+  try{if(play.prot&&play.prot.scheme&&play.prot.auto!==false&&play.prot.sig!==protSig8(play))applyProt8(play,play.prot)}catch(e){console.warn('prot',e)}}
+
+/* ---------- starter templates built from the coach's own 2016 Shanahan playbook (iCloud Drive > Football > Football Playbooks) ---------- */
+(function(){
+const OL5=[['T',-4.4,1],['G',-2.2,1],['C',0,1],['G',2.2,1],['T',4.4,1]];
+const F2=(id,name,group,pers,pl)=>({id:'s:f-'+id,cat:'form',group,name,src:'OFF 02 · 2B. FORMATIONS.pdf',data:{pers,pl:[...OL5,...pl].map(([l,x,y])=>({l,x,y}))}});
+const Q=['QB',0,2.2];
+const forms=[
+  F2('i-rt','[21] I RT','2-back (21)','21',[Q,['X',-17,1],['Y',6.6,1],['Z',16,2],['F',0,5],['H',0,7.5]]),
+  F2('strong-rt','[21] STRONG RT','2-back (21)','21',[Q,['X',-17,1],['Y',6.6,1],['Z',16,2],['F',2.6,5],['H',0,7.5]]),
+  F2('weak-rt','[21] WEAK RT','2-back (21)','21',[Q,['X',-17,1],['Y',6.6,1],['Z',16,2],['F',-2.6,5],['H',0,7.5]]),
+  F2('solo-rt','[12] SOLO RT','1-back (12/11)','12',[Q,['X',-17,1],['F',-6.6,1],['Y',6.6,1],['Z',16,2],['H',0,6.5]]),
+  F2('double-rt','[11] DOUBLE RT','1-back (12/11)','11',[Q,['X',-17,1],['F',-11,2],['Y',6.6,1],['Z',16,2],['H',0,6.5]]),
+  F2('east-rt','[12] EAST RT','1-back (12/11)','12',[Q,['X',-17,1],['Y',6.6,1],['F',8.4,2.2],['Z',16,2],['H',0,6.5]]),
+  F2('trips-rt','[11] TRIPS RT','1-back (12/11)','11',[Q,['X',-17,1],['Y',6.6,1],['F',11.5,2],['Z',17,1],['H',0,6.5]]),
+  F2('bunch-rt','[11] BUNCH RT','1-back (12/11)','11',[Q,['X',-17,1],['F',7.4,1],['Y',6.4,2.6],['Z',9.2,2.6],['H',0,6.5]]),
+];
+const R=(id,name,group,runc,dir,src)=>({id:'s:r-'+id,cat:'run',group,name,src,data:{runc,dir}});
+const runs=[
+  R('18-19-oz','18-19 Outside Zone','Outside zone','oz','S','OFF 05 · Day 1 run install list (OUTSIDE ZONE: 18-19 / 19-18)'),
+  R('19-18-oz-wk','19-18 Outside Zone Weak','Outside zone','oz','W','OFF 05 · Day 1 run install list (OUTSIDE ZONE: 19-18 WEAK)'),
+  R('14-15-iz','14-15 Inside Zone','Inside zone','iz','S','OFF 05/06 · Day 1–2 run install lists (INSIDE ZONE: 14-15)'),
+  R('15-14-iz-wk','15-14 Weak (Inside Zone)','Inside zone','iz','W','OFF 05/06 · Day 1–2 run install lists (INSIDE ZONE: 15-14 WEAK)'),
+  R('16-17-power','16-17 Power','Gap','power','S','OFF 07 · Day 3 run install list (GAP: 16-17 POWER)'),
+];
+/* route packages: x = outside (+) / inside (−) for receivers, toward (+) / away (−) from strength for backs; y = −downfield */
+const K=(side,n,lab)=>({lab,side,n});
+const rt=(k,pts,o)=>({key:k,r:Object.assign({pts,style:'route',curved:false},o||{})});
+const chk=[[-2,0.2],[-7,0.6],[-9,0.4]];
+const pass=[
+  {id:'s:p-jet-stick-spacing',cat:'pass',group:'3-step',name:'Jet Stick Spacing',src:'OFF 05 · 4. DAY 1 3 STEP DROP BACK.pdf p1 ([12/11] NORTH RT CLAMP · 300 JET Z STICK SPACING)',
+   data:{by:'slot',prot:{scheme:'half',dir:'S',rb:'check',name:'Jet'},rt:[
+    rt(K('S',1,'Z'),[[1.5,-2.5],[4.5,-6]],{name:'Flat (6)'}),
+    rt(K('S',2,'Y'),[[0,-5],[1.6,-5]],{name:'Stick'}),
+    rt(K('W',1,'X'),[[-2,-2.5],[-15,-5]],{name:'Over (5)'}),
+    rt(K('W',2,'F'),[[0,-8],[-0.5,-7.3]],{name:'Short hook (8)'}),
+    rt(K('B',1,'H'),chk,{style:'option',curved:true,name:'Check wide'})]}},
+  {id:'s:p-jet-y-branch',cat:'pass',group:'5/7-step',name:'Jet Y Branch',src:'OFF 05 · 5. DAY 1 5-7 STEP DROP BACK.pdf p1 ([12/11] SOLO RT · 3 JET Y BRANCH)',
+   data:{by:'slot',prot:{scheme:'half',dir:'S',rb:'check',name:'Jet'},rt:[
+    rt(K('S',2,'Y'),[[0,-7],[3.5,-7]],{name:'Branch (6-8)'}),
+    rt(K('S',1,'Z'),[[1,-3],[1.2,-20]],{name:'Go'}),
+    rt(K('W',2,'F'),[[-2.5,-2],[-8,-5]],{name:'Over (5) · hot'}),
+    rt(K('W',1,'X'),[[0,-15],[-1,-18.5],[-4,-20]],{curved:true,name:'Dover (15-20)'}),
+    rt(K('B',1,'H'),chk,{style:'option',curved:true,name:'Check wide'})]}},
+  {id:'s:p-jet-z-curl-burst',cat:'pass',group:'5/7-step',name:'Jet Z Curl Burst',src:'OFF 05 · 5. DAY 1 5-7 STEP DROP BACK.pdf p3 ([21] STRONG RT Y CTR · 3 JET Z CURL BURST)',
+   data:{by:'slot',prot:{scheme:'half',dir:'S',rb:'check',name:'Jet'},rt:[
+    rt(K('S',1,'Z'),[[0,-12],[-0.8,-11.2]],{name:'Curl (12)'}),
+    rt(K('S',2,'Y'),[[-0.8,-5],[-6,-15]],{name:'Curl thru'}),
+    rt(K('W',1,'X'),[[0,-20]],{name:'Go'}),
+    rt(K('B',1,'F'),[[2.5,-1],[7,-3.5],[10,-5]],{curved:true,name:'Flat · hot'}),
+    rt(K('B',2,'H'),[[-1.5,-1.5],[-1.5,-5],[4,-5.5]],{style:'option',name:'Check burst (4-6)'})]}},
+];
+const PR=(id,name,data,src)=>({id:'s:pr-'+id,cat:'prot',group:'Shanahan (OFF 17)',name,src:src||'OFF 17 · DROPBACK PASS PROTECTIONS.pdf',data});
+const prots=[
+  PR('2-jet','2 Jet (slide left · back right)',{scheme:'half',dir:'L',rb:'check'}),
+  PR('3-jet','3 Jet (slide right · back left)',{scheme:'half',dir:'R',rb:'check'}),
+  PR('2-scat','2 Scat (slide left · back releases)',{scheme:'slide',dir:'L',rb:'release'}),
+  PR('3-scat','3 Scat (slide right · back releases)',{scheme:'slide',dir:'R',rb:'release'}),
+  PR('24-25-chip','24-25 Chip (man: OL on 4 down + Mike)',{scheme:'bob',dir:'S',rb:'check'}),
+  PR('64-65','64-65 (7-man: slide weak, TE & HB call side)',{scheme:'seven',dir:'W',rb:'block',te:1,sl:1}),
+];
+const{T,B,AP,RC,DP}=P8;const cb=(lev,d)=>[RC('C',1,'W',lev,d),RC('C',1,'S',lev,d)];
+const over=[T('E','5','W'),T('N','sh','W'),T('T','3','S'),T('E','5','S')],under=[T('E','5','W'),T('T','3','W'),T('N','sh','S'),T('E','5','S')];
+const D=(id,name,cov,pl,src)=>({id:'s:d-'+id,cat:'def',group:'Shanahan ID',name,src:src||'OFF 03 · 3B. FRONTS.pdf + 3C. COVERAGES.pdf',data:{cov,pl}});
+const defs=[
+  D('59-3','59 (3) · Over, 3 LBs in box','Cover 3',[...over,B('W','T',0.5,'W',4.5),B('M','C',1,'S',4.5),B('S','E',0.5,'S',4.5),AP('SS',2,'S',6),...cb('out',7),DP('FS','mof','S',12)]),
+  D('57-3','57 (3) · Over, Will on LOS','Cover 3',[T('W','9','W'),T('E','4','W'),T('N','sh','W'),T('T','3','S'),T('E','5','S'),B('M','C',0.8,'S',4.5),B('S','E',0.5,'S',4.5),AP('SS',2,'S',6),...cb('out',7),DP('FS','mof','S',12)]),
+  D('25-3wk','25 (3 WK) · Under, Sam on LOS','Cover 3',[...under,T('S','9','S'),B('W','T',0.5,'W',4.5),B('M','G',0,'S',4.5),AP('FS',2,'W',6),...cb('out',7),DP('SS','mof','S',12)]),
+  D('25-1-plug','25 · Cover 1 Plug (FS free)','Cover 1',[...under,T('S','9','S'),B('W','T',0.5,'W',4.5),B('M','G',0,'S',4.5),RC('SS',2,'W','in',6),...cb('in',6),DP('FS','mof','S',12.5)]),
+  D('42k-11-plug','42 King · Cover 11 Plug (nickel)','Cover 1',[...over,RC('N(W)',2,'W','in',5),B('M','G',0.5,'W',4.5),B('S','T',0.5,'S',4.5),RC('SS',2,'S','in',6),...cb('in',6),DP('FS','mof','S',12.5)]),
+];
+SEEDS8=[...forms,...runs,...pass,...prots,...defs];
+})();
+
+/* ---------- "Pro" playbook look (Shanahan-style install sheets): serif letters, level-colored defense, hot / ball-carrier fills, banner page ---------- */
+const SERIF8="Georgia,'Times New Roman',Times,serif";
+const LV8={dl:'#1d4ed8',lb:'#15803d',db:'#a0522d'};
+const DLL8=new Set(['E','T','N','DE','DT','NT','NG','DL','3T','1T','TK','EN']),LBL8=new Set(['W','M','S','B','J','R','SAM','MIKE','WILL','LB','OLB','ILB','MLB','WLB','SLB','JACK','STAR']),
+  DBL8=new Set(['C','CB','FS','SS','$','BN','NB','NK','N(W)','N(S)','DB','D','F','K','LC','RC','FC','BC','SF','BS','NICK','DIME']);
+const pro8=st=>(st.pbLook||'pro')==='pro';
+function lvCol8(p){const l=String(p.label||'').toUpperCase();if(DBL8.has(l))return LV8.db;if(LBL8.has(l))return LV8.lb;if(DLL8.has(l))return LV8.dl;return p.y>=-2.8?LV8.dl:p.y>=-7.5?LV8.lb:LV8.db}
+let CUR8=null;/* the play being drawn (set by the playSVG wrapper) */
+function hot8(play,p){return!!(play&&p.team==='O'&&play.routes.some(r=>r.pid===p.id&&/\bhot\b/i.test(r.name||'')))}
+function carrier8(play){if(!play||play.category!=='Run')return null;let best=null,bl=0;
+  play.players.filter(p=>p.team==='O'&&!OL.has(p.label)&&p.y>=2.9).forEach(p=>{play.routes.filter(r=>r.pid===p.id&&r.style==='route'&&!r.tgt).forEach(r=>{const L=r.pts.reduce((a,q,i)=>a+Math.hypot(q[0]-(i?r.pts[i-1][0]:0),q[1]-(i?r.pts[i-1][1]:0)),0);if(L>bl){bl=L;best=p}})});return best}
+{const _pp=playerPB;playerPB=function(p,o){const st=o.st;if(!pro8(st))return _pp(p,o);
+  const R=pR(p,st),x=f(p.x),y=f(p.y);
+  if(p.team==='D'&&(!p.shape||p.shape==='tri')&&(st.defSym||'letter')==='letter'&&!st.colorPlayers){
+    const lab=dLab(p,st),L=lab.length,fs=R*(L<=1?1.5:L===2?1.2:L<=4?0.95:Math.max(0.5,3.6/L));
+    let s=`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${f(fs)}" font-weight="700" fill="${p.hl&&p.color&&p.color!=='#111827'?p.color:lvCol8(p)}" font-family="${SERIF8}">${esc(lab)}</text>`;
+    s+=subSVG(p,o,R);if(o.sel)s+=`<ellipse cx="${x}" cy="${y}" rx="${f(R*1.5)}" ry="${f(R*1.5)}" fill="none" stroke="#2563eb" stroke-width=".2" stroke-dasharray=".55 .35"/>`;
+    if(o.interactive)s+=`<circle cx="${x}" cy="${y}" r="${f(Math.max(R*1.3,Math.min(o.hit,R*2.2)))}" fill="#000" fill-opacity="0" data-k="pl" data-id="${p.id}"/>`;
+    return s}
+  let q=p;if(p.team==='O'&&!st.colorPlayers&&!p.hl){const pl=CUR8;if(hot8(pl,p))q={...p,hl:true,color:'#c8102e'};else{const c=carrier8(pl);if(c&&c.id===p.id)q={...p,hl:true,color:'#1f2a5a'}}}
+  let s=_pp(q,o);if(p.team==='O')s=s.split(`font-family="${FONT}"`).join(`font-family="${SERIF8}"`).replace(/font-weight="800"/g,'font-weight="700"');
+  return s}}
+{const _ps=playSVG;playSVG=function(play,o){const prev=CUR8;CUR8=play;try{return _ps(play,o)}finally{CUR8=prev}}}
+/* page export: red banner, play-call header cell, bordered diagram, defense call bottom-left */
+function sx8(x,y,t,size,o){o=o||{};return`<text x="${f(x)}" y="${f(y)}" font-family="${o.sans?PFONT:SERIF8}" font-size="${f(size)}" font-weight="${o.w||700}" fill="${o.fill||INK}"${o.anchor?` text-anchor="${o.anchor}"`:''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(t)}</text>`}
+{const _pg=pageSVG;pageSVG=function(play,st){if(!pro8(st))return _pg(play,st);
+  const W=1100,H=850,m=24,iw=W-2*m;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<rect x="${m}" y="${m}" width="${iw}" height="${H-2*m}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  s+=`<rect x="${m+6}" y="${m+6}" width="${iw-12}" height="40" fill="#c8102e"/>`;
+  s+=sx8(W/2,m+34,fitTxt((sheetTitle(play.category)||'Playbook').toUpperCase(),24,iw-60),24,{anchor:'middle',fill:'#fff',ls:0.5});
+  const hy=m+52;s+=`<rect x="${m+6}" y="${hy}" width="${iw-12}" height="58" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  const l1=[(play.personnel?`[${play.personnel}]`:''),play.formation||''].join(' ').trim()||'',l2=play.name||play.concept||'Untitled play';
+  s+=sx8(W/2,hy+24,fitTxt(l1.toUpperCase(),20,iw-60),20,{anchor:'middle'});s+=sx8(W/2,hy+48,fitTxt(l2.toUpperCase(),20,iw-60),20,{anchor:'middle'});
+  if(!l1)s=s.replace(/(<text[^>]*>)<\/text>/,'$1</text>');
+  const rows=assignments(play).filter(r=>aText(r)),half=Math.ceil(rows.length/2),lh=18;
+  const aw=iw*0.6-12,cw=iw-12-aw-10,notes=wrapLines(play.notes,12.5,cw-20);
+  const bh=clamp(Math.max(half,notes.length)*lh+36,90,230);
+  const dy=hy+64,dh=H-m-6-bh-8-dy;
+  s+=`<rect x="${m+6}" y="${dy}" width="${iw-12}" height="${f(dh)}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  s+=diagramSVG(play,{...st,marks:false},m+8,dy+2,iw-16,dh-4,0.3);
+  if(metaLine(play).length)s+=xt(m+16,dy+20,metaTspans(play,11),11,{raw:true});
+  if(play.defense)s+=sx8(m+16,dy+dh-12,fitTxt(String(play.defense).toUpperCase(),15,iw*0.45),15);
+  if(play.protection)s+=sx8(W-m-16,dy+dh-12,fitTxt(String(play.protection).toUpperCase(),13,iw*0.4),13,{anchor:'end',fill:'#374151'});
+  const by=H-m-6-bh;
+  const box=(x,w,title)=>`<rect x="${f(x)}" y="${f(by)}" width="${f(w)}" height="${f(bh)}" fill="#fff" stroke="${INK}" stroke-width="2"/>`+sx8(x+10,by+20,title,14);
+  s+=box(m+6,aw,'ASSIGNMENTS')+box(m+6+aw+10,cw,'COACHING POINTS');
+  rows.forEach((r,i)=>{const col=i<half?0:1,row=col?i-half:i;s+=aRow(r,m+16+col*(aw/2),by+40+row*lh,12.5,aw/2-14)});
+  if(!rows.length)s+=xt(m+16,by+40,'—',13,{fill:'#9ca3af'});
+  notes.slice(0,Math.floor((bh-30)/lh)).forEach((l,i)=>s+=xt(m+aw+26,by+40+i*lh,l,12.5));
+  return s}}
+
+/* ---------- UI: quick-add dropdowns, offense/defense buttons, library tab, alignment row ---------- */
+TITLES.library='Library';
+const COVS8=['','Cover 0','Cover 1','Cover 2','Cover 3','Quarters','Cover 6','Cover 2 Man','Tampa 2','Other'];
+const grouped8=(list,fn)=>{const g=[];list.forEach(it=>{const k=it.group||'Other';let e=g.find(x=>x[0]===k);if(!e){e=[k,[]];g.push(e)}e[1].push(it)});return g.map(([k,l])=>fn(k,l)).join('')};
+function renderQuick8(){const el=$('#qAdd');if(!el)return;el.innerHTML=LIB_CATS.map(([c,n])=>`<button class="btn qdd" data-act="ddOpen" data-cat="${c}">${n.replace(' concepts','')} <span class="car">▾</span></button>`).join('')}
+function renderOff8(){const el=$('#offList8');if(!el)return;el.innerHTML=grouped8(libList8('form'),(g,l)=>`<div class="lgrp">${esc(g)}</div><div class="grid">${l.map(it=>`<button class="btn" data-act="libApply" data-id="${esc(it.id)}" data-pv="${esc(it.id)}" title="${esc(it.src||it.name)}">${esc(it.name)}</button>`).join('')}</div>`)}
+function strTxt8(){const pl=S.play;if(!pl||!pl.players.some(p=>p.team==='O'))return'';const I=offInfo8(pl),n=s=>s>0?'right':'left';
+  return`Strength: <b>${n(I.pass)}</b>${pl.str?' (set by you)':I.side[1].length!==I.side[-1].length?' (more receivers)':I.te(1)!==I.te(-1)?' (TE side)':' (wide side)'} · front sets <b>${n(I.front)}</b>`}
+function renderDef8(){const el=$('#defList8'),ctl=$('#dCtl');if(!el)return;const L=libList8('def'),ed=S.ui.dedit,pl=S.play;
+  if(ctl){const st=pl.str||0,has=pl.players.some(p=>p.team==='D');
+    ctl.innerHTML=`<div class="seg seg3" id="strSeg"><button data-act="str" data-v="0" class="${!st?'on':''}">Auto strength</button><button data-act="str" data-v="-1" class="${st===-1?'on':''}">◀ Left</button><button data-act="str" data-v="1" class="${st===1?'on':''}">Right ▶</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn ${pl.dlock?'on':''}" data-act="dlock" ${has?'':'disabled'}>${pl.dlock?'🔒 Defense locked':'🔓 Auto-align on'}</button><button class="btn" data-act="realign" ${has?'':'disabled'}>↻ Realign</button>
+    <select id="strRule" aria-label="Strength rule" title="How strength is called"><option value="pass" ${S.settings.strRule!=='te'?'selected':''}>Strength = more receivers</option><option value="te" ${S.settings.strRule==='te'?'selected':''}>Strength = TE side first</option></select></div>
+    <p class="muted" style="margin:6px 0 0">${strTxt8()}</p>`}
+  el.innerHTML=ed?L.map((it,i)=>`<div class="frm"><button class="btn" data-act="libApply" data-id="${esc(it.id)}">${esc(it.name)}</button><button class="btn icon" data-act="dsave" data-id="${esc(it.id)}" title="Save the defense on the field over this button">⤓</button><button class="btn icon" data-act="libRen" data-id="${esc(it.id)}" title="Rename / regroup">✎</button><button class="btn icon" data-act="libMove" data-id="${esc(it.id)}" data-dir="-1" ${i?'':'disabled'} title="Move up">↑</button><button class="btn icon" data-act="libMove" data-id="${esc(it.id)}" data-dir="1" ${i<L.length-1?'':'disabled'} title="Move down">↓</button><button class="btn icon danger" data-act="libDel" data-id="${esc(it.id)}" title="Delete">✕</button></div>`).join('')+
+    `<div class="row frm2"><button class="btn primary" data-act="libSave" data-cat="def">+ Save field as new defense</button><button class="btn" data-act="libRestore" data-cat="def">Restore defaults</button><button class="btn" data-act="dedit">Done</button></div><p class="muted">To build one: load the closest defense, drag players where you want them, tap a defender → <b>Align</b> to pick his rule (technique, apex, leverage on #1/#2/#3, deep half/quarter…), rename him, then ⤓ or + Save. The button stores rules, so it fits any formation.</p>`
+    :grouped8(L,(g,l)=>`<div class="lgrp">${esc(g)}</div><div class="grid">${l.map(it=>`<button class="btn ${pl.dpre===it.id?'cur':''}" data-act="libApply" data-id="${esc(it.id)}" data-pv="${esc(it.id)}">${esc(it.name)}</button>`).join('')}</div>`);
+  el.classList.toggle('fedit',!!ed);const eb=$('[data-act="dedit"].fe');if(eb)eb.classList.toggle('on',!!ed)}
+function renderAll8(){renderQuick8();renderOff8();renderDef8();if(S.ui.tab==='library')renderLib8();if(!$('#ddMenu').hidden)renderDD8()}
+/* ---- dropdown menu with live preview ---- */
+let DD8={cat:null,q:'',pv:null,lp:0,sup:0,anchor:null};
+function openDD8(cat,btn){DD8={cat,q:'',pv:null,lp:0,sup:0,anchor:btn||null};const m=$('#ddMenu');m.hidden=false;renderDD8();placeDD8();const q=$('#ddQ');if(q&&!isMobile())setTimeout(()=>q.focus(),30)}
+function closeDD8(){$('#ddMenu').hidden=true;DD8.cat=null}
+function placeDD8(){const box=$('#ddMenu .ddbox');if(!box)return;if(isMobile()||!DD8.anchor){box.style.left='';box.style.top='';box.classList.add('sheet');return}
+  box.classList.remove('sheet');const r=DD8.anchor.getBoundingClientRect(),w=Math.min(380,innerWidth-16);box.style.width=w+'px';box.style.left=Math.round(clamp(r.right-w,8,innerWidth-w-8))+'px';box.style.top=Math.round(clamp(r.bottom+6,8,innerHeight-200))+'px'}
+function renderDD8(){const c=DD8.cat;if(!c)return;const q=DD8.q.trim().toLowerCase();const L=libList8(c).filter(it=>!q||(it.name+' '+(it.group||'')+' '+(it.src||'')).toLowerCase().includes(q));
+  $('#ddTitle').textContent=LIB_NAME[c];const sv=$('#ddSave');if(sv)sv.dataset.cat=c;const mg=$('#ddManage');if(mg)mg.dataset.cat=c;
+  $('#ddList').innerHTML=L.length?grouped8(L,(g,l)=>`<div class="ddgrp">${esc(g)}</div>${l.map(it=>`<button class="dditem ${DD8.pv===it.id?'hl':''}" data-li="${esc(it.id)}">${esc(it.name)}${it.src?'<small>'+esc(it.src)+'</small>':''}</button>`).join('')}`):`<div class="empty">Nothing here yet. Set it up on the field and tap <b>+ Save current</b>.</div>`;
+  if(!DD8.pv)$('#ddPrev').innerHTML=`<span class="muted">${matchMedia('(hover:hover)').matches?'Point at a name to preview it · click to draw it':'Press and hold a name to preview · tap to draw it'}</span>`}
+function showPrev8(id,box){const it=libFind8(id);if(!it)return;box=box||$('#ddPrev');box.innerHTML=`<div class="pvsvg">${previewSVG8(it)}</div><div class="pvcap"><b>${esc(it.name)}</b>${it.src?' · '+esc(it.src):''}</div>`}
+function ddHL8(id){DD8.pv=id;$$('#ddList .dditem').forEach(b=>b.classList.toggle('hl',b.dataset.li===id));showPrev8(id)}
+function libApplyId8(id){const it=libFind8(id);if(!it)return;if(S.ui.draft)finishDraft(true);
+  if(it.cat!=='form'&&it.cat!=='def'&&!S.play.players.some(p=>p.team==='O')){toast('Load an offense first');return}
+  const res=applyLib8(S.play,it);if(res===false)return;
+  S.ui.sel=null;S.ui.draft=null;commit();syncHeader();renderCtx();render();renderTree();renderAll8();renderAssign(true);
+  const mm=res&&res.missed?` · ${res.missed} route${res.missed>1?'s':''} had no matching receiver`:'';toast(`${it.name} added${mm}`);closeDD8();closeIfMobile()}
+/* ---- library tab ---- */
+function renderLib8(){const el=$('#libList');if(!el)return;const c=S.ui.libCat||'form',q=(S.ui.libQ||'').trim().toLowerCase();
+  $('#libCats').innerHTML=LIB_CATS.map(([k,n])=>`<button class="chip ${k===c?'on':''}" data-act="libCat" data-c="${k}">${n} ${libList8(k).length}</button>`).join('');
+  const L=libList8(c),F=L.filter(it=>!q||(it.name+' '+(it.group||'')+' '+(it.src||'')).toLowerCase().includes(q));
+  el.innerHTML=F.length?grouped8(F,(g,l)=>`<div class="cathead"><span>${esc(g)}</span><span>${l.length}</span></div>${l.map(it=>{const i=L.indexOf(it);return`<div class="litem" data-pv="${esc(it.id)}"><button class="lname" data-act="libApply" data-id="${esc(it.id)}"><span>${esc(it.name)}</span><small>${esc([it.data&&it.data.cov,it.data&&it.data.pers?it.data.pers+' pers.':'',it.src?'From '+it.src:it.builtin?'Built-in':'Yours'].filter(Boolean).join(' · '))}</small></button><button class="btn icon" data-act="libPv" data-id="${esc(it.id)}" title="Preview"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn icon" data-act="libRen" data-id="${esc(it.id)}" title="Rename / regroup">✎</button><button class="btn icon" data-act="libDup" data-id="${esc(it.id)}" title="Duplicate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><button class="btn icon" data-act="libMove" data-id="${esc(it.id)}" data-dir="-1" ${i?'':'disabled'} title="Move up">↑</button><button class="btn icon danger" data-act="libDel" data-id="${esc(it.id)}" title="Delete">✕</button></div>`}).join('')}`):`<div class="empty">${L.length?'No match.':'Nothing saved here yet.'}</div>`;
+  $('#libSaveBtn').dataset.cat=c;$('#libSaveBtn').textContent='+ Save current '+{form:'formation',pass:'pass concept',run:'run concept',prot:'protection',def:'defense'}[c];$('#libRestoreBtn').dataset.cat=c}
+async function libSaveDlg8(cat){const pl=S.play,hasO=pl.players.some(p=>p.team==='O'),hasD=pl.players.some(p=>p.team==='D');
+  if(cat==='def'&&!hasD){toast('Put a defense on the field first');return}if(cat!=='def'&&!hasO){toast('Put an offense on the field first');return}
+  if(cat==='pass'&&!pl.routes.some(r=>!r.tgt&&!r.p8&&r.style!=='block')){toast('Draw some routes first');return}
+  const groups=[...new Set(libList8(cat).map(x=>x.group).filter(Boolean))];
+  const defName={form:pl.formation,pass:pl.concept||pl.name,run:pl.concept||pl.name,prot:pl.prot?(pl.prot.name||protName8(pl.prot)):'',def:pl.defense}[cat]||'';
+  const P=pl.prot||{scheme:'half',dir:'S',rb:'check'};
+  const extra={form:`<div class="field"><label>Personnel</label><input type="text" id="lsPers" value="${esc(pl.personnel||'')}" placeholder="e.g. 11, 12, 21" style="max-width:55%"></div>`,
+    pass:`<div class="field"><label>Fit routes onto</label><select id="lsBy"><option value="slot">Receiver number (#1 #2 #3, strong / weak)</option><option value="letter">Position letter (X Y Z H F)</option></select></div>${pl.prot?'<div class="field"><label>Keep the protection with it</label><input type="checkbox" id="lsProt" checked></div>':''}`,
+    run:`<p class="muted">${RUNKEY8(pl.concept)?'Saved as the '+esc(RUNC[RUNKEY8(pl.concept)])+' scheme: blocks are redrawn against whatever front is on the field.':'Saves the paths as drawn (blocks attached to defenders are left out).'}</p>`,
+    prot:`<div class="field"><label>Scheme</label><select id="lsSch">${Object.keys(PROT8).map(k=>`<option value="${k}" ${P.scheme===k?'selected':''}>${PROT8[k]}</option>`).join('')}</select></div><div class="field"><label>Slide / call side</label><select id="lsDir">${[['S','To strength'],['W','Away from strength'],['L','Left'],['R','Right']].map(([k,n])=>`<option value="${k}" ${P.dir===k?'selected':''}>${n}</option>`).join('')}</select></div><div class="field"><label>RB</label><select id="lsRb">${[['check','Check-release'],['block','Block'],['release','Free release']].map(([k,n])=>`<option value="${k}" ${P.rb===k?'selected':''}>${n}</option>`).join('')}</select></div>`,
+    def:`<div class="field"><label>Coverage</label><select id="lsCov">${COVS8.map(c=>`<option ${((pl.defense||'').includes(c)&&c)?'selected':''}>${c}</option>`).join('')}</select></div>`}[cat];
+  openModal('Save '+LIB_NAME[cat].replace(/s$/,'').toLowerCase(),`<div class="field" style="display:block"><label>Name</label><input type="text" id="lsName" value="${esc(defName)}" placeholder="e.g. Doubles Right" style="width:100%" autocomplete="off"></div>
+    <div class="field" style="display:block"><label>Group</label><input type="text" id="lsGroup" list="lsGroups" value="${esc(S.ui.lastGroup&&S.ui.lastGroup[cat]||'My '+LIB_NAME[cat].toLowerCase())}" style="width:100%" autocomplete="off"><datalist id="lsGroups">${groups.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div>${extra}
+    <div class="row"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="lsOk">Save</button></div>`);
+  setTimeout(()=>{const i=$('#lsName');if(i){i.focus();i.select()}},40);
+  $('#lsOk').onclick=()=>{const name=($('#lsName').value||'').trim().slice(0,48);if(!name){toast('Give it a name');return}const group=($('#lsGroup').value||'').trim().slice(0,40)||'Mine';
+    let data;
+    if(cat==='form')data={...snapForm8(pl),pers:($('#lsPers').value||'').trim()};
+    else if(cat==='pass'){data=snapRoutes8(pl,$('#lsBy').value);if($('#lsProt')&&$('#lsProt').checked&&pl.prot){const pp={...pl.prot};delete pp.sig;delete pp.mike;data.prot=pp}}
+    else if(cat==='run'){const k=RUNKEY8(pl.concept);data=k?{runc:k,dir:(pl.rdir||1)===offInfo8(pl).front?'S':'W'}:snapRoutes8(pl,'slot')}
+    else if(cat==='prot')data={scheme:$('#lsSch').value,dir:$('#lsDir').value,rb:$('#lsRb').value,...($('#lsSch').value==='seven'?{te:1}:{})};
+    else data={cov:$('#lsCov').value,...snapDef8(pl)};
+    const L=libList8(cat),ex=L.findIndex(x=>x.name.toLowerCase()===name.toLowerCase()&&!x.builtin);const it={id:'u:'+uid(),cat,group,name,data};
+    if(ex>=0)L[ex]={...it,id:L[ex].id};else L.push(it);libSet8(cat,L);S.ui.lastGroup={...(S.ui.lastGroup||{}),[cat]:group};
+    if(cat==='def'){pl.dpre=ex>=0?L[ex].id:it.id;pl.defense=name}if(cat==='form')pl.formation=name;if(cat==='prot'){applyProt8(pl,{...data,name});commit();render()}
+    closeModal();syncHeader();renderAll8();toast(`Saved “${name}” in ${LIB_NAME[cat]}`)}}
+const RUNKEY8=n=>{n=String(n||'').toLowerCase();return Object.keys(RUNC).find(k=>RUNC[k].toLowerCase()===n||n.startsWith(RUNC[k].toLowerCase()))||null};
+async function libRename8(id){const it=libFind8(id);if(!it)return;const L=libList8(it.cat),x=L.find(q=>q.id===id);
+  openModal('Rename',`<div class="field" style="display:block"><label>Name</label><input type="text" id="lrName" value="${esc(x.name)}" style="width:100%"></div><div class="field" style="display:block"><label>Group</label><input type="text" id="lrGroup" value="${esc(x.group||'')}" list="lrGroups" style="width:100%"><datalist id="lrGroups">${[...new Set(L.map(q=>q.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div>${it.cat==='def'?`<div class="field"><label>Coverage</label><select id="lrCov">${COVS8.map(c=>`<option ${x.data.cov===c?'selected':''}>${c}</option>`).join('')}</select></div>`:''}<div class="row"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="lrOk">Save</button></div>`);
+  $('#lrOk').onclick=()=>{const n=($('#lrName').value||'').trim();if(!n)return;x.name=n.slice(0,48);x.group=($('#lrGroup').value||'').trim().slice(0,40)||x.group;if($('#lrCov'))x.data.cov=$('#lrCov').value;libSet8(it.cat,L);closeModal();renderAll8();toast('Saved')}}
+/* ---- alignment row in the defender's floating toolbar ---- */
+function lmRow8(p){const k=p.ar?lmKey8(p.ar):'none',opts=lmOptions8(k);let grp='',h='<select class="lmsel" data-lm="1" aria-label="Alignment rule">';
+  opts.forEach(([v,n,g])=>{if(g!==grp){if(grp)h+='</optgroup>';h+=`<optgroup label="${esc(g)}">`;grp=g}h+=`<option value="${esc(v)}" ${v===k?'selected':''}>${esc(n)}</option>`});h+='</optgroup></select>';
+  const dd=p.ar&&p.ar.d!=null?p.ar.d:'';return`<div class="frow2 lmrow">${h}${p.ar&&p.ar.k!=='fix'?`<span class="fnote">Depth</span><button data-fa="lmd" data-v="-0.5">−</button><span class="fnote"><b>${dd}</b> yd</span><button data-fa="lmd" data-v="0.5">+</button>`:''}${p.ar&&(p.ar.ox||p.ar.oy)?'<button data-fa="lmre">↻ Back to rule</button>':''}</div><div class="frow2"><div class="fnote">${p.ar?'<b>'+esc(lmLabel8(p.ar))+'</b> · follows the formation'+(S.play.dlock?' (defense locked)':''):'No rule: he stays where you put him'}</div></div>`}
+
+/* ---------- wiring ---------- */
+{const _c=commit;commit=function(){hook8(S.play);const r=_c.apply(this,arguments);try{renderDef8()}catch(_){}return r}}
+{const _n=normPlay;normPlay=function(p){p=_n(p);p.players.forEach(q=>{if(q.ar!=null&&!(q.ar&&typeof q.ar==='object'&&LMK[q.ar.k]))delete q.ar});
+  if(p.str!==1&&p.str!==-1)delete p.str;if(p.dlock!=null)p.dlock=!!p.dlock;if(p.prot!=null&&!(p.prot&&typeof p.prot==='object'&&PROT8[p.prot.scheme]))delete p.prot;
+  if(typeof p.dpre!=='string')delete p.dpre;p.texts=p.texts.filter(t=>!t.mk8||typeof t.text==='string');return p}}
+{const _f=flipPlay;flipPlay=function(play){_f(play);if(play.str)play.str=-play.str;if(play.prot&&(play.prot.dir==='L'||play.prot.dir==='R'))play.prot.dir=play.prot.dir==='L'?'R':'L'}}
+{const _e=exportJSON;exportJSON=function(){const book=getBook();download(new Blob([JSON.stringify({app:'play-designer',version:2,exported:new Date().toISOString(),plays:book,library:libGet8()},null,1)],{type:'application/json'}),`playbook-${new Date().toISOString().slice(0,10)}.json`);toast(`Exported ${book.length} plays + your library`)}}
+{const _i=importText;importText=function(txt){const n=_i(txt);try{const d=JSON.parse(txt);if(d&&d.library&&d.library.lists){LIB_CATS.forEach(([c])=>{const inc=d.library.lists[c];if(!Array.isArray(inc))return;const L=libList8(c);inc.forEach(it=>{if(!it||!it.name||!it.data)return;const i=L.findIndex(x=>x.id===it.id);if(i>=0)L[i]=it;else L.push(it)});libSet8(c,L)});renderAll8();toast('Library merged from the backup')}}catch(_){}return n}}
+{const _o=openPanel;openPanel=function(tab){_o(tab);if(tab==='library')renderLib8();if(tab==='formations')renderAll8()}}
+{const _fp=ftbPlayer;ftbPlayer=function(p){let h=_fp(p);if(p.team!=='D')return h;const row=S.ui.frow;
+  h=h.replace('<button data-fa="del"',`<button data-fa="row" data-row="lm" class="${row==='lm'?'on':''}" title="Alignment rule">${FICON.tgt}<i>Align</i></button><button data-fa="del"`);
+  if(row==='lm')h+=lmRow8(p);return h}}
+{const _fa=ftbAct;ftbAct=function(a,b,o,tg){const p=S.ui.sel&&S.ui.sel.k==='pl'&&findP(S.ui.sel.id);
+  if(a==='lmd'&&p&&p.ar){p.ar.d=f(clamp((+p.ar.d||(p.ar.k==='deep'?12:p.ar.k==='tech'?1:5))+ +b.dataset.v,0.5,20));autoAlign8(S.play,{ids:[p.id],force:false});commit();FTB._sig='';render();return'skip'}
+  if(a==='lmre'&&p&&p.ar){autoAlign8(S.play,{ids:[p.id]});commit();FTB._sig='';render();return'skip'}
+  return _fa(a,b,o,tg)}}
+document.addEventListener('change',e=>{const t=e.target;if(!t)return;
+  if(t.matches&&t.matches('select[data-lm]')){const p=S.ui.sel&&findP(S.ui.sel.id);if(!p)return;if(t.value==='none'){delete p.ar;if(p.tech)p.tech.free=true}else{p.ar=arFromKey8(t.value,p.ar,S.play,p);if(S.play.dlock){S.play.dlock=false;toast('Auto-align turned back on')}autoAlign8(S.play,{ids:[p.id]})}commit();FTB._sig='';render();return}
+  if(t.id==='strRule'){S.settings.strRule=t.value;saveSettings();commit();render();renderDef8()}});
+Object.assign(A,{
+  ddOpen:(d,el)=>{if(!$('#ddMenu').hidden&&DD8.cat===d.cat){closeDD8();return}openDD8(d.cat,el)},ddClose:()=>closeDD8(),
+  libApply:d=>libApplyId8(d.id),libCat:d=>{S.ui.libCat=d.c;renderLib8()},libOpen:d=>{closeDD8();S.ui.libCat=d.cat||S.ui.libCat;if(isMobile()){closeSheet();toggleSheet('library')}else openPanel('library')},
+  libSave:d=>{closeDD8();libSaveDlg8(d.cat||S.ui.libCat||'form')},libRen:d=>libRename8(d.id),
+  libDup:d=>{const it=libFind8(d.id);if(!it)return;const L=libList8(it.cat),i=L.findIndex(x=>x.id===d.id);const c=clone(L[i]);c.id='u:'+uid();c.name=c.name+' (copy)';delete c.builtin;L.splice(i+1,0,c);libSet8(it.cat,L);renderAll8();toast('Duplicated')},
+  libDel:async d=>{const it=libFind8(d.id);if(!it)return;if(!(await confirmModal(`Delete “${it.name}”?${it.builtin?' (Restore defaults brings it back.)':''}`,'Delete')))return;libSet8(it.cat,libList8(it.cat).filter(x=>x.id!==d.id));renderAll8()},
+  libMove:d=>{const it=libFind8(d.id);if(!it)return;const L=libList8(it.cat),i=L.findIndex(x=>x.id===d.id),j=i+ +d.dir;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];libSet8(it.cat,L);renderAll8()},
+  libRestore:async d=>{if(!(await confirmModal(`Restore the default ${LIB_NAME[d.cat].toLowerCase()}? Edited defaults go back to how they shipped; your own templates stay.`,'Restore')))return;libRestore8(d.cat);renderAll8();toast('Defaults restored')},
+  libPv:d=>{const box=$('#libPrev');box.hidden=false;showPrev8(d.id,box)},
+  dedit:()=>{S.ui.dedit=!S.ui.dedit;renderDef8()},
+  dsave:async d=>{const L=libList8('def'),it=L.find(x=>x.id===d.id);if(!it)return;if(!S.play.players.some(p=>p.team==='D')){toast('Put a defense on the field first');return}
+    if(!(await confirmModal(`Save the defense on the field over “${it.name}”?`,'Save')))return;it.data={cov:it.data.cov||'',...snapDef8(S.play)};libSet8('def',L);renderDef8();toast(`Saved over “${it.name}”`)},
+  str:d=>{const v=+d.v;if(v)S.play.str=v;else delete S.play.str;commit();render();renderDef8();toast(v?`Strength set ${v>0?'right':'left'}`:'Strength: automatic')},
+  dlock:()=>{S.play.dlock=!S.play.dlock;if(!S.play.dlock){delete S.play.dsig}commit();render();renderDef8();toast(S.play.dlock?'Defense locked: it stays put when the offense moves':'Auto-align on')},
+  realign:()=>{const pl=S.play,D=pl.players.filter(p=>p.team==='D');if(!D.length)return;const I=offInfo8(pl),sl=lineSlots(pl);let inf=0;
+    D.forEach(p=>{if(!p.ar||!p.ar.k){p.ar=inferAr8(pl,p,I,sl);inf++}});pl.dlock=false;autoAlign8(pl,{force:true});commit();render();renderDef8();toast(inf?`Realigned · rules read from where ${inf} defender${inf>1?'s were':' was'} standing`:'Realigned to the formation')},
+});
+{const W=(k,fn)=>{const o=A[k];if(o)A[k]=(d,el)=>{fn(d);return o(d,el)}};
+  W('runc',()=>{delete S.play.prot});W('blocks',()=>{delete S.play.prot});W('clearRoutes',()=>{delete S.play.prot;S.play.texts=S.play.texts.filter(t=>!t.mk8)});
+  W('clearTeam',d=>{if(d.team==='D'){delete S.play.dsig;delete S.play.dpre;S.play.texts=S.play.texts.filter(t=>!t.mk8)}});
+  W('newPlay',()=>{});}
+/* legacy calls by old button names keep working */
+/* old front buttons (UI only) map to the rule presets; programmatic placeFront (samples, upgrades) keeps the exact legacy spots */
+{const _af=A.front;A.front=d=>{const id=LEGACY_DEF8[d.name];const it=id&&libList8('def').find(x=>x.name===id);if(!it)return _af(d);applyDefPreset8(S.play,it);S.play.defense=d.name;S.ui.sel=null;commit();renderCtx();render();renderTree();toast(`${it.name} — aligned to the formation`);closeIfMobile()}}
+/* dropdown events: hover previews, press-and-hold previews on touch, tap draws */
+(()=>{const m=document.createElement('div');m.id='ddMenu';m.hidden=true;m.innerHTML=`<div class="ddbox"><div class="ddhead"><b id="ddTitle"></b><input type="search" id="ddQ" placeholder="Search…" autocomplete="off"><button class="btn icon" data-act="ddClose" aria-label="Close">✕</button></div><div class="ddprev" id="ddPrev"></div><div class="ddlist" id="ddList"></div><div class="ddfoot"><button class="btn" id="ddSave" data-act="libSave">+ Save current</button><button class="btn" id="ddManage" data-act="libOpen">Manage…</button></div></div>`;document.body.appendChild(m);
+  m.addEventListener('pointerdown',e=>{if(e.target===m)closeDD8()});
+  $('#ddQ').addEventListener('input',e=>{DD8.q=e.target.value;renderDD8()});
+  const L=$('#ddList');let tm=0;
+  L.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.dditem');if(b&&DD8.pv!==b.dataset.li)ddHL8(b.dataset.li)});
+  L.addEventListener('pointerdown',e=>{const b=e.target.closest('.dditem');if(!b||e.pointerType==='mouse')return;DD8.lp=0;clearTimeout(tm);tm=setTimeout(()=>{DD8.lp=1;ddHL8(b.dataset.li);if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}},380)});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>L.addEventListener(t,()=>clearTimeout(tm)));
+  L.addEventListener('contextmenu',e=>{if(e.target.closest('.dditem'))e.preventDefault()});
+  L.addEventListener('click',e=>{const b=e.target.closest('.dditem');if(!b)return;if(DD8.lp){DD8.lp=0;return}libApplyId8(b.dataset.li)});
+  window.addEventListener('resize',()=>{if(!m.hidden)placeDD8()});
+  /* library tab + buttons: hover / long-press preview */
+  let tm2=0,pvT=null;const pv=(id,el)=>{const box=$('#libPrev');if(!box)return;box.hidden=false;showPrev8(id,box)};
+  document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const r=e.target.closest&&e.target.closest('#libList [data-pv]');if(r&&pvT!==r.dataset.pv){pvT=r.dataset.pv;pv(pvT)}});
+  document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('#libList [data-pv]');if(!r||e.pointerType==='mouse')return;clearTimeout(tm2);tm2=setTimeout(()=>{pv(r.dataset.pv);S.ui.lpSup=Date.now()},420)},true);
+  document.addEventListener('pointerup',()=>clearTimeout(tm2),true);
+  document.addEventListener('click',e=>{if(S.ui.lpSup&&Date.now()-S.ui.lpSup<900&&e.target.closest&&e.target.closest('#libList')){e.stopPropagation();e.preventDefault();S.ui.lpSup=0}},true);
+  document.addEventListener('input',e=>{if(e.target&&e.target.id==='libQ'){S.ui.libQ=e.target.value;renderLib8()}});
+})();
+Object.assign(A,{exportJSON:()=>exportJSON()});
+{const _b=boot;boot=function(){try{if(!S.settings.pbLook)S.settings.pbLook='pro'}catch(_){}try{libMigrate8()}catch(e){console.warn(e)}_b();renderAll8()}}
+
+{const _rq=renderQuick8;renderQuick8=function(){_rq();const a=$('#qAdd'),b=$('#qAdd2');if(a&&b)b.innerHTML=a.innerHTML}}
+
 boot();
-window.PD={getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={offInfo8,offSig8,autoAlign8,alignBase8,inferAr8,lmBase8,lmLabel8,lmKey8,arFromKey8,defPresets8,applyDefPreset8,snapDef8,legacyToPreset8,applyProt8,protName8,protSig8,applyRunTpl8,libList8,libSet8,libGet8,libAll8,libFind8,libRestore8,libMigrate8,snapForm8,applyFormation8,snapRoutes8,applyRoutes8,applyLib8,previewSVG8,hook8,renderAll8,renderLib8,openDD8,closeDD8,libApplyId8,LIB_KEY,LIB_CATS,SEEDS8:()=>SEEDS8,openPanel,getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
