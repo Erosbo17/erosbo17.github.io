@@ -321,7 +321,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v10-2026-12-16-spacing';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v11-2026-12-17-align';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -3020,7 +3020,7 @@ function sep8(D,out,I){const ids=D.map(p=>p.id).filter(id=>out[id]);const MIN=2.
   for(let it=0;it<6;it++){let moved=false;
     for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=out[ids[i]],b=out[ids[j]];const dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd>=MIN)continue;
       const aFix=!!a.tech,bFix=!!b.tech;if(aFix&&bFix)continue;
-      const m=aFix?b:bFix?a:(Math.abs(b.y)>=Math.abs(a.y)?b:a),o=m===a?b:a;
+      const m=aFix?b:bFix?a:(a.win&&!b.win)?b:(b.win&&!a.win)?a:(Math.abs(b.y)>=Math.abs(a.y)?b:a),o=m===a?b:a;
       if(Math.abs(o.y)<2.6&&Math.abs(m.y)<4){m.y=Math.min(m.y,o.y-MIN);moved=true;continue}/* backer over a lineman: stay at backer depth */
       let ux=m.x-o.x,uy=m.y-o.y;if(Math.hypot(ux,uy)<0.05){ux=(m.x>=I.cx?1:-1);uy=0}const l=Math.hypot(ux,uy),need=MIN-dd;
       if(Math.abs(uy)<0.6){m.x+=ux/l*need+Math.sign(ux||1)*0.05}else{m.x+=ux/l*need;m.y+=uy/l*need}moved=true}
@@ -3185,6 +3185,107 @@ function applyProt8(play,P,o){o=o||{};const I=offInfo8(play);const ol=I.ol.map(x
 /* run concepts from the library: the built-in run engine, with the side picked relative to the formation */
 function applyRunTpl8(play,d){const I=offInfo8(play);let dir=d.dir==='L'?-1:d.dir==='R'?1:d.dir==='W'?-I.front:I.front;
   const prev=window.__pdQuiet;const ok=applyRun(play,d.runc,dir);if(ok){try{tidyRun(play)}catch(_){}play.concept=d.name||RUNC[d.runc]||play.concept}return ok}
+
+/* ---------- v11: secondary + linebacker landmarks by coverage family. The DL techniques are untouched.
+   Sources: Erik's OneDrive playbooks (2015 Falcons, 2017 Seahawks, 2013 Boston College, 2015 Texans, UGA) + MatchQuarters / clinic landmarks.
+   Depth x width notation from the books: Sky/curl-flat 7x2 outside #2, Quarters safety 10x1 on #2, Cover 3 corner 1x7, Cover 2 corner 1x5. ---------- */
+const SAFE11=/^(SS|FS|S\/S|F\/S|R|ROV|ROVER|ROB|ROBBER|K|KAT)$/i;
+function cov11(play,D){const c=String(play.dcov||play.defense||'');
+  if(/quarter|cover ?4\b|\bqtr/i.test(c))return'Q';if(/cover ?6/i.test(c))return'C6';if(/cover ?2|tampa/i.test(c))return'C2';
+  if(/cover ?0/i.test(c))return'C0';if(/cover ?1|man\b/i.test(c))return'C1';if(/cover ?3/i.test(c))return'C3';
+  const z=D.map(p=>p.ar.k==='deep'?p.ar.z:'');if(z.includes('qtr')&&z.includes('half'))return'C6';if(z.includes('qtr'))return'Q';if(z.includes('half'))return'C2';
+  if(z.includes('mof'))return D.some(p=>p.ar.k==='rcv'&&p.ar.lev==='in')?'C1':'C3';return'C0'}
+function role11(p,o,fam){const a=p.ar,lab=String(p.label||'');
+  if(a.k==='tech')return o&&!o.tech?'ovh':'tech';
+  if(a.k==='deep')return'deep';if(a.k==='fix')return'fix';
+  if(a.k==='rcv'&&(+a.n||1)===1&&!SAFE11.test(lab))return'cb';
+  if(SAFE11.test(lab))return(a.k==='rcv'&&(fam==='C1'||fam==='C0'))?'man':'roll';
+  if(a.k==='rcv')return'man';
+  if(a.k==='apex'||(a.k==='box'&&a.ref==='E'))return'ovh';
+  return'box'}
+function refine11(play,D,out,I){
+  const fam=cov11(play,D),sl=lineSlots(play),cx=I.cx,P=I.pass,YWd=YW;
+  const Ls=s=>I.side[s]||[],n=(s,k)=>Ls(s)[k-1]||null,det=o=>!!(o&&o.det);
+  const teOf=s=>Ls(s).filter(o=>o.att).sort((a,b)=>(b.x-a.x)*s)[0]||null;
+  const bunch=s=>{const L=Ls(s).filter(o=>o.det);return L.length>=2&&Math.abs(L[0].x-L[1].x)<3.2};
+  const trips=s=>Ls(s).length>=3;
+  const G=s=>sl[String(s)].G.x,T=s=>sl[String(s)].T.x;
+  const R={};D.forEach(p=>{if(out[p.id])R[p.id]=role11(p,out[p.id],fam)});
+  const S_=p=>lmSide8(I,p.ar);const set=(p,x,y,extra)=>{out[p.id]=Object.assign({x:clamp(x,0.8,YWd-0.8),y:-Math.abs(y)},extra||{})};
+  const rel={},relU={};/* receiver id -> defenders aligned on him (relU: underneath only) */const mark=(o,p)=>{if(!o)return;(rel[o.p.id]=rel[o.p.id]||[]).push(p.id);if(R[p.id]!=='deep')relU[o.p.id]=1};
+  /* ---- corners ---- */
+  D.filter(p=>R[p.id]==='cb').forEach(p=>{const s=S_(p),n1=n(s,1),n2=n(s,2);let sf=fam;
+    if(fam==='C6')sf=(+p.ar.d||7)<=5.5?'C2':'Q';
+    if(det(n1)){mark(n1,p);
+      if(det(n2)&&Math.abs(n2.x-n1.x)<3.2){/* bunch / stack: corner takes the point (outside) man */const y=sf==='C1'||sf==='C0'?5:sf==='C2'?5.5:6.5;return set(p,n1.x+s*1.0,y)}
+      const toSide=s>0?YWd-n1.x:n1.x;
+      switch(sf){case'C0':return set(p,n1.x-s*0.6,4);case'C1':return set(p,n1.x-s*0.6,5);case'C2':return set(p,n1.x+s*0.8,5);
+        case'Q':return set(p,n1.x+s*(toSide<11?-0.6:0.6),7);default:return set(p,n1.x+s*0.6,7.5)}}
+    const te=teOf(s);if(te){mark(te,p);return set(p,te.x+s*3.5,5.5)}/* nub: force / contain width */
+    return set(p,I.edge(s)+s*5,6)});
+  /* ---- deep safeties ---- */
+  D.filter(p=>R[p.id]==='deep').forEach(p=>{const s=S_(p),z=p.ar.z||'mof',n1=n(s,1),n2=n(s,2),te=teOf(s),d=+p.ar.d||12;
+    if(z==='mof'){const np=Ls(P).length,nw=Ls(-P).length;return set(p,cx+P*(np>=3&&nw<=1?1.5:np>nw?0.8:0),clamp(d,12,13))}
+    if(z==='half'){let w=det(n1)?clamp(Math.abs(n1.x-cx)*0.5,5.5,9):5.5;const other=Ls(-s).length,mine=Ls(s).length;
+      if(mine>=3)w=Math.min(10,w+0.8);if(mine<=1&&other>=3)w=Math.max(4.5,w-2.5);return set(p,cx+s*w,12.5)}
+    /* quarters */
+    if(bunch(s)){const B=Ls(s).filter(o=>o.det&&Math.abs(o.x-Ls(s)[0].x)<6);const mx=B.reduce((a,o)=>a+o.x,0)/B.length;B.forEach(o=>mark(o,p));return set(p,mx-s*0.3,9.5)}
+    if(det(n2)){mark(n2,p);return set(p,n2.x-s*(trips(s)?1.0:0.8),10)}
+    if(te){mark(te,p);return set(p,te.x+s*0.6,9)}
+    return set(p,I.edge(s)+s*(Ls(-s).length>=3?2.5:2.0),10.5)});/* solo / poach landmark */
+  /* ---- man players (Cover 1 / 0): inside leverage on #2, head-up a TE, else the near back ---- */
+  D.filter(p=>R[p.id]==='man').forEach(p=>{const s=S_(p),k=+p.ar.n||2,t=n(s,k)||n(s,2),te=teOf(s),safe=SAFE11.test(p.label);
+    if(det(t)){mark(t,p);return set(p,t.x-s*0.8,safe?6:5)}
+    if(t&&t.att){mark(t,p);return set(p,t.x,5.5)}
+    if(te){mark(te,p);return set(p,te.x,5.5)}
+    return set(p,I.edge(s)+s*1.5,6)});
+  /* ---- rolled / down safeties (single-high): Sky 7x2 outside #2, or 2-3 outside the TE ---- */
+  const roll={};
+  D.filter(p=>R[p.id]==='roll').forEach(p=>{const s=S_(p),n1=n(s,1),n2=n(s,2),n3=n(s,3),te=teOf(s);roll[s]=p.id;
+    if(det(n2)){mark(n2,p);return set(p,n2.x+s*1.5,7)}
+    if(te){mark(te,p);return set(p,te.x+s*2.5,6.5)}
+    if(det(n1))return set(p,n1.x-s*Math.min(6,Math.max(3,Math.abs(n1.x-I.edge(s))*0.45)),7);
+    return set(p,I.edge(s)+s*3,6.5)});
+  /* ---- overhangs: Sam / nickel / star / bandit ---- */
+  D.filter(p=>R[p.id]==='ovh').forEach(p=>{const s=S_(p),n2=n(s,2),n3=n(s,3),te=teOf(s),inner=I.emol(s),o=out[p.id];
+    const dd=+p.ar.d||5,lab=String(p.label);
+    if(p.ar.k==='box'&&te&&!(det(n2)&&trips(s)))return;/* 4-3 Sam walked up outside the TE: keep */
+    if(det(n2)){
+      if(bunch(s)){const BB=Ls(s).filter(q=>q.det&&Math.abs(q.x-Ls(s)[0].x)<6),B=BB.slice().sort((a,b)=>(a.x-b.x)*s)[0];BB.forEach(o=>mark(o,p));return set(p,B.x-s*0.6,4.5)}
+      if(det(n3)){mark(n2,p);mark(n3,p);return set(p,(n2.x+n3.x)/2,5)}
+      const g=Math.abs(n2.x-inner);mark(n2,p);
+      if(roll[s])return set(p,inner+s*Math.min(g/2,6),5);/* the Sky safety owns curl-flat: hook-curl apex inside him */
+      return set(p,n2.x-s*clamp(g*0.3,1,3),4.75)}
+    if(te){mark(te,p);return set(p,te.x+s*2.2,clamp(dd,3.5,5))}
+    if(o&&o.tech)return;/* on the line vs no receiver: stays an edge */
+    return set(p,G(s)+s*1.0,4.5,{box:s,inbox:1})});/* nothing to walk out on: back in the box */
+  /* ---- box backers: gap windows, bump to trips, 10-tech Will ---- */
+  const box=D.filter(p=>R[p.id]==='box');
+  box.forEach(p=>{const s=lmSide8(I,p.ar),o=out[p.id],a=p.ar;const ref=a.ref==='C'?sl.C.x:a.ref==='G'?G(s):a.ref==='T'?T(s):I.emol(s);let x=ref+s*(+a.o||0);const n2=n(s,2);
+    if(trips(P)&&!I.empty){if(s===P)x+=s*1.0;else x=cx+s*1.2}
+    else if(I.empty){const n3=n(s,3);if(s===P&&det(n3)){x=(I.edge(s)+s*0.8+n3.x)/2;mark(n3,p)}}
+    else if(det(n2)&&!teOf(s)&&!D.some(q=>R[q.id]==='ovh'&&S_(q)===s)&&!D.some(q=>(R[q.id]==='roll')&&S_(q)===s))x+=s*1.2;
+    set(p,x,clamp(-o.y,4.5,5.2),{box:s})});
+  /* ---- anyone left uncovered: a detached #2 nobody relates to gets the nearest box backer at the apex ---- */
+  [-1,1].forEach(s=>{const n2=n(s,2);if(!det(n2)||(I.empty?relU:rel)[n2.p.id])return;
+    const cand=box.filter(p=>out[p.id].box===s).sort((a,b)=>(out[b.id].x-out[a.id].x)*s)[0];if(!cand)return;
+    const inner=I.emol(s),g=Math.abs(n2.x-inner);mark(n2,cand);set(cand,inner+s*Math.min(g/2,6),5,{box:s,walk:1})});
+  /* ---- never directly behind a DL: slide a box backer to the nearest open window (uncovered OL or gap) ---- */
+  const dl=D.filter(p=>out[p.id]&&out[p.id].tech).map(p=>out[p.id].x);
+  const ol=I.ol.map(o=>o.x).sort((a,b)=>a-b);const win=[];ol.forEach((x,i)=>{win.push(x);if(i)win.push((x+ol[i-1])/2)});
+  if(ol.length){win.push(ol[0]-1.1);win.push(ol[ol.length-1]+1.1)}
+  const placed=[];const B2=[...box,...D.filter(p=>R[p.id]==='ovh'&&out[p.id]&&out[p.id].inbox)];
+  B2.sort((a,b)=>((out[b.id].x-cx)*P>0)-((out[a.id].x-cx)*P>0)||Math.abs(out[a.id].x-cx)-Math.abs(out[b.id].x-cx)).forEach(p=>{const o=out[p.id];if(o.walk){placed.push(o.x);return}
+    if(Math.abs(o.x-cx)>I.eR-cx+2.5){placed.push(o.x);return}
+    const ok=x=>(!dl.length||Math.min(...dl.map(d=>Math.abs(d-x)))>=1.25)&&placed.every(q=>Math.abs(q-x)>=2.0);
+    if(!ok(o.x)){let best=null;for(let k=1;k<=35&&best==null;k++)for(const sg of[-1,1]){const x=o.x+sg*k*0.1;if(ok(x)){best=x;break}}if(best!=null)o.x=best}
+    placed.push(o.x)});
+  /* backers keep their windows when spacing out: only overhangs / safeties give ground */
+  B2.forEach(p=>{out[p.id].win=1});
+  sep8(D,out,I);
+  return fam}
+{const _ab=alignBase8;alignBase8=function(play,D){const r=_ab(play,D);try{r.fam=refine11(play,D,r.out,r.I)}catch(e){console.warn('align11',e)}return r}}
+{const _ap=applyDefPreset8;applyDefPreset8=function(play,it){const d=(it&&it.data)||it||{};play.dcov=d.cov||'';return _ap(play,it)}}
 
 /* ---------- template library: formations, pass concepts, run concepts, protections, defenses ---------- */
 const LIB_KEY='pd_lib_v1';
@@ -3413,10 +3514,19 @@ function fy10(y,w){return y+w*(fy0_10(y)-y)}
 function fyInv10(Y,w){let lo=-200,hi=200;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(fy10(m,w)<Y)lo=m;else hi=m}return(lo+hi)/2}
 function d2w10(ball){const M=dxMap10(ball);return q=>{const x=M.inv(q[0]);return[x,fyInv10(q[1],wx10(x,ball))]}}
 function w2d10(ball){const M=dxMap10(ball);return(x,y)=>[M.f(x),fy10(y,wx10(x,ball))]}
+/* v11: off-ball defenders are drawn relative to the offensive landmarks they key, so leverage reads true on the spread drawing:
+   within 2 yds of a receiver/lineman the offset stays in true yards; between landmarks they keep their fraction (an apex stays the apex) */
+function defX11(play){if(!on10())return null;const M=dxMap10(play.ball);
+  const xs=[...new Set(play.players.filter(p=>p.team==='O').map(p=>Math.round(p.x*20)/20))].sort((a,b)=>a-b);if(!xs.length)return null;
+  const L=[0,...xs.filter(x=>x>0.3&&x<YW-0.3),YW];
+  return x=>{let i=0;while(i<L.length-2&&L[i+1]<x)i++;const a=L[i],b=L[i+1],fa=M.f(a),fb=M.f(b);
+    const t=b>a?clamp((x-a)/(b-a),0,1):0,lin=fa+t*(fb-fa);
+    let ref=null,dm=1e9;xs.forEach(r=>{const d=Math.abs(r-x);if(d<dm){dm=d;ref=r}});
+    const near=M.f(ref)+(x-ref)*(Math.abs(ref-play.ball)<=DX10.B?1.35:1),w=clamp((dm-2)/2,0,1);return clamp((1-w)*near+w*lin,0.6,YW-0.6)}}
 function dispPlay10(play){
   const c=clone(play),P=w2d10(play.ball);Object.defineProperty(c,'_disp',{value:1});Object.defineProperty(c,'_inv',{value:d2w10(play.ball)});
   const W=new Map(play.players.map(p=>[p.id,p]));
-  c.players.forEach(p=>{const w=W.get(p.id);const q=P(w.x,w.y);p.x=q[0];p.y=q[1];if(p.tech&&p.tech.d!=null)p.tech.d=fy10(p.tech.d,wx10(w.x,play.ball))});
+  const DX=defX11(play);c.players.forEach(p=>{const w=W.get(p.id);const q=P(w.x,w.y);p.x=q[0];p.y=q[1];if(DX&&w.team==='D'&&!w.tech)p.x=DX(w.x);if(p.tech&&p.tech.d!=null)p.tech.d=fy10(p.tech.d,wx10(w.x,play.ball))});
   const T=a=>a.map(q=>{const d=P(q[0],q[1]);return q.length>2?[d[0],d[1],...q.slice(2)]:d});
   play.routes.forEach((r,i)=>{const cr=c.routes[i];const a=routeAbs0(play,r);if(!a)return;const ad=T(a);
     if(r.pid){const p=c.players.find(q=>q.id===r.pid);if(!p)return;cr.ox=ad[0][0]-p.x;cr.oy=ad[0][1]-p.y}else{cr.ox=ad[0][0];cr.oy=ad[0][1]}
