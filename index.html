@@ -321,7 +321,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v9-2026-12-10-library';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v10-2026-12-16-spacing';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -488,6 +488,7 @@ body.fs-dark #stage{background:#24272d}
           <div class="field"><label>Ball on <b id="vBallOn"></b></label><input type="range" min="1" max="99" step="1" data-set="ballOn"></div>
           <div class="field"><label>Field look</label><div class="seg" data-seg="fieldStyle"><button data-act="set" data-key="fieldStyle" data-val="playbook">Playbook</button><button data-act="set" data-key="fieldStyle" data-val="white">Whiteboard</button><button data-act="set" data-key="fieldStyle" data-val="green">Grass</button></div></div>
           <div class="field"><label>Playbook look</label><div class="seg" data-seg="pbLook"><button data-act="set" data-key="pbLook" data-val="pro">Pro sheet</button><button data-act="set" data-key="pbLook" data-val="classic">Classic</button></div></div>
+          <div class="field"><label>Line spacing</label><div class="seg" data-seg="lineSp"><button data-act="set" data-key="lineSp" data-val="spread">Spread (readable)</button><button data-act="set" data-key="lineSp" data-val="tight">True yards</button></div></div>
           <div class="field"><label>Faint yard lines &amp; hashes</label><label class="switch"><input type="checkbox" data-set="marks"><span></span></label></div>
           <div class="field"><label>Yard numbers</label><label class="switch"><input type="checkbox" data-set="numbers"><span></span></label></div>
           <div class="field"><label>Hash marks</label><div class="seg" data-seg="hash"><button data-act="set" data-key="hash" data-val="hs">HS</button><button data-act="set" data-key="hash" data-val="college">College</button><button data-act="set" data-key="hash" data-val="nfl">NFL</button></div></div>
@@ -974,7 +975,7 @@ function playSVG(play,o){
   anchorDL(play);
   let s=fieldSVG(o.R,o.st,o.thumb);
   play.zones.forEach(z=>s+=zoneSVG(z,{...o,sel:sel.k==='zn'&&sel.id===z.id}));
-  s+=gapSVG(play,o)+routesSVG(play,o,sel)+dblSVG(play,o);
+  s+=routesSVG(play,o,sel)+dblSVG(play,o)+gapSVG(play,o);
   if(!(isPB(o.st)&&play.players.some(p=>p.team==='O'&&p.label==='C'&&Math.abs(p.x-play.ball)<1.2)))s+=`<ellipse cx="${f(play.ball)}" cy="0" rx=".5" ry=".32" fill="${isPB(o.st)?'#6b4a2b':'#92400e'}" stroke="#fff" stroke-width=".07"/>`;
   play.texts.forEach(t=>s+=textSVG(t,{...o,play,sel:sel.k==='tx'&&sel.id===t.id}));
   play.players.forEach(p=>s+=playerSVG(p,{...o,sel:sel.k==='pl'&&sel.id===p.id}));
@@ -1016,7 +1017,7 @@ function techMarks(play,o){
   });
   s+='</g>';
   if(st.techLabels)ds.forEach(p=>{const n=TECH_NAME(p.tech.t),fs=R*(o.thumb?1:0.85);
-    s+=`<text x="${f(p.x+R*1.05)}" y="${f(p.y-R*1.05)}" dy=".35em" text-anchor="start" font-size="${f(fs)}" font-weight="700" fill="${light?'#4b5563':'#e2e8f0'}" font-style="italic" font-family="${FONT}" pointer-events="none">${esc(n)}</text>`});
+    s+=`<text x="${f(p.x)}" y="${f(p.y-R*1.32)}" dy=".35em" text-anchor="middle" font-size="${f(R*(o.thumb?0.9:0.74))}" font-weight="800" fill="${light?'#334155':'#e2e8f0'}" stroke="${light?'#ffffff':'#0b1120'}" stroke-width="${f(R*0.2)}" paint-order="stroke" stroke-linejoin="round" font-family="${FONT}" pointer-events="none">${esc(n)}</text>`});
   return s;
 }
 function playRegion0(st,play){let y0=-st.down;if(play){const d=deepestY(play);if(d<y0+2.5)y0=Math.max(-110,Math.floor((d-2.5)/5)*5)}return{x0:-1,x1:YW+1,y0,y1:st.back}}
@@ -1887,15 +1888,15 @@ function measureSVG0(play,o){
   let s='<g data-measure="1" pointer-events="none">';
   list.forEach(r=>{const a=routeAbs(play,r);if(!a||a.length<2)return;
     const P=a.filter((q,i)=>i===0||i===a.length-1||q[2]!=='c');
-    for(let i=1;i<P.length;i++){const A=P[i-1],B=P[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);
+    const W8=play._inv||(q=>q);for(let i=1;i<P.length;i++){const A=P[i-1],B=P[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),Aw=W8(A),Bw=W8(B),dxw=Bw[0]-Aw[0],dyw=Bw[1]-Aw[1],Lw=Math.hypot(dxw,dyw);
       const nx=-dy/(L||1),ny=dx/(L||1),sg=ny>0?-1:1;
-      if(L>=1.5){s+=T((A[0]+B[0])/2+nx*sg*fs*1.2,(A[1]+B[1])/2+ny*sg*fs*1.2,`${Math.round(L)} yd`);
-        let deg=Math.round(Math.atan2(-dy,dx)*180/Math.PI);if(deg<0)deg+=360;
+      if(L>=1.5){s+=T((A[0]+B[0])/2+nx*sg*fs*1.2,(A[1]+B[1])/2+ny*sg*fs*1.2,`${Math.round(Lw)} yd`);
+        let deg=Math.round(Math.atan2(-dyw,dxw)*180/Math.PI);if(deg<0)deg+=360;
         s+=T(A[0]+dx/L*fs*2.6-nx*sg*fs*1.1,A[1]+dy/L*fs*2.6-ny*sg*fs*1.1,`${deg}°`)}
       const nxt=P[i+1];
-      if(L>=0.8){if(nxt){const side=Math.sign(nxt[0]-B[0])||1;s+=T(B[0]-side*fs*0.9,B[1]-fs*0.2,`${Math.round(-B[1])} Yds`,side>0?'end':'start')}
-        else if(Math.abs(dx)>Math.abs(dy)){const side=Math.sign(dx)||1;s+=T(B[0]+side*fs*1.3,B[1],`${Math.round(-B[1])} Yds`,side>0?'start':'end')}
-        else s+=T(B[0],B[1]+(dy<0?-1:1)*fs*1.5,`${Math.round(-B[1])} Yds`)}
+      if(L>=0.8){if(nxt){const side=Math.sign(nxt[0]-B[0])||1;s+=T(B[0]-side*fs*0.9,B[1]-fs*0.2,`${Math.round(-Bw[1])} Yds`,side>0?'end':'start')}
+        else if(Math.abs(dx)>Math.abs(dy)){const side=Math.sign(dx)||1;s+=T(B[0]+side*fs*1.3,B[1],`${Math.round(-Bw[1])} Yds`,side>0?'start':'end')}
+        else s+=T(B[0],B[1]+(dy<0?-1:1)*fs*1.5,`${Math.round(-Bw[1])} Yds`)}
     }});
   return s+'</g>';
 }
@@ -2440,11 +2441,11 @@ function dblSVG(play,o){if(o.st.dbr==='off'||o.thumb)return'';let s='';const see
     s+=`<path d="M${f(x0)} ${f(y-R*0.28)}V${f(y)}H${f(x1)}V${f(y-R*0.28)}" fill="none" stroke="${col}" stroke-width="${f((o.sw||0.3)*0.55)}" stroke-linejoin="round" pointer-events="none" data-dbl="1"/>`});
   return s}
 function gapSVG(play,o){const m=o.st.gaps;if(!m||m==='off'||o.thumb)return'';
-  const K=runCtx(play,1);if(!K.C)return'';const L=K.line,ci=L.indexOf(K.C),col=isLight(o.st)?'#2563eb':'#93c5fd',bg=gapBg(o.st),fs=0.78;let s='';
+  const K=runCtx(play,1);if(!K.C)return'';const L=K.line,ci=L.indexOf(K.C),col=isLight(o.st)?'#2563eb':'#93c5fd',bg=gapBg(o.st),fs=(typeof on10==='function'&&on10()?1:0.78);let s='';
   const T=(x,t)=>`<text x="${f(x)}" y="0" dy=".36em" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${col}" stroke="${bg}" stroke-width="${f(fs*0.28)}" paint-order="stroke" font-family="${FONT}" pointer-events="none">${t}</text>`;
   for(const s2 of[-1,1]){const side=[];for(let i=ci;i>=0&&i<L.length;i+=s2)side.push(L[i]);
-    if(m==='gaps'){const lab=['A','B','C','D','E'];for(let i=1;i<=side.length;i++){const a=side[i-1],b=side[i];const x=b?(a.x+b.x)/2:a.x+s2*1.3;if(lab[i-1])s+=T(x,lab[i-1])}}
-    else{side.forEach((p,i)=>{if(i===0&&s2>0)return;const n=i===0?0:s2<0?2*i-1:2*i;if(n<=9)s+=T(p.x,n)});const n=s2<0?2*side.length-1:2*side.length;if(n<=9)s+=T(side[side.length-1].x+s2*1.6,n)}}
+    if(m==='gaps'){const lab=['A','B','C','D','E'];for(let i=1;i<=side.length;i++){const a=side[i-1],b=side[i];const x=b?(a.x+b.x)/2:a.x+s2*(typeof on10==='function'&&on10()?1.8:1.3);if(lab[i-1])s+=T(x,lab[i-1])}}
+    else{side.forEach((p,i)=>{if(i===0&&s2>0)return;const n=i===0?0:s2<0?2*i-1:2*i;if(n<=9)s+=T(p.x,n)});const n=s2<0?2*side.length-1:2*side.length;if(n<=9)s+=T(side[side.length-1].x+s2*(typeof on10==='function'&&on10()?2.2:1.6),n)}}
   return s}
 /* ---------- custom formation / defense / front buttons ---------- */
 function formDefaults(team){const src=team==='O'?OFF:team==='D'?DEF:FRONTS;return Object.keys(src).map(n=>({id:'b:'+n,name:n,bi:n}))}
@@ -2959,25 +2960,44 @@ function offSig8(play){/* structural: 1-yd buckets relative to the ball, so a sm
 /* ---------- landmarks ---------- */
 const LMK={tech:'Technique',box:'Box',apex:'Apex',rcv:'On receiver',deep:'Deep',fix:'Spot'};
 function lmSide8(I,ar){const s=ar.s||'S';if(s==='F')return I.field||I.pass;if(s==='B')return-(I.field||I.pass);const b=(ar.k==='tech'||ar.k==='box')?I.front:I.pass;return s==='W'?-b:b}
-function lmBase8(play,I,sl,ar,cover){
+const LBL10=new Set(['S','W','B','J','R','SAM','WILL','OLB','LB','JACK','STAR','$','N(W)','N(S)','NB','NK','BN']);
+function lmBase8(play,I,sl,ar,cover,lab){
   const s=lmSide8(I,ar),d=ar.d!=null?+ar.d:null,L=I.side[s]||[],det=L.filter(o=>o.det);
   switch(ar.k){
-    case'tech':{const sp=techSpot(sl,ar.t,s);if(!sp)return null;return{x:sp.x,y:-(d!=null?d:1),tech:{t:ar.t,s}}}
-    case'box':{const ref=ar.ref==='C'?sl.C.x:ar.ref==='G'?sl[String(s)].G.x:ar.ref==='T'?sl[String(s)].T.x:I.emol(s);return{x:ref+s*(+ar.o||0),y:-(d!=null?d:4.5),box:s}}
+    case'tech':{const sp=techSpot(sl,ar.t,s);if(!sp)return null;
+      if(lab&&LBL10.has(String(lab).toUpperCase())&&!I.te(s)){/* a stand-up edge backer with no TE to play on: vs a detached #2 he walks out */
+        const t2=L[1]&&L[1].det?L[1]:null,inner=I.emol(s);
+        if(t2&&!cover.has(t2.p.id)){cover.add(t2.p.id);return{x:inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5),y:-5,box:s,ovh:1}}
+        if(t2)return{x:inner+s*1.6,y:-4.5,box:s}}
+      return{x:sp.x,y:-(d!=null?d:1),tech:{t:ar.t,s}}}
+    case'box':{const ref=ar.ref==='C'?sl.C.x:ar.ref==='G'?sl[String(s)].G.x:ar.ref==='T'?sl[String(s)].T.x:I.emol(s);let x=ref+s*(+ar.o||0),y=-(d!=null?d:4.5);
+      const n3=L.length>=3,tri=(I.side[I.pass]||[]).length>=3,inner=I.emol(s),t2=L[1]&&L[1].det?L[1]:null,teS=I.te(s);
+      if(ar.ref==='E'){/* overhang player: walk out to apex a detached #2 unless someone already has him; stay walked up on an attached TE */
+        if(t2&&!teS){if(!cover.has(t2.p.id)){cover.add(t2.p.id);return{x:inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5),y:-Math.max(4.5,-y,5),box:s,ovh:1}}
+          return{x:inner+s*1.6,y:-Math.max(4.5,-y),box:s}}
+        if(t2&&teS&&!cover.has(t2.p.id)&&n3){cover.add(t2.p.id);return{x:inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5),y:-Math.max(4.5,-y),box:s,ovh:1}}
+        if(!teS&&!L.length)return{x:inner+s*1.2,y:-Math.max(4.5,-y),box:s}
+        if(!teS&&-y<3.5)y=-4.5;/* no TE to walk up on: off the ball */
+        return{x,y,box:s}}
+      /* inside backers: bump toward trips, the backside man slides toward the ball; vs a detached weak #2 the weak backer widens a step */
+      if(tri){if(s===I.pass)x+=s*1.1;else x-=s*0.9}
+      else if(s!==I.pass&&t2&&!teS){const ap=inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5);x=(x+ap)/2}
+      return{x,y,box:s}}
     case'apex':{const n=+ar.n||2,t=L[n-1];const inner=I.emol(s);
       if(t&&t.det){cover.add(t.p.id);const g=Math.min(Math.abs(t.x-inner)/2,6.5);return{x:inner+s*g,y:-(d!=null?d:5)}}
       if(n>2&&det.length){const t2=det[det.length-1];cover.add(t2.p.id);return{x:inner+s*Math.min(Math.abs(t2.x-inner)/2,6.5),y:-(d!=null?d:5)}}
       return{x:inner+s*2,y:-(d!=null?d:(+ar.d||4))}}
     case'rcv':{const n=+ar.n||1;let t=L[n-1];let dd=d!=null?d:6,lev=ar.lev||'out';
-      if(!t){if(n===1)return{x:I.cx+s*11,y:-dd};const inner=I.emol(s);return{x:inner+s*3,y:-Math.max(dd,4)}}
+      if(!t){if(n===1)return{x:I.emol(s)+s*6,y:-Math.min(Math.max(dd,5),7)};const inner=I.emol(s);return{x:inner+s*3,y:-Math.max(dd,4)}}
       cover.add(t.p.id);
+      if(n===1&&t.att){/* nub side: the corner plays outside the TE at contain / flat width */return{x:t.x+s*4.2,y:-clamp(dd,4.5,6)}}
       const nb=L[n]||L[n-2];const bunch=nb&&Math.abs(nb.x-t.x)<3;
       if(bunch&&dd<4){dd=n===1?6:5;if(n===1)lev='out'}
       const lo=lev==='out'?s:lev==='in'?-s:0;return{x:t.x+lo*1.1,y:-dd}}
     case'deep':{const z=ar.z||'mof',n1=L[0],dist=n1?Math.abs(n1.x-I.cx):10,other=(I.side[-s]||[]).length,mine=L.length;
-      if(z==='mof')return{x:I.cx+I.pass*1,y:-(d!=null?d:12)};
+      if(z==='mof'){const np=(I.side[I.pass]||[]).length,nw=(I.side[-I.pass]||[]).length;return{x:I.cx+I.pass*(np>=3&&nw<=1?2:np>nw?1:0.5),y:-(d!=null?d:12)}}
       if(z==='half'){let g=clamp(dist*0.55,6,12);if(mine<=1&&other>=3)g=clamp(dist*0.35,4.5,7);return{x:I.cx+s*g,y:-(d!=null?d:12)}}
-      if(z==='qtr'){const t2=L[1];if(t2)return{x:t2.x-s*1.6,y:-(d!=null?d:9)};return{x:I.cx+s*(other>=3?3.5:5),y:-(d!=null?d:9)}}
+      if(z==='qtr'){const t2=L[1];if(t2)return{x:t2.x-s*1.6,y:-(d!=null?d:9)};if(n1&&n1.att)return{x:n1.x-s*0.6,y:-(d!=null?d:9)};return{x:I.cx+s*(other>=3?3.5:5),y:-(d!=null?d:9)}}
       return{x:I.cx+s*8,y:-(d!=null?d:12)}}
     case'fix':return{x:I.cx+s*(+ar.x||0),y:-(d!=null?d:5)};
   }
@@ -2985,14 +3005,26 @@ function lmBase8(play,I,sl,ar,cover){
 }
 function alignBase8(play,D){
   const I=offInfo8(play),sl=lineSlots(play),cover=new Set(),out={};
-  D.forEach(p=>{const b=lmBase8(play,I,sl,p.ar,cover);if(b)out[p.id]=b});
+  const rk=p=>{const a=p.ar;return a.k==='tech'?(LBL10.has(String(p.label).toUpperCase())?4.5:0):a.k==='rcv'?1:a.k==='apex'?2:a.k==='deep'?3:a.k==='box'&&a.ref==='E'?5:4};
+  D.slice().sort((a,b)=>rk(a)-rk(b)).forEach(p=>{const b=lmBase8(play,I,sl,p.ar,cover,p.label);if(b)out[p.id]=b});
   /* receivers nobody is aligned on: in empty, or a side with 3+ detached, the outside box backer walks out to the apex */
   [-1,1].forEach(s=>{const L=(I.side[s]||[]).filter(o=>o.det);if(!L.length)return;const free=L.filter(o=>!cover.has(o.p.id));if(!free.length)return;
     if(!(I.empty||L.length>=4))return;
     const boxers=D.filter(p=>out[p.id]&&out[p.id].box===s&&p.ar.k==='box').sort((a,b)=>(out[b.id].x-out[a.id].x)*s);
     free.slice(-1).forEach((t,i)=>{const p=boxers[i];if(!p)return;const inner=I.emol(s);out[p.id]={x:inner+s*Math.min(Math.abs(t.x-inner)/2,6.5),y:-5,walk:1};cover.add(t.p.id)})});
+  sep8(D,out,I);
   return{out,I};
 }
+/* nobody stacks on top of anybody: off-ball defenders keep at least ~2 yards from each other and from the DL */
+function sep8(D,out,I){const ids=D.map(p=>p.id).filter(id=>out[id]);const MIN=2.0;
+  for(let it=0;it<6;it++){let moved=false;
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=out[ids[i]],b=out[ids[j]];const dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd>=MIN)continue;
+      const aFix=!!a.tech,bFix=!!b.tech;if(aFix&&bFix)continue;
+      const m=aFix?b:bFix?a:(Math.abs(b.y)>=Math.abs(a.y)?b:a),o=m===a?b:a;
+      if(Math.abs(o.y)<2.6&&Math.abs(m.y)<4){m.y=Math.min(m.y,o.y-MIN);moved=true;continue}/* backer over a lineman: stay at backer depth */
+      let ux=m.x-o.x,uy=m.y-o.y;if(Math.hypot(ux,uy)<0.05){ux=(m.x>=I.cx?1:-1);uy=0}const l=Math.hypot(ux,uy),need=MIN-dd;
+      if(Math.abs(uy)<0.6){m.x+=ux/l*need+Math.sign(ux||1)*0.05}else{m.x+=ux/l*need;m.y+=uy/l*need}moved=true}
+    if(!moved)break}}
 function autoAlign8(play,o){o=o||{};const D=play.players.filter(p=>p.team==='D'&&p.ar&&typeof p.ar==='object'&&p.ar.k);if(!D.length)return false;
   if(play.dlock&&!o.force)return false;
   const sig=offSig8(play),reset=!!o.force||sig!==play.dsig,ids=o.ids||null;
@@ -3344,7 +3376,7 @@ function sx8(x,y,t,size,o){o=o||{};return`<text x="${f(x)}" y="${f(y)}" font-fam
   s+=`<rect x="${m+6}" y="${m+6}" width="${iw-12}" height="40" fill="#c8102e"/>`;
   s+=sx8(W/2,m+34,fitTxt((sheetTitle(play.category)||'Playbook').toUpperCase(),24,iw-60),24,{anchor:'middle',fill:'#fff',ls:0.5});
   const hy=m+52;s+=`<rect x="${m+6}" y="${hy}" width="${iw-12}" height="58" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
-  const l1=[(play.personnel?`[${play.personnel}]`:''),play.formation||''].join(' ').trim()||'',l2=play.name||play.concept||'Untitled play';
+  const l1=[(play.personnel&&!/^\s*\[/.test(play.formation||'')?`[${play.personnel}]`:''),play.formation||''].join(' ').trim()||'',l2=play.name||play.concept||'Untitled play';
   s+=sx8(W/2,hy+24,fitTxt(l1.toUpperCase(),20,iw-60),20,{anchor:'middle'});s+=sx8(W/2,hy+48,fitTxt(l2.toUpperCase(),20,iw-60),20,{anchor:'middle'});
   if(!l1)s=s.replace(/(<text[^>]*>)<\/text>/,'$1</text>');
   const rows=assignments(play).filter(r=>aText(r)),half=Math.ceil(rows.length/2),lh=18;
@@ -3363,6 +3395,63 @@ function sx8(x,y,t,size,o){o=o||{};return`<text x="${f(x)}" y="${f(y)}" font-fam
   if(!rows.length)s+=xt(m+16,by+40,'—',13,{fill:'#9ca3af'});
   notes.slice(0,Math.floor((bh-30)/lh)).forEach((l,i)=>s+=xt(m+aw+26,by+40+i*lh,l,12.5));
   return s}}
+
+/* ---------- v10: diagram spacing. The play keeps true yards; the drawing (canvas, sheets, thumbnails, previews) spreads the
+   box: wider O-line splits, a cushion between the LOS, the DL and the OL, and real room between the center and an under-center QB. ---------- */
+const DX10={k:1.4,B:9.5,kmin:0.45,w0:8,w1:12};
+let DISP10=false;
+const on10=()=>{try{return S.settings.lineSp!=='tight'}catch(_){return true}};
+function dxMap10(ball){if(!on10())return{f:x=>x,inv:x=>x};const B=DX10.B,k=DX10.k,G=(k-1)*B;
+  const ko=Ls=>{const Lo=Ls-B;return Lo>0?Math.max(DX10.kmin,(Lo-G)/Lo):DX10.kmin};const kl=ko(ball),kr=ko(YW-ball);
+  return{f:x=>{const d=x-ball,a=Math.abs(d),s=d<0?-1:1,q=s<0?kl:kr;return ball+s*(a<=B?a*k:B*k+(a-B)*q)},
+    inv:X=>{const d=X-ball,a=Math.abs(d),s=d<0?-1:1,q=s<0?kl:kr;return ball+s*(a<=B*k?a/k:B+(a-B*k)/q)}}}
+/* vertical bands (world yards from the LOS): [from,to,scale]; the defense side returns to true depth by 5 yards */
+const YP10=[[0,1,1.6],[1,2.2,2.5],[2.2,8,1.15],[8,1e9,1]],YN10=[[0,-2.5,1.8],[-2.5,-5,0.2],[-5,-1e9,1]];
+function fy0_10(y){if(!on10())return y;const L=y>=0?YP10:YN10;let v=0;for(const[a,b,k]of L){const lo=Math.min(a,b),hi=Math.max(a,b);if(y>=lo&&y<=hi){v+=(y-a)*k;return v}v+=(b-a)*k}return v}
+function wx10(x,ball){const a=Math.abs(x-ball);return a<=DX10.w0?1:a>=DX10.w1?0:(DX10.w1-a)/(DX10.w1-DX10.w0)}
+function fy10(y,w){return y+w*(fy0_10(y)-y)}
+function fyInv10(Y,w){let lo=-200,hi=200;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(fy10(m,w)<Y)lo=m;else hi=m}return(lo+hi)/2}
+function d2w10(ball){const M=dxMap10(ball);return q=>{const x=M.inv(q[0]);return[x,fyInv10(q[1],wx10(x,ball))]}}
+function w2d10(ball){const M=dxMap10(ball);return(x,y)=>[M.f(x),fy10(y,wx10(x,ball))]}
+function dispPlay10(play){
+  const c=clone(play),P=w2d10(play.ball);Object.defineProperty(c,'_disp',{value:1});Object.defineProperty(c,'_inv',{value:d2w10(play.ball)});
+  const W=new Map(play.players.map(p=>[p.id,p]));
+  c.players.forEach(p=>{const w=W.get(p.id);const q=P(w.x,w.y);p.x=q[0];p.y=q[1];if(p.tech&&p.tech.d!=null)p.tech.d=fy10(p.tech.d,wx10(w.x,play.ball))});
+  const T=a=>a.map(q=>{const d=P(q[0],q[1]);return q.length>2?[d[0],d[1],...q.slice(2)]:d});
+  play.routes.forEach((r,i)=>{const cr=c.routes[i];const a=routeAbs0(play,r);if(!a)return;const ad=T(a);
+    if(r.pid){const p=c.players.find(q=>q.id===r.pid);if(!p)return;cr.ox=ad[0][0]-p.x;cr.oy=ad[0][1]-p.y}else{cr.ox=ad[0][0];cr.oy=ad[0][1]}
+    cr.pts=ad.slice(1).map(q=>[q[0]-ad[0][0],q[1]-ad[0][1],...q.slice(2)])});
+  play.routes.forEach((r,i)=>{if(!r.br||!r.br.length)return;const cr=c.routes[i];const aw=routeAbs(play,r),ac=routeAbs(c,cr);if(!aw||!ac)return;
+    r.br.forEach((b,j)=>{const at=clamp(b.at|0,0,aw.length-1),O=aw[at],Od=ac[Math.min(at,ac.length-1)];cr.br[j].pts=b.pts.map(q=>{const d=P(O[0]+q[0],O[1]+q[1]);return[d[0]-Od[0],d[1]-Od[1],...q.slice(2)]})})});
+  (c.texts||[]).forEach(t=>{if(t.att)return;const d=P(t.x,t.y);t.x=d[0];t.y=d[1]});
+  (c.zones||[]).forEach(z=>{const d=P(z.x,z.y),M=dxMap10(play.ball);z.rx=Math.abs(M.f(z.x+z.rx)-M.f(z.x-z.rx))/2;const w=wx10(z.x,play.ball);z.ry=Math.abs(fy10(z.y+z.ry,w)-fy10(z.y-z.ry,w))/2;z.x=d[0];z.y=d[1]});
+  return c}
+function dispDraft10(d,play,c){if(!d)return d;const P=w2d10(play.ball),A=draftAnchor(play,d);if(!A)return d;const Ad=P(A[0],A[1]);const o={...d};
+  if(d.pid){const p=c.players.find(q=>q.id===d.pid);if(p){o.ox=Ad[0]-p.x;o.oy=Ad[1]-p.y}}else{o.ox=Ad[0];o.oy=Ad[1]}
+  o.pts=d.pts.map(q=>{const r=P(A[0]+q[0],A[1]+q[1]);return[r[0]-Ad[0],r[1]-Ad[1],...q.slice(2)]});
+  if(d.live)o.live=d.live.map(q=>P(q[0],q[1]));if(d.cursor){const q=P(d.cursor[0],d.cursor[1]);o.cursor=q}return o}
+/* technique shoulders read a little wider on the spread line */
+{const _ts=techSpot;techSpot=function(sl,t,s){const r=_ts(sl,t,s);if(DISP10&&on10()&&r&&r.ref)r.x=r.ref.x+(r.x-r.ref.x)*1.35;return r}}
+{const _ps=playSVG;playSVG=function(play,o){if(!play||play._disp||!play.players)return _ps(play,o);
+  anchorDL(play);const c=dispPlay10(play);o=Object.assign({},o);if(o.draft)o.draft=dispDraft10(o.draft,play,c);
+  if(o.zprev){const P=w2d10(play.ball),d=P(o.zprev.x,o.zprev.y);o.zprev={...o.zprev,x:d[0],y:d[1]}}
+  const real=S.play,swap=real===play;if(swap)S.play=c;DISP10=true;try{return _ps(c,o)}finally{DISP10=false;if(swap)S.play=real}}}
+/* pointer → world: invert the drawing map so drags, taps and drawing land in true yards */
+{const _tw=toW;toW=function(e){const q=_tw(e);if(!q||!S.play)return q;return d2w10(S.play.ball)(q)}}
+/* view regions measured on the drawing */
+{const _xr=playXRange;playXRange=function(play){return play&&!play._disp&&play.players?_xr(dispPlay10(play)):_xr(play)}}
+{const _br=baseRegion;baseRegion=function(){const R=_br();if(S.settings.full)return R;return{...R,y1:R.y1+(on10()?3.3:0)}}}
+{const _pr=playRegion;playRegion=function(st,play){if(!play||play._disp)return _pr(st,play);return _pr({...st,back:(+st.back||10)+(on10()?3.3:0)},dispPlay10(play))}}
+{const _th=thumbSVG;thumbSVG=function(p){return standaloneSVG(p,{x0:-1,x1:YW+1,y0:-17,y1:12.3},{...S.settings,full:false},{thumb:true,sw:0.5},'preserveAspectRatio="xMidYMid meet"')}}
+/* the floating player/route bar sits next to the drawn spot */
+{const _pf=placeFloat;placeFloat=function(t){const real=S.play;if(!real||!t||!t.o)return _pf(t);const c=dispPlay10(real);
+  const o=c.players.find(q=>q.id===t.o.id)||c.routes.find(q=>q.id===t.o.id)||(c.texts||[]).find(q=>q.id===t.o.id)||(c.zones||[]).find(q=>q.id===t.o.id)||t.o;
+  S.play=c;try{return _pf({...t,o})}finally{S.play=real}}}
+/* library previews crop on the drawing */
+pvSVG8=function(pl){const d=dispPlay10(pl);const xs=d.players.map(p=>p.x),ys=d.players.map(p=>p.y);allRoutePts(d).forEach(a=>a.forEach(q=>{xs.push(q[0]);ys.push(q[1])}));
+  let x0=Math.max(-1,Math.min(...xs,pl.ball-8)-2.5),x1=Math.min(YW+1,Math.max(...xs,pl.ball+8)+2.5),y0=Math.max(-24,Math.min(-6,...ys)-2),y1=Math.min(13,Math.max(4,...ys)+2);
+  const w=x1-x0,h=y1-y0,ar=2.6;if(w/h<ar){const e=(h*ar-w)/2;x0-=e;x1+=e}else{const e=(w/ar-h)/2;y0-=e;y1+=e}
+  return standaloneSVG(pl,{x0,x1,y0,y1},{...S.settings,full:false},{thumb:true,sw:0.45},'preserveAspectRatio="xMidYMid meet"')};
 
 /* ---------- UI: quick-add dropdowns, offense/defense buttons, library tab, alignment row ---------- */
 TITLES.library='Library';
@@ -3504,7 +3593,7 @@ Object.assign(A,{
   document.addEventListener('input',e=>{if(e.target&&e.target.id==='libQ'){S.ui.libQ=e.target.value;renderLib8()}});
 })();
 Object.assign(A,{exportJSON:()=>exportJSON()});
-{const _b=boot;boot=function(){try{if(!S.settings.pbLook)S.settings.pbLook='pro'}catch(_){}try{libMigrate8()}catch(e){console.warn(e)}_b();renderAll8()}}
+{const _b=boot;boot=function(){try{if(!S.settings.pbLook)S.settings.pbLook='pro';if(!S.settings.lineSp)S.settings.lineSp='spread'}catch(_){}try{libMigrate8()}catch(e){console.warn(e)}_b();renderAll8()}}
 
 {const _rq=renderQuick8;renderQuick8=function(){_rq();const a=$('#qAdd'),b=$('#qAdd2');if(a&&b)b.innerHTML=a.innerHTML}}
 
