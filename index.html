@@ -316,12 +316,129 @@ body.fs-dark #stage{background:#24272d}
 .litem .btn.icon{min-width:36px;padding:0}
 .lmrow select{font:inherit;font-size:13px;min-height:36px;max-width:230px;border-radius:8px}
 @media (max-width:899px){.ptab{font-size:12px;padding:0 2px}}
+
+/* ---------- v12 Scout Cards & Practice Script ---------- */
+.scout-btn{font-weight:700;gap:5px;border-color:var(--accent);color:var(--accentT)}
+#scoutEditBar{position:fixed;top:0;left:0;right:0;z-index:46;background:#0f172a;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13.5px}
+#scoutEditBar[hidden]{display:none}
+#scoutEditBar .seb-txt{flex:1;min-width:160px;font-weight:600}
+#scoutEditBar .seb-txt b{color:#facc15}
+#scoutEditBar .btn{min-height:36px;padding:0 12px}
+#scoutEditBar .btn.primary{background:#16a34a;border-color:#16a34a;color:#fff}
+
+#scoutApp{position:fixed;inset:0;z-index:45;background:var(--bg,#f8fafc);color:var(--ink,#0f172a);display:flex;flex-direction:column;overflow:hidden}
+#scoutApp[hidden]{display:none}
+.sc-bar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--panel,#fff);border-bottom:1px solid var(--border,#e2e8f0)}
+.sc-bar .sc-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.sc-bar .sc-brand .sc-badge{background:#0f172a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;text-transform:uppercase}
+.sc-bar select.sc-sel{font:inherit;font-weight:700;font-size:14px;min-height:38px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:inherit;padding:0 10px;max-width:260px}
+.sc-sp{flex:1}
+.sc-subbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--panel,#fff);border-bottom:1px solid var(--border,#e2e8f0);font-size:12.5px}
+.sc-subbar .sc-subin{border:1px solid transparent;background:transparent;color:var(--muted,#64748b);font:inherit;font-weight:600;padding:4px 6px;border-radius:6px;min-width:160px}
+.sc-subbar .sc-subin:hover,.sc-subbar .sc-subin:focus{border-color:var(--border);background:var(--bg);color:inherit;outline:none}
+.sc-togs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sc-seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg)}
+.sc-seg button{border:0;background:none;color:inherit;font:inherit;font-size:12px;font-weight:700;padding:5px 9px;min-height:32px;cursor:pointer;white-space:nowrap}
+.sc-seg button.on{background:#0f172a;color:#fff}
+.sc-chip{border:1px solid var(--border);background:var(--panel);color:inherit;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;min-height:32px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.sc-chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+
+.sc-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px}
+.sc-tbl-wrap{max-width:1280px;margin:0 auto;background:var(--panel,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.sc-tbl th{text-align:left;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted,#64748b);background:var(--bg,#f8fafc);padding:10px 8px;border-bottom:1px solid var(--border)}
+.sc-tbl td{padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:middle}
+.sc-tbl tr:last-child td{border-bottom:0}
+.sc-tbl tr.dragging{opacity:.45;background:var(--accent2)}
+.sc-tbl tr.dragover{box-shadow:inset 0 2px 0 #2563eb}
+.sc-num{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.sc-num .sc-idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#0f172a;color:#fff;font-weight:800;font-size:12.5px}
+.sc-num .sc-mv{border:1px solid var(--border);background:var(--panel);color:inherit;width:22px;height:24px;border-radius:6px;cursor:pointer;font-size:11px;padding:0;line-height:1}
+.sc-in{width:100%;min-width:0;font:inherit;font-size:13px;padding:5px 7px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:inherit}
+.sc-in.dd{width:62px;font-weight:700;text-align:center}
+.sc-in.yd{width:56px;text-align:center}
+.sc-hash{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.sc-hash button{border:0;background:var(--panel);color:inherit;font:inherit;font-size:11.5px;font-weight:800;width:26px;height:30px;cursor:pointer;padding:0}
+.sc-hash button.on{background:#0f172a;color:#fff}
+.sc-playbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;border:1px solid var(--border);background:var(--panel);color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 9px;border-radius:8px;cursor:pointer;min-height:34px}
+.sc-playbtn:hover{border-color:var(--accent)}
+.sc-playbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-playbtn small{flex:none;font-size:11px;font-weight:600;color:var(--accentT);opacity:.85}
+.sc-defsel{width:100%;max-width:215px;font:inherit;font-size:12.5px;padding:6px 7px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:inherit;min-height:34px}
+.sc-cardbtn{background:#0f172a;color:#fff;border:0;border-radius:8px;font:inherit;font-size:12px;font-weight:800;letter-spacing:.05em;padding:7px 12px;cursor:pointer;min-height:34px;white-space:nowrap}
+.sc-cardbtn:hover{background:#1d4ed8}
+.sc-delbtn{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:7px;width:30px;height:34px;cursor:pointer;font-size:13px}
+.sc-delbtn:hover{color:#dc2626;border-color:#dc2626}
+.sc-empty{padding:40px 20px;text-align:center;color:var(--muted)}
+
+/* Deck viewer */
+.sc-deck{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#0b1120;color:#fff}
+.sc-deck .sc-dbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,.12)}
+.sc-deck .sc-dbar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff;min-height:36px}
+.sc-deck .sc-dbar .btn:hover{background:rgba(255,255,255,.18)}
+.sc-deck .sc-dbar .btn.primary{background:#2563eb;border-color:#2563eb}
+.sc-deck .sc-dbar .sc-seg{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.sc-deck .sc-dbar .sc-seg button{color:#e2e8f0}
+.sc-deck .sc-dbar .sc-seg button.on{background:#facc15;color:#0f172a}
+.sc-deck .sc-dbar .sc-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e2e8f0}
+.sc-deck .sc-dbar .sc-chip.on{background:#facc15;border-color:#facc15;color:#0f172a}
+.sc-cnt{font-weight:800;font-size:14px;padding:0 6px;color:#facc15;white-space:nowrap}
+.sc-stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;min-height:0;position:relative;touch-action:pan-y}
+.sc-navbtn{flex:none;width:48px;height:84px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:30px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none}
+.sc-navbtn:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.sc-navbtn:disabled{opacity:.25;cursor:default}
+.sc-card-frame{flex:1;max-width:1180px;height:100%;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.sc-card-frame svg{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.55);display:block}
+.sc-mob-nav{display:none;flex:none;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0f172a;border-top:1px solid rgba(255,255,255,.12)}
+.sc-mob-nav .btn{flex:1;min-height:44px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:15px}
+
+/* Modals inside Scout */
+.sc-pick-list{max-height:290px;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:6px;margin-top:8px}
+.sc-pick-item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+.sc-pick-item:hover{background:var(--accent2)}
+.sc-pick-item b{font-size:13.5px}
+.sc-pick-item small{color:var(--muted);font-size:11.5px;display:block}
+.sc-csv-ta{width:100%;min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:inherit}
+
+/* Mobile responsive script rows + deck nav */
+@media (max-width:820px){
+  .sc-tbl thead{display:none}
+  .sc-tbl,.sc-tbl tbody,.sc-tbl tr,.sc-tbl td{display:block;width:100%}
+  .sc-tbl tr{padding:10px;border-bottom:2px solid var(--border);display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center}
+  .sc-tbl td{padding:0;border:0}
+  .sc-tbl td[data-col="num"]{grid-column:1}
+  .sc-tbl td[data-col="dd"]{grid-column:2}
+  .sc-tbl td[data-col="hash"]{grid-column:3;justify-self:end}
+  .sc-tbl td[data-col="yd"]{display:none}
+  .sc-tbl td[data-col="play"]{grid-column:1 / -1}
+  .sc-tbl td[data-col="def"]{grid-column:1 / -1}
+  .sc-tbl td[data-col="def"] .sc-defsel{max-width:none}
+  .sc-tbl td[data-col="notes"]{grid-column:1 / 3}
+  .sc-tbl td[data-col="act"]{grid-column:3;display:flex;gap:4px;justify-content:flex-end}
+  .sc-navbtn{display:none}
+  .sc-mob-nav{display:flex}
+  .sc-stage-wrap{padding:6px}
+}
+
+/* Print packet layouts for Scout Cards */
+@media print{
+  #scoutApp,#scoutEditBar{display:none!important}
+  .sc-cover-page{break-after:page;page-break-after:always;width:100%;padding:0.1in 0;color:#000;font-family:system-ui,-apple-system,sans-serif}
+  .sc-cover-page h1{margin:0 0 4px;font-size:20pt;letter-spacing:-.01em}
+  .sc-cover-page .sc-csub{font-size:10.5pt;color:#374151;margin-bottom:10px;font-weight:600}
+  .sc-cover-tbl{width:100%;border-collapse:collapse;font-size:10pt}
+  .sc-cover-tbl th,.sc-cover-tbl td{border:1px solid #111;padding:5px 7px;text-align:left}
+  .sc-cover-tbl th{background:#111;color:#fff;font-size:9pt;text-transform:uppercase;letter-spacing:.05em}
+  .sc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:7.8in;align-items:center}
+  .sc-grid-4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;width:100%;height:7.8in}
+  .sc-grid-2 svg,.sc-grid-4 svg{width:100%;height:100%;display:block}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v11-2026-12-17-align';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v12-2026-12-17-scout';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -334,6 +451,7 @@ body.fs-dark #stage{background:#24272d}
     <select id="catSel" aria-label="Category"></select>
     <button class="btn icon" data-act="undo" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="btn icon" data-act="redo" id="bRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <button class="btn hide-m scout-btn" data-act="scoutOpen" id="bScout" title="Scout Cards &amp; Practice Scripts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>Scout</button>
     <button class="btn hide-m" data-act="png" title="Export PNG"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>PNG</button>
     <button class="btn hide-m" data-act="printDlg" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>Print</button>
     <button class="btn icon" data-act="share" id="bShare" title="Share the app, this play or your playbook" aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
@@ -353,6 +471,7 @@ body.fs-dark #stage{background:#24272d}
       <button class="tool mob" data-act="panel" data-tab="routes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 9 6 3M12 9l6-6M12 14l6-2"/></svg>Routes</button>
       <button class="tool mob" data-act="panel" data-tab="library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Library</button>
       <button class="tool mob" data-act="panel" data-tab="book"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Book</button>
+      <button class="tool mob" data-act="scoutOpen" id="bScoutMob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>Scout</button>
       <button class="tool mob" data-act="panel" data-tab="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
     </nav>
     <div id="center">
@@ -464,6 +583,7 @@ body.fs-dark #stage{background:#24272d}
           <input type="file" id="fileIn" accept="application/json,.json" hidden>
         </section>
         <section class="tab" data-tab="more">
+          <div style="margin-bottom:10px"><button class="btn primary" data-act="scoutOpen" style="width:100%">Scout Cards &amp; Practice Scripts</button></div>
           <h3>Sheet titles</h3>
           <div class="field" style="display:block"><label>Program / team name (optional)</label><input type="text" id="progIn" placeholder="Leave blank, or e.g. Eagles Football" autocomplete="off" spellcheck="false"></div>
           <div id="titleList"></div>
@@ -3705,10 +3825,823 @@ Object.assign(A,{
 Object.assign(A,{exportJSON:()=>exportJSON()});
 {const _b=boot;boot=function(){try{if(!S.settings.pbLook)S.settings.pbLook='pro';if(!S.settings.lineSp)S.settings.lineSp='spread'}catch(_){}try{libMigrate8()}catch(e){console.warn(e)}_b();renderAll8()}}
 
+/* ---------- v12 Scout Cards & Practice Script Mode ---------- */
+const LS_SCOUT12='pd_scout_v1';
+const SCOUT12={open:false,mode:'script',cardIdx:0,editing:null,dragIdx:-1};
+
+function scoutDefOpts12(){return{layer:'both',flip:false,holes:false,shades:true,assign:false}}
+function scoutHashX12(h,st){
+  const hh=HASH[(st&&st.hash)||S.settings.hash||'hs']||HASH.hs;
+  return h==='L'?hh[0]:h==='R'?hh[1]:MID;
+}
+function scoutNormCard12(c){
+  c=c||{};
+  const h=String(c.hash||'M').toUpperCase();
+  const play=normPlay(c.play||blankPlay());
+  return{
+    id:c.id||('sc_'+uid()),
+    dd:String(c.dd!=null?c.dd:'1/10'),
+    hash:h==='L'||h==='R'?h:'M',
+    ydln:String(c.ydln!=null?c.ydln:''),
+    playName:String(c.playName||play.name||'Untitled play'),
+    defName:String(c.defName||play.defense||''),
+    notes:String(c.notes||''),
+    play
+  };
+}
+function scoutNormScript12(sc){
+  sc=sc||{};
+  return{
+    id:sc.id||('scr_'+uid()),
+    name:String(sc.name||'Practice Script'),
+    subtitle:String(sc.subtitle!=null?sc.subtitle:'Offense · Scout Exchange'),
+    updated:sc.updated||Date.now(),
+    opts:Object.assign(scoutDefOpts12(),sc.opts||{}),
+    cards:Array.isArray(sc.cards)?sc.cards.map(scoutNormCard12):[]
+  };
+}
+
+function scoutBuildFromLib12(formIt,conceptIt,protIt,defIt,hash){
+  const pl=blankPlay();
+  if(formIt&&formIt.data)applyFormation8(pl,formIt);
+  else{const f0=libList8('form')[0];if(f0)applyFormation8(pl,f0)}
+  if(conceptIt){
+    if(conceptIt.cat==='run'){applyRunTpl8(pl,conceptIt.data||conceptIt);pl.category='Run'}
+    else if(conceptIt.cat==='pass'){applyRoutes8(pl,conceptIt);pl.category='Pass'}
+  }
+  if(protIt&&protIt.cat==='prot'){applyProt8(pl,protIt.data,{name:protIt.name})}
+  if(defIt&&defIt.cat==='def'){applyDefPreset8(pl,defIt);pl.defense=defIt.name}
+  if(hash&&hash!=='M'){
+    shiftBall(pl,scoutHashX12(hash));
+    if(pl.players.some(p=>p.team==='D'))autoAlign8(pl,{force:true});
+  }
+  const parts=[];
+  if(pl.formation)parts.push(pl.formation);
+  if(conceptIt&&conceptIt.name)parts.push(conceptIt.name);
+  pl.name=parts.join(' · ')||'Scout Play';
+  return normPlay(pl);
+}
+
+function scoutSeed12(){
+  const by=(c,q)=>libList8(c).find(x=>x.name.toLowerCase().includes(q.toLowerCase()))||libList8(c)[0]||null;
+  const rows=[
+    ['1/10','M','-25','[21] I RT','run','18-19 Outside Zone','59 (3)','Base OZ · press frontside A'],
+    ['2/6','R','-38','[11] DOUBLE RT','pass','Jet Stick Spacing','4-2-5 · Quarters','3-step quick · read apex'],
+    ['1/10','L','+42','[12] SOLO RT','pass','Jet Y Branch','57 (3)','5-step PA · Y branch vs 3'],
+    ['3/7','R','+28','[11] TRIPS RT','pass','Jet Z Curl Burst','4-2-5 · Quarters','Alert weak poach · check burst'],
+    ['2/4','M','+14','[11] BUNCH RT','run','16-17 Power','4-3 Over · Cover 3','Red zone gap · kick EMOL'],
+  ];
+  const cards=rows.map(([dd,hash,ydln,fn,ck,cn,dn,notes])=>{
+    const fIt=by('form',fn),cIt=by(ck,cn),dIt=by('def',dn);
+    const play=scoutBuildFromLib12(fIt,cIt,null,dIt,hash);
+    return scoutNormCard12({dd,hash,ydln,playName:play.name,defName:dIt?dIt.name:'',notes,play});
+  });
+  const sc=scoutNormScript12({id:'scr_seed_base',name:'Tues Base Scout',subtitle:'Offense · Scout Exchange',cards});
+  return{activeId:sc.id,scripts:[sc]};
+}
+
+function scoutGet12(){
+  let d=lsGet(LS_SCOUT12,null);
+  if(!d||!Array.isArray(d.scripts)||!d.scripts.length){
+    d=scoutSeed12();
+    lsSet(LS_SCOUT12,d);
+  }
+  d.scripts=d.scripts.map(scoutNormScript12);
+  if(!d.scripts.some(s=>s.id===d.activeId))d.activeId=d.scripts[0].id;
+  return d;
+}
+function scoutSet12(d){lsSet(LS_SCOUT12,d)}
+function scoutCur12(){const d=scoutGet12();return{d,sc:d.scripts.find(s=>s.id===d.activeId)||d.scripts[0]}}
+
+/* ---------- Fuzzy matcher for CSV / TSV / Excel paste ---------- */
+function scoutTok12(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean)}
+function scoutFuzzy12(list,q){
+  const qs=String(q||'').trim().toLowerCase();
+  if(!qs||!list||!list.length)return null;
+  const ex=list.find(x=>x.name.toLowerCase()===qs);if(ex)return ex;
+  const sub=list.find(x=>x.name.toLowerCase().includes(qs)||qs.includes(x.name.toLowerCase()));
+  const qt=scoutTok12(qs);
+  let best=sub||null,bs=sub?2.5:0;
+  list.forEach(x=>{
+    const nt=scoutTok12(x.name);if(!nt.length)return;
+    let hits=0;
+    qt.forEach(t=>{if(nt.some(w=>w===t||(t.length>=2&&w.startsWith(t))||(w.length>=3&&t.includes(w))))hits++});
+    const sc=hits/Math.max(qt.length,1) + hits/Math.max(nt.length,1)*0.6;
+    if(hits>0&&sc>bs){bs=sc;best=x}
+  });
+  return bs>=0.55?best:null;
+}
+
+function scoutParseRows12(text){
+  const lines=String(text||'').replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return[];
+  const sep=lines[0].includes('\t')?'\t':',';
+  const splitLine=l=>{
+    if(sep==='\t')return l.split('\t').map(x=>x.trim());
+    const out=[];let cur='',inQ=false;
+    for(let i=0;i<l.length;i++){
+      const ch=l[i];
+      if(ch==='"'){inQ=!inQ;continue}
+      if(ch===','&&!inQ){out.push(cur.trim());cur='';continue}
+      cur+=ch;
+    }
+    out.push(cur.trim());return out;
+  };
+  let rows=lines.map(splitLine);
+  let map={dd:0,hash:1,ydln:-1,form:2,play:3,def:4,notes:5};
+  const h0=rows[0].map(x=>x.toLowerCase());
+  const isHeader=h0.some(x=>/^(#|d&d|dn|down|hash|form|formation|play|concept|def|defense|notes|cue)$/.test(x));
+  if(isHeader){
+    map={dd:-1,hash:-1,ydln:-1,form:-1,play:-1,def:-1,notes:-1};
+    h0.forEach((h,i)=>{
+      if(/^(d&d|dn|down|sit)/.test(h))map.dd=i;
+      else if(/^hash/.test(h))map.hash=i;
+      else if(/^(yd|yard|los)/.test(h))map.ydln=i;
+      else if(/^form/.test(h))map.form=i;
+      else if(/^(play|concept|call|off)/.test(h))map.play=i;
+      else if(/^def/.test(h))map.def=i;
+      else if(/^(note|cue|rem|tag)/.test(h))map.notes=i;
+    });
+    rows=rows.slice(1);
+  }else{
+    const n=Math.max(...rows.map(r=>r.length));
+    if(n===4)map={dd:0,hash:-1,ydln:-1,form:-1,play:1,def:2,notes:3};
+    else if(n===5)map={dd:0,hash:1,ydln:-1,form:-1,play:2,def:3,notes:4};
+    else if(n>=7)map={dd:0,hash:1,ydln:2,form:3,play:4,def:5,notes:6};
+  }
+  const forms=libList8('form'),passes=libList8('pass'),runs=libList8('run'),prots=libList8('prot'),defs=libList8('def'),book=getBook();
+  return rows.map(r=>{
+    const g=k=>map[k]>=0?(r[map[k]]||''):'';
+    const dd=g('dd')||'1/10';
+    let hash=String(g('hash')||'M').trim().toUpperCase().slice(0,1);
+    if(hash!=='L'&&hash!=='R')hash='M';
+    const ydln=g('ydln');
+    const fTxt=g('form'),pTxt=g('play'),dTxt=g('def'),notes=g('notes');
+    const combo=[fTxt,pTxt].filter(Boolean).join(' ');
+    const bookHit=!fTxt&&pTxt?scoutFuzzy12(book,pTxt):null;
+    const fIt=scoutFuzzy12(forms,fTxt||combo);
+    const cIt=scoutFuzzy12([...passes,...runs],pTxt||combo);
+    const prIt=scoutFuzzy12(prots,combo);
+    const dIt=scoutFuzzy12(defs,dTxt);
+    let play;
+    if(bookHit&&!cIt){
+      play=normPlay(clone(bookHit));
+      if(dIt){applyDefPreset8(play,dIt);play.defense=dIt.name}
+      if(hash!=='M'){shiftBall(play,scoutHashX12(hash));if(play.players.some(p=>p.team==='D'))autoAlign8(play,{force:true})}
+    }else{
+      play=scoutBuildFromLib12(fIt,cIt,prIt,dIt,hash);
+      if(combo)play.name=combo;
+    }
+    const playName=combo||play.name||'Scout Play';
+    const defName=dIt?dIt.name:(dTxt||play.defense||'');
+    if(defName)play.defense=defName;
+    return{
+      card:scoutNormCard12({dd,hash,ydln,playName,defName,notes,play}),
+      matched:{form:!!fIt||!!bookHit,concept:!!cIt||!!bookHit,def:!!dIt}
+    };
+  });
+}
+
+/* ---------- High-Contrast Scout Card SVG Renderer ---------- */
+function scoutPrepPlay12(card,opts,st){
+  const pl=normPlay(clone(card.play||blankPlay()));
+  const tx=scoutHashX12(card.hash,st);
+  if(Math.abs((pl.ball==null?MID:pl.ball)-tx)>0.5){
+    shiftBall(pl,tx);
+    if(pl.players.some(p=>p.team==='D')&&!pl.dlock)autoAlign8(pl,{force:true});
+  }
+  const layer=(opts&&opts.layer)||'both';
+  if(layer==='off'){
+    const oIds=new Set(pl.players.filter(p=>p.team==='O').map(p=>p.id));
+    pl.players=pl.players.filter(p=>p.team==='O');
+    pl.routes=pl.routes.filter(r=>!r.pid||oIds.has(r.pid));
+    pl.zones=[];
+    pl.texts=pl.texts.filter(t=>!t.mk8);
+  }else if(layer==='def'){
+    const dIds=new Set(pl.players.filter(p=>p.team==='D').map(p=>p.id));
+    pl.routes=pl.routes.filter(r=>r.pid&&dIds.has(r.pid));
+    pl.players=pl.players.map(p=>p.team==='O'?Object.assign({},p,{label:'',hl:false,color:'#d1d5db'}):p);
+  }
+  return pl;
+}
+
+function scoutFlipDiagram12(innerSVG,cx,cy){
+  // Rotate field/routes 180 deg around diagram center, then counter-rotate each <text> around its own (x,y) so labels stay upright!
+  const upright=innerSVG.replace(/<text\b([^>]*)>/g,(m,attrs)=>{
+    const xm=attrs.match(/\bx="([^"]+)"/),ym=attrs.match(/\by="([^"]+)"/);
+    if(!xm||!ym)return m;
+    const x=xm[1],y=ym[1];
+    if(/\btransform="/.test(attrs))return m;
+    return `<text${attrs} transform="rotate(180 ${x} ${y})">`;
+  });
+  return `<g transform="rotate(180 ${f(cx)} ${f(cy)})">${upright}</g>`;
+}
+
+function scoutCardSVG12(script,card,idx,opts){
+  opts=Object.assign(scoutDefOpts12(),script&&script.opts||{},opts||{});
+  const baseSt=exportSettings(true);
+  const st=Object.assign({},baseSt,{
+    fieldStyle:'playbook',
+    marks:true,
+    gaps:opts.holes?'on':'off',
+    techLabels:opts.shades!==false&&opts.layer!=='off',
+    shadeTicks:opts.shades!==false&&opts.layer!=='off'
+  });
+  const pl=scoutPrepPlay12(card,opts,st);
+  const W=1100,H=850,m=20,iw=W-2*m;
+  let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<rect x="${m}" y="${m}" width="${iw}" height="${H-2*m}" fill="none" stroke="#0f172a" stroke-width="4"/>`;
+
+  // Top Header Band (high-contrast, readable from 15 yards away)
+  const hh=118,badgeW=168;
+  s+=`<rect x="${m}" y="${m}" width="${badgeW}" height="${hh}" fill="#0f172a"/>`;
+  s+=`<text x="${m+badgeW/2}" y="${m+36}" text-anchor="middle" font-family="${PFONT}" font-size="18" font-weight="800" fill="#facc15" letter-spacing="2">CARD</text>`;
+  s+=`<text x="${m+badgeW/2}" y="${m+98}" text-anchor="middle" font-family="${PFONT}" font-size="68" font-weight="900" fill="#fff">${idx+1}</text>`;
+
+  // Situation strip (top right of header)
+  const hx=m+badgeW,hw=iw-badgeW;
+  s+=`<rect x="${hx}" y="${m}" width="${hw}" height="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>`;
+  const scrTxt=fitTxt((script&&script.name||'SCOUT CARD').toUpperCase(),17,hw*0.42);
+  s+=`<text x="${hx+14}" y="${m+27}" font-family="${PFONT}" font-size="17" font-weight="800" fill="#334155">${esc(scrTxt)}</text>`;
+  const pills=[];
+  if(card.dd)pills.push('D&D: '+card.dd);
+  pills.push('HASH: '+(card.hash||'M'));
+  if(card.ydln)pills.push('YD: '+card.ydln);
+  if(opts.layer==='off')pills.push('OFFENSE ONLY');
+  if(opts.layer==='def')pills.push('DEFENSE ONLY');
+  if(opts.flip)pills.push('SCOUT POV');
+  s+=`<text x="${W-m-14}" y="${m+28}" text-anchor="end" font-family="${PFONT}" font-size="18" font-weight="900" fill="#0f172a">${esc(pills.join('   ·   '))}</text>`;
+
+  // Giant Play Call + Defense Call band
+  s+=`<rect x="${hx}" y="${m+42}" width="${hw}" height="${hh-42}" fill="#fff" stroke="#0f172a" stroke-width="2"/>`;
+  const callTxt=(card.playName||pl.name||'SCOUT PLAY').toUpperCase();
+  const defTxt=opts.layer==='off'?'':(card.defName||pl.defense||'').toUpperCase();
+  if(opts.layer==='def'&&defTxt){
+    s+=`<text x="${hx+16}" y="${m+94}" font-family="${SERIF8}" font-size="34" font-weight="700" fill="#0f172a">${esc(fitTxt(defTxt,34,hw-32))}</text>`;
+    s+=`<text x="${W-m-16}" y="${m+108}" text-anchor="end" font-family="${PFONT}" font-size="14" font-weight="700" fill="#64748b">VS ${esc(fitTxt(callTxt,14,hw*0.45))}</text>`;
+  }else{
+    s+=`<text x="${hx+16}" y="${m+(defTxt?84:96)}" font-family="${SERIF8}" font-size="${defTxt?30:36}" font-weight="700" fill="#0f172a">${esc(fitTxt(callTxt,defTxt?30:36,hw-32))}</text>`;
+    if(defTxt)s+=`<text x="${hx+16}" y="${m+108}" font-family="${PFONT}" font-size="17" font-weight="800" fill="#b91c1c">VS  ${esc(fitTxt(defTxt,17,hw-60))}</text>`;
+  }
+
+  // Bottom strip heights (Assignments optional, Notes optional)
+  const noteH=card.notes&&card.notes.trim()?48:0;
+  const rows=opts.assign?assignments(pl).filter(r=>aText(r)).slice(0,8):[];
+  const assH=rows.length?Math.ceil(rows.length/2)*20+32:0;
+  const dy=m+hh+6,dh=H-m-noteH-assH-(assH?4:0)-(noteH?4:0)-dy;
+
+  // Field Diagram
+  s+=`<rect x="${m+4}" y="${dy}" width="${iw-8}" height="${f(dh)}" fill="#fff"/>`;
+  const R=playRegion(st,pl);
+  let diagInner=playSVG(pl,{R,st,sw:0.34});
+  if(opts.layer==='def'){
+    // soften ghost offensive circles
+    diagInner=diagInner.replace(/stroke="#111111" stroke-width="0.22"/g,'stroke="#cbd5e1" stroke-width="0.16"');
+  }
+  if(opts.flip){
+    diagInner=scoutFlipDiagram12(diagInner,(R.x0+R.x1)/2,(R.y0+R.y1)/2);
+  }
+  s+=`<svg x="${m+6}" y="${f(dy+2)}" width="${iw-12}" height="${f(dh-4)}" viewBox="${f(R.x0)} ${f(R.y0)} ${f(R.x1-R.x0)} ${f(R.y1-R.y0)}" preserveAspectRatio="xMidYMid meet">${diagInner}</svg>`;
+
+  // Optional Assignments strip
+  let curY=dy+dh+4;
+  if(assH){
+    s+=`<rect x="${m}" y="${f(curY)}" width="${iw}" height="${assH}" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>`;
+    s+=`<text x="${m+12}" y="${f(curY+18)}" font-family="${PFONT}" font-size="12" font-weight="800" fill="#475569" letter-spacing="1">ASSIGNMENTS</text>`;
+    const half=Math.ceil(rows.length/2),cw=(iw-32)/2;
+    rows.forEach((r,i)=>{
+      const col=i<half?0:1,row=col?i-half:i;
+      s+=`<text x="${f(m+12+col*(cw+12))}" y="${f(curY+38+row*20)}" font-family="${PFONT}" font-size="13" fill="#0f172a"><tspan font-weight="800">${esc(r.label)}</tspan> — ${esc(fitTxt(aText(r),13,cw-48))}</text>`;
+    });
+    curY+=assH+4;
+  }
+
+  // Optional Coaching Note / Cue strip
+  if(noteH){
+    s+=`<rect x="${m}" y="${f(curY)}" width="${iw}" height="${noteH}" fill="#fef9c3" stroke="#0f172a" stroke-width="2"/>`;
+    s+=`<text x="${m+16}" y="${f(curY+31)}" font-family="${PFONT}" font-size="22" font-weight="800" fill="#0f172a">CUE:  ${esc(fitTxt(card.notes.trim(),22,iw-90))}</text>`;
+  }
+  return s;
+}
+
+/* ---------- UI Shell & Rendering ---------- */
+function scoutEnsureDOM12(){
+  if(!$('#scoutApp')){
+    const el=document.createElement('div');
+    el.id='scoutApp';el.hidden=true;
+    document.body.appendChild(el);
+  }
+  if(!$('#scoutEditBar')){
+    const eb=document.createElement('div');
+    eb.id='scoutEditBar';eb.hidden=true;
+    document.body.appendChild(eb);
+  }
+}
+
+function scoutRenderEditBar12(){
+  scoutEnsureDOM12();
+  const eb=$('#scoutEditBar');
+  if(!SCOUT12.editing){eb.hidden=true;return}
+  const d=scoutGet12(),sc=d.scripts.find(s=>s.id===SCOUT12.editing.scriptId);
+  const idx=sc?sc.cards.findIndex(c=>c.id===SCOUT12.editing.cardId):-1;
+  if(!sc||idx<0){SCOUT12.editing=null;eb.hidden=true;return}
+  eb.hidden=false;
+  eb.innerHTML=`<div class="seb-txt">Editing <b>Scout Card #${idx+1}</b> · ${esc(sc.name)} (${esc(sc.cards[idx].playName)})</div>
+    <button class="btn primary" id="sebSave">Save to Card #${idx+1}</button>
+    <button class="btn" id="sebCancel">Cancel</button>`;
+  $('#sebSave').onclick=()=>{
+    const d2=scoutGet12(),sc2=d2.scripts.find(s=>s.id===SCOUT12.editing.scriptId);
+    const i2=sc2?sc2.cards.findIndex(c=>c.id===SCOUT12.editing.cardId):-1;
+    if(sc2&&i2>=0){
+      const pl=normPlay(clone(S.play));
+      sc2.cards[i2].play=pl;
+      if(pl.name)sc2.cards[i2].playName=pl.name;
+      if(pl.defense!=null)sc2.cards[i2].defName=pl.defense;
+      const hh=HASH[S.settings.hash||'hs']||HASH.hs;
+      sc2.cards[i2].hash=Math.abs(pl.ball-hh[0])<2?'L':Math.abs(pl.ball-hh[1])<2?'R':'M';
+      sc2.updated=Date.now();
+      scoutSet12(d2);
+      toast(`Saved changes to Card #${i2+1}`);
+      SCOUT12.editing=null;
+      scoutRenderEditBar12();
+      scoutOpen12('card',i2);
+    }
+  };
+  $('#sebCancel').onclick=()=>{
+    const idxBack=SCOUT12.editing.idx||0;
+    SCOUT12.editing=null;
+    scoutRenderEditBar12();
+    scoutOpen12('card',idxBack);
+  };
+}
+
+function scoutToggleBarHTML12(opts){
+  return `<div class="sc-togs">
+    <div class="sc-seg" role="group" aria-label="Layer">
+      <button class="${opts.layer==='both'?'on':''}" data-sc-opt="layer" data-v="both">Both</button>
+      <button class="${opts.layer==='off'?'on':''}" data-sc-opt="layer" data-v="off">Off Only</button>
+      <button class="${opts.layer==='def'?'on':''}" data-sc-opt="layer" data-v="def">Def Only</button>
+    </div>
+    <button class="sc-chip ${opts.flip?'on':''}" data-sc-opt="flip" title="Flip 180° for scout huddle perspective">Scout POV (180°)</button>
+    <button class="sc-chip ${opts.holes?'on':''}" data-sc-opt="holes">Hole #s</button>
+    <button class="sc-chip ${opts.shades?'on':''}" data-sc-opt="shades">Shades</button>
+    <button class="sc-chip ${opts.assign?'on':''}" data-sc-opt="assign">Assignments</button>
+  </div>`;
+}
+
+function scoutRender12(){
+  scoutEnsureDOM12();
+  const root=$('#scoutApp');
+  if(!SCOUT12.open){root.hidden=true;return}
+  root.hidden=false;
+  const {d,sc}=scoutCur12();
+  if(SCOUT12.mode==='card'&&sc.cards.length){
+    SCOUT12.cardIdx=clamp(SCOUT12.cardIdx,0,sc.cards.length-1);
+    const card=sc.cards[SCOUT12.cardIdx];
+    const svgInner=scoutCardSVG12(sc,card,SCOUT12.cardIdx,sc.opts);
+    root.innerHTML=`<div class="sc-deck">
+      <div class="sc-dbar">
+        <button class="btn" id="scBackScript">‹ Script</button>
+        <span class="sc-cnt">${SCOUT12.cardIdx+1} / ${sc.cards.length}</span>
+        ${scoutToggleBarHTML12(sc.opts)}
+        <span class="sc-sp"></span>
+        <button class="btn primary" id="scEditField">Edit on Field</button>
+        <button class="btn" id="scCardPng">PNG</button>
+        <button class="btn" id="scCardPrint">Print</button>
+      </div>
+      <div class="sc-stage-wrap" id="scSwipeArea">
+        <button class="sc-navbtn" id="scPrev" ${SCOUT12.cardIdx<=0?'disabled':''} aria-label="Previous card">‹</button>
+        <div class="sc-card-frame">${docSVG(svgInner,'id="scCardSvg"')}</div>
+        <button class="sc-navbtn" id="scNext" ${SCOUT12.cardIdx>=sc.cards.length-1?'disabled':''} aria-label="Next card">›</button>
+      </div>
+      <div class="sc-mob-nav">
+        <button class="btn" id="scPrevM" ${SCOUT12.cardIdx<=0?'disabled':''}>‹ Prev</button>
+        <button class="btn" id="scNextM" ${SCOUT12.cardIdx>=sc.cards.length-1?'disabled':''}>Next ›</button>
+      </div>
+    </div>`;
+    scoutWireDeck12(sc,card);
+    return;
+  }
+
+  // Script Table View
+  SCOUT12.mode='script';
+  const defs=libList8('def');
+  const defOpts=cur=>`<option value="">(None)</option>`+defs.map(x=>`<option value="${esc(x.id)}" ${x.name===cur?'selected':''}>${esc(x.name)}</option>`).join('');
+  const rowsHTML=sc.cards.map((c,i)=>`<tr data-ci="${i}" draggable="true">
+    <td data-col="num"><div class="sc-num"><span class="sc-idx">${i+1}</span><button class="sc-mv" data-sc-mv="-1" data-ci="${i}" ${i===0?'disabled':''} title="Move up">↑</button><button class="sc-mv" data-sc-mv="1" data-ci="${i}" ${i===sc.cards.length-1?'disabled':''} title="Move down">↓</button></div></td>
+    <td data-col="dd"><input class="sc-in dd" data-sc-f="dd" data-ci="${i}" value="${esc(c.dd)}" placeholder="1/10" aria-label="Down and distance"></td>
+    <td data-col="hash"><div class="sc-hash">${['L','M','R'].map(h=>`<button class="${c.hash===h?'on':''}" data-sc-h="${h}" data-ci="${i}">${h}</button>`).join('')}</div></td>
+    <td data-col="yd"><input class="sc-in yd" data-sc-f="ydln" data-ci="${i}" value="${esc(c.ydln)}" placeholder="-25" aria-label="Yard line"></td>
+    <td data-col="play"><button class="sc-playbtn" data-sc-pick="${i}" title="Pick from Playbook or build from Library"><span>${esc(c.playName||'Choose play…')}</span><small>Pick / Build</small></button></td>
+    <td data-col="def"><select class="sc-defsel" data-sc-def="${i}" aria-label="Defense">${defOpts(c.defName)}</select></td>
+    <td data-col="notes"><input class="sc-in" data-sc-f="notes" data-ci="${i}" value="${esc(c.notes)}" placeholder="Cue / motion / tempo…" aria-label="Coaching note"></td>
+    <td data-col="act"><button class="sc-cardbtn" data-sc-card="${i}">CARD</button><button class="sc-delbtn" data-sc-del="${i}" title="Remove row">✕</button></td>
+  </tr>`).join('');
+
+  root.innerHTML=`<div class="sc-bar">
+      <button class="btn" id="scClose">‹ Designer</button>
+      <div class="sc-brand"><span class="sc-badge">SCOUT</span> Script</div>
+      <select class="sc-sel" id="scSel" aria-label="Select script">${d.scripts.map(s=>`<option value="${esc(s.id)}" ${s.id===sc.id?'selected':''}>${esc(s.name)} (${s.cards.length})</option>`).join('')}</select>
+      <button class="btn" id="scNewScr" title="New script">+ New</button>
+      <button class="btn" id="scRenScr">Rename</button>
+      <button class="btn" id="scDupScr">Duplicate</button>
+      <button class="btn" id="scDelScr">Delete</button>
+      <span class="sc-sp"></span>
+      <button class="btn primary" id="scAddRow">+ Add Row</button>
+      <button class="btn" id="scFromBook">From Book</button>
+      <button class="btn" id="scPasteCsv">Paste CSV</button>
+      <button class="btn" id="scImportJson" title="Import local script pack JSON">Import JSON</button>
+      <button class="btn" id="scPrintPkt">Print Packet</button>
+    </div>
+    <div class="sc-subbar">
+      <input class="sc-subin" id="scSubIn" value="${esc(sc.subtitle)}" placeholder="Offense · Scout Exchange" aria-label="Script subtitle">
+      <span class="sc-sp"></span>
+      ${scoutToggleBarHTML12(sc.opts)}
+    </div>
+    <div class="sc-body">
+      <div class="sc-tbl-wrap">
+        ${sc.cards.length?`<table class="sc-tbl">
+          <thead><tr><th>#</th><th>D&amp;D</th><th>Hash</th><th>Yd Ln</th><th>Play</th><th>Defense</th><th>Cue / Notes</th><th></th></tr></thead>
+          <tbody id="scTbody">${rowsHTML}</tbody>
+        </table>`:`<div class="sc-empty"><p>No plays in this script yet.</p><div class="row" style="justify-content:center"><button class="btn primary" id="scEmptyAdd">+ Add Row</button><button class="btn" id="scEmptyBook">From Book</button><button class="btn" id="scEmptyCsv">Paste CSV</button></div></div>`}
+      </div>
+    </div>`;
+  scoutWireScript12(d,sc);
+}
+
+function scoutWireOpts12(root){
+  root.querySelectorAll('[data-sc-opt]').forEach(b=>b.onclick=()=>{
+    const {d,sc}=scoutCur12();
+    const k=b.dataset.scOpt;
+    if(k==='layer')sc.opts.layer=b.dataset.v;
+    else sc.opts[k]=!sc.opts[k];
+    sc.updated=Date.now();
+    scoutSet12(d);
+    scoutRender12();
+  });
+}
+
+function scoutWireDeck12(sc,card){
+  const root=$('#scoutApp');
+  scoutWireOpts12(root);
+  $('#scBackScript').onclick=()=>{SCOUT12.mode='script';scoutRender12()};
+  const go=delta=>{const n=clamp(SCOUT12.cardIdx+delta,0,sc.cards.length-1);if(n!==SCOUT12.cardIdx){SCOUT12.cardIdx=n;scoutRender12()}};
+  $('#scPrev').onclick=()=>go(-1);$('#scNext').onclick=()=>go(1);
+  $('#scPrevM').onclick=()=>go(-1);$('#scNextM').onclick=()=>go(1);
+  $('#scEditField').onclick=()=>{
+    const pl=scoutPrepPlay12(card,{layer:'both'},exportSettings(true));
+    SCOUT12.editing={scriptId:sc.id,cardId:card.id,idx:SCOUT12.cardIdx};
+    SCOUT12.open=false;
+    S.play=normPlay(pl);S.dirty=false;
+    resetHistory();syncHeader();render();
+    scoutRender12();
+    scoutRenderEditBar12();
+    toast(`Editing Card #${SCOUT12.cardIdx+1} — tap "Save to Card #${SCOUT12.cardIdx+1}" when done`);
+  };
+  $('#scCardPng').onclick=()=>scoutExportCardPNG12(sc,card,SCOUT12.cardIdx);
+  $('#scCardPrint').onclick=()=>scoutPrintDialog12(sc);
+  // Touch swipe
+  const sw=$('#scSwipeArea');let sx=0,sy=0;
+  sw.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  sw.addEventListener('touchend',e=>{
+    if(!sx)return;
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?1:-1);
+  },{passive:true});
+}
+
+function scoutWireScript12(d,sc){
+  const root=$('#scoutApp');
+  scoutWireOpts12(root);
+  $('#scClose').onclick=()=>{SCOUT12.open=false;scoutRender12()};
+  $('#scSel').onchange=e=>{const d2=scoutGet12();d2.activeId=e.target.value;scoutSet12(d2);scoutRender12()};
+  $('#scSubIn').onchange=e=>{const {d:d2,sc:s2}=scoutCur12();s2.subtitle=e.target.value;s2.updated=Date.now();scoutSet12(d2)};
+  $('#scNewScr').onclick=async()=>{
+    const nm=await promptModal('New practice script','Week 1 – Base Scout','Create');
+    if(!nm||!nm.trim())return;
+    const d2=scoutGet12();const ns=scoutNormScript12({name:nm.trim(),cards:[]});
+    d2.scripts.push(ns);d2.activeId=ns.id;scoutSet12(d2);scoutRender12();toast(`Created "${ns.name}"`);
+  };
+  $('#scRenScr').onclick=async()=>{
+    const nm=await promptModal('Rename script',sc.name,'Rename');
+    if(!nm||!nm.trim())return;
+    const {d:d2,sc:s2}=scoutCur12();s2.name=nm.trim();s2.updated=Date.now();scoutSet12(d2);scoutRender12();
+  };
+  $('#scDupScr').onclick=()=>{
+    const {d:d2,sc:s2}=scoutCur12();
+    const cp=scoutNormScript12(clone(s2));cp.id='scr_'+uid();cp.name=s2.name+' (copy)';cp.cards.forEach(c=>c.id='sc_'+uid());
+    d2.scripts.push(cp);d2.activeId=cp.id;scoutSet12(d2);scoutRender12();toast('Script duplicated');
+  };
+  $('#scDelScr').onclick=async()=>{
+    const d2=scoutGet12();
+    if(d2.scripts.length<=1){if(!(await confirmModal(`Clear all rows in "${sc.name}"?`,'Clear')))return;d2.scripts[0].cards=[];scoutSet12(d2);scoutRender12();return}
+    if(!(await confirmModal(`Delete script "${sc.name}"?`,'Delete')))return;
+    d2.scripts=d2.scripts.filter(s=>s.id!==sc.id);d2.activeId=d2.scripts[0].id;scoutSet12(d2);scoutRender12();toast('Script deleted');
+  };
+  const addRow=()=>{
+    const {d:d2,sc:s2}=scoutCur12();
+    const f0=libList8('form')[0],d0=libList8('def')[0];
+    const pl=scoutBuildFromLib12(f0,null,null,d0,'M');
+    s2.cards.push(scoutNormCard12({dd:'1/10',hash:'M',ydln:'',playName:pl.name,defName:d0?d0.name:'',notes:'',play:pl}));
+    s2.updated=Date.now();scoutSet12(d2);scoutRender12();
+  };
+  $('#scAddRow').onclick=addRow;
+  if($('#scEmptyAdd'))$('#scEmptyAdd').onclick=addRow;
+  $('#scFromBook').onclick=()=>scoutBookModal12();
+  if($('#scEmptyBook'))$('#scEmptyBook').onclick=()=>scoutBookModal12();
+  $('#scPasteCsv').onclick=()=>scoutCsvModal12();
+  if($('#scEmptyCsv'))$('#scEmptyCsv').onclick=()=>scoutCsvModal12();
+  $('#scImportJson').onclick=()=>scoutImportJsonModal12();
+  $('#scPrintPkt').onclick=()=>scoutPrintDialog12(sc);
+
+  root.querySelectorAll('[data-sc-f]').forEach(inp=>inp.onchange=()=>{
+    const {d:d2,sc:s2}=scoutCur12(),i=+inp.dataset.ci,k=inp.dataset.scF;
+    if(s2.cards[i]){s2.cards[i][k]=inp.value;s2.updated=Date.now();scoutSet12(d2)}
+  });
+  root.querySelectorAll('[data-sc-h]').forEach(b=>b.onclick=()=>{
+    const {d:d2,sc:s2}=scoutCur12(),i=+b.dataset.ci;
+    if(s2.cards[i]){s2.cards[i].hash=b.dataset.scH;s2.updated=Date.now();scoutSet12(d2);scoutRender12()}
+  });
+  root.querySelectorAll('[data-sc-def]').forEach(sel=>sel.onchange=()=>{
+    const {d:d2,sc:s2}=scoutCur12(),i=+sel.dataset.scDef,c=s2.cards[i];if(!c)return;
+    const it=sel.value?libFind8(sel.value):null;
+    if(it){applyDefPreset8(c.play,it);c.play.defense=it.name;c.defName=it.name}
+    else{c.play.players=c.play.players.filter(p=>p.team!=='D');delete c.play.defense;delete c.play.dpre;c.defName=''}
+    s2.updated=Date.now();scoutSet12(d2);
+  });
+  root.querySelectorAll('[data-sc-pick]').forEach(b=>b.onclick=()=>scoutPlayPicker12(+b.dataset.scPick));
+  root.querySelectorAll('[data-sc-card]').forEach(b=>b.onclick=()=>{SCOUT12.mode='card';SCOUT12.cardIdx=+b.dataset.scCard;scoutRender12()});
+  root.querySelectorAll('[data-sc-del]').forEach(b=>b.onclick=()=>{
+    const {d:d2,sc:s2}=scoutCur12(),i=+b.dataset.scDel;
+    s2.cards.splice(i,1);s2.updated=Date.now();scoutSet12(d2);scoutRender12();
+  });
+  root.querySelectorAll('[data-sc-mv]').forEach(b=>b.onclick=()=>{
+    const {d:d2,sc:s2}=scoutCur12(),i=+b.dataset.ci,j=i+ +b.dataset.scMv;
+    if(j<0||j>=s2.cards.length)return;
+    const [it]=s2.cards.splice(i,1);s2.cards.splice(j,0,it);s2.updated=Date.now();scoutSet12(d2);scoutRender12();
+  });
+  // Drag reorder rows
+  const tb=$('#scTbody');
+  if(tb){
+    tb.querySelectorAll('tr').forEach(tr=>{
+      tr.addEventListener('dragstart',e=>{SCOUT12.dragIdx=+tr.dataset.ci;tr.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+      tr.addEventListener('dragend',()=>{tr.classList.remove('dragging');tb.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));SCOUT12.dragIdx=-1});
+      tr.addEventListener('dragover',e=>{e.preventDefault();tr.classList.add('dragover')});
+      tr.addEventListener('dragleave',()=>tr.classList.remove('dragover'));
+      tr.addEventListener('drop',e=>{
+        e.preventDefault();const from=SCOUT12.dragIdx,to=+tr.dataset.ci;
+        if(from<0||to<0||from===to)return;
+        const {d:d2,sc:s2}=scoutCur12();
+        const [it]=s2.cards.splice(from,1);s2.cards.splice(to,0,it);s2.updated=Date.now();scoutSet12(d2);scoutRender12();
+      });
+    });
+  }
+}
+
+/* ---------- Modals: Play Picker / Quick-Builder, From Book, Paste CSV, Import JSON, Print Packet ---------- */
+function scoutPlayPicker12(rowIdx){
+  const {sc}=scoutCur12(),card=sc.cards[rowIdx];if(!card)return;
+  const book=getBook(),forms=libList8('form'),passes=libList8('pass'),runs=libList8('run'),prots=libList8('prot');
+  const opt=L=>`<option value="">(None)</option>`+L.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  openModal(`Card #${rowIdx+1} · Choose or Build Play`,`
+    <div class="field"><label>Quick-Build from Library</label>
+      <div style="display:grid;gap:6px">
+        <select id="spForm" style="width:100%">${opt(forms)}</select>
+        <select id="spConc" style="width:100%"><option value="">(No concept / routes)</option><optgroup label="Pass Concepts">${passes.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</optgroup><optgroup label="Run Concepts">${runs.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</optgroup></select>
+        <select id="spProt" style="width:100%"><option value="">(Default protection)</option>${prots.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>
+        <input id="spName" type="text" placeholder="Custom call name (optional)" value="${esc(card.playName)}">
+        <button class="btn primary" id="spBuildGo">Build &amp; Apply to Card #${rowIdx+1}</button>
+      </div>
+    </div>
+    <div class="field"><label>Or Pick from Saved Playbook (${book.length})</label>
+      <input type="search" id="spBookQ" placeholder="Filter saved plays…" style="width:100%">
+      <div class="sc-pick-list" id="spBookList"></div>
+    </div>`);
+  if(forms[0])$('#spForm').value=forms[0].id;
+  const drawBook=q=>{
+    const qs=(q||'').toLowerCase();
+    const list=book.filter(p=>!qs||(p.name||'').toLowerCase().includes(qs)||(p.formation||'').toLowerCase().includes(qs));
+    $('#spBookList').innerHTML=list.length?list.map(p=>`<div class="sc-pick-item" data-bk="${esc(p.id)}"><div style="flex:1"><b>${esc(p.name||'Untitled')}</b><small>${esc([p.category,p.formation,p.defense].filter(Boolean).join(' · '))}</small></div><button class="btn">Use</button></div>`).join(''):'<p class="muted" style="padding:8px">No matching saved plays.</p>';
+    $('#spBookList').querySelectorAll('[data-bk]').forEach(el=>el.onclick=()=>{
+      const p=book.find(x=>x.id===el.dataset.bk);if(!p)return;
+      const {d:d2,sc:s2}=scoutCur12();
+      const pl=normPlay(clone(p));
+      if(s2.cards[rowIdx].defName&&!pl.players.some(q=>q.team==='D')){
+        const dIt=libList8('def').find(x=>x.name===s2.cards[rowIdx].defName);
+        if(dIt){applyDefPreset8(pl,dIt);pl.defense=dIt.name}
+      }
+      s2.cards[rowIdx].play=pl;s2.cards[rowIdx].playName=pl.name;
+      if(pl.defense)s2.cards[rowIdx].defName=pl.defense;
+      s2.updated=Date.now();scoutSet12(d2);closeModal();scoutRender12();toast(`Updated Card #${rowIdx+1}`);
+    });
+  };
+  drawBook('');
+  $('#spBookQ').oninput=e=>drawBook(e.target.value);
+  $('#spBuildGo').onclick=()=>{
+    const fIt=$('#spForm').value?libFind8($('#spForm').value):null;
+    const cIt=$('#spConc').value?libFind8($('#spConc').value):null;
+    const prIt=$('#spProt').value?libFind8($('#spProt').value):null;
+    const {d:d2,sc:s2}=scoutCur12(),c=s2.cards[rowIdx];
+    const dIt=c.defName?libList8('def').find(x=>x.name===c.defName):null;
+    const pl=scoutBuildFromLib12(fIt,cIt,prIt,dIt,c.hash);
+    const custom=$('#spName').value.trim();
+    if(custom&&custom!==c.playName)pl.name=custom;
+    c.play=pl;c.playName=pl.name;
+    s2.updated=Date.now();scoutSet12(d2);closeModal();scoutRender12();toast(`Built Card #${rowIdx+1}`);
+  };
+}
+
+function scoutBookModal12(){
+  const book=getBook();
+  openModal('Add Plays from Playbook',`
+    <input type="search" id="sbQ" placeholder="Search playbook…" style="width:100%">
+    <div class="sc-pick-list" id="sbList"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="sbAll">Select all</button><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="sbGo">Add Selected</button></div>`);
+  const sel=new Set();
+  const draw=q=>{
+    const qs=(q||'').toLowerCase();
+    const list=book.filter(p=>!qs||(p.name||'').toLowerCase().includes(qs)||(p.formation||'').toLowerCase().includes(qs));
+    $('#sbList').innerHTML=list.length?list.map(p=>`<label class="sc-pick-item"><input type="checkbox" data-bid="${esc(p.id)}" ${sel.has(p.id)?'checked':''}><div><b>${esc(p.name||'Untitled')}</b><small>${esc([p.category,p.formation,p.defense].filter(Boolean).join(' · '))}</small></div></label>`).join(''):'<p class="muted" style="padding:8px">No saved plays found.</p>';
+    $('#sbList').querySelectorAll('input[data-bid]').forEach(cb=>cb.onchange=()=>{cb.checked?sel.add(cb.dataset.bid):sel.delete(cb.dataset.bid)});
+  };
+  draw('');
+  $('#sbQ').oninput=e=>draw(e.target.value);
+  $('#sbAll').onclick=()=>{book.forEach(p=>sel.add(p.id));draw($('#sbQ').value)};
+  $('#sbGo').onclick=()=>{
+    if(!sel.size){toast('Select at least one play');return}
+    const {d:d2,sc:s2}=scoutCur12();
+    let n=0;
+    book.forEach(p=>{
+      if(!sel.has(p.id))return;
+      const pl=normPlay(clone(p));
+      s2.cards.push(scoutNormCard12({dd:'1/10',hash:'M',ydln:'',playName:pl.name,defName:pl.defense||'',notes:pl.notes?pl.notes.slice(0,80):'',play:pl}));
+      n++;
+    });
+    s2.updated=Date.now();scoutSet12(d2);closeModal();scoutRender12();toast(`Added ${n} play${n===1?'':'s'} to script`);
+  };
+}
+
+function scoutCsvModal12(){
+  const sample=`D&D,Hash,Formation,Concept,Defense,Notes\n1/10,M,[21] I RT,18-19 Outside Zone,59 (3),Base OZ\n2/6,R,[11] DOUBLE RT,Jet Stick Spacing,4-2-5 · Quarters,Read apex\n3/7,L,[11] TRIPS RT,Jet Z Curl Burst,4-3 Over · Cover 3,Alert blitz`;
+  openModal('Paste Script (CSV / Excel / Hudl)',`
+    <p class="muted" style="margin:0 0 8px">Paste tab-separated rows from Excel/Sheets/Hudl or comma-separated CSV. Columns: <b>D&amp;D, Hash (L/M/R), Formation, Concept/Play, Defense, Notes</b> (optional Yd Ln column supported). Library templates &amp; defenses are fuzzy-matched automatically.</p>
+    <textarea class="sc-csv-ta" id="scCsvIn" placeholder="${esc(sample)}"></textarea>
+    <div id="scCsvStat" class="muted" style="margin:6px 0;font-size:12px"></div>
+    <div class="row"><button class="btn" id="scCsvEx">Load Example</button><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="scCsvGo">Generate Cards</button></div>`);
+  const updateStat=()=>{
+    const parsed=scoutParseRows12($('#scCsvIn').value);
+    if(!parsed.length){$('#scCsvStat').textContent='';return}
+    const fm=parsed.filter(x=>x.matched.form).length,cm=parsed.filter(x=>x.matched.concept).length,dm=parsed.filter(x=>x.matched.def).length;
+    $('#scCsvStat').textContent=`Parsed ${parsed.length} row${parsed.length===1?'':'s'} · matched ${fm} formations, ${cm} concepts/plays, ${dm} defenses`;
+  };
+  $('#scCsvIn').oninput=updateStat;
+  $('#scCsvEx').onclick=()=>{$('#scCsvIn').value=sample;updateStat()};
+  $('#scCsvGo').onclick=()=>{
+    const parsed=scoutParseRows12($('#scCsvIn').value);
+    if(!parsed.length){toast('Paste at least one row');return}
+    const {d:d2,sc:s2}=scoutCur12();
+    parsed.forEach(x=>s2.cards.push(x.card));
+    s2.updated=Date.now();scoutSet12(d2);closeModal();scoutRender12();
+    toast(`Generated ${parsed.length} scout card${parsed.length===1?'':'s'}`);
+  };
+}
+
+function scoutImportJsonModal12(){
+  openModal('Import Local Script Pack (JSON)',`
+    <p class="muted" style="margin:0 0 8px">Import a local scout script JSON file into this browser only (stored privately in <code>localStorage</code>, never uploaded).</p>
+    <input type="file" id="scJsonFile" accept=".json,application/json" style="width:100%;margin-bottom:8px">
+    <textarea class="sc-csv-ta" id="scJsonTa" placeholder='{"name":"My Script","cards":[...]}'></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="scJsonGo">Import Script</button></div>`);
+  $('#scJsonFile').onchange=e=>{
+    const f0=e.target.files&&e.target.files[0];if(!f0)return;
+    const r=new FileReader();r.onload=()=>{$('#scJsonTa').value=r.result||''};r.readAsText(f0);
+  };
+  $('#scJsonGo').onclick=()=>{
+    try{
+      const obj=JSON.parse($('#scJsonTa').value);
+      const list=Array.isArray(obj.scripts)?obj.scripts:(obj.cards?[obj]:[]);
+      if(!list.length)throw new Error('Expected a script object with "cards" or "scripts"');
+      const d2=scoutGet12();
+      let added=0;
+      list.forEach(s=>{
+        const ns=scoutNormScript12(s);
+        const i=d2.scripts.findIndex(x=>x.id===ns.id);
+        if(i>=0)d2.scripts[i]=ns;else d2.scripts.push(ns);
+        d2.activeId=ns.id;added++;
+      });
+      scoutSet12(d2);closeModal();scoutRender12();toast(`Imported ${added} script${added===1?'':'s'} locally`);
+    }catch(err){toast('Invalid JSON: '+err.message)}
+  };
+}
+
+/* ---------- Export Single Card PNG & Print Packet ---------- */
+async function scoutExportCardPNG12(sc,card,idx){
+  try{
+    const W=1650,H=1275;
+    const inner=scoutCardSVG12(sc,card,idx,sc.opts);
+    const blob=await svgToPNG(docSVG(inner,`width="${W}" height="${H}"`),W,H);
+    const fname=`scout-card-${idx+1}-${fileSafe(card.playName)}.png`;
+    download(blob,fname);
+    toast(`Exported ${fname}`);
+    return blob;
+  }catch(e){toast('PNG export failed: '+e.message);return null}
+}
+
+function scoutBuildPrintPacket12(sc,opt){
+  opt=Object.assign({cover:true,perPage:1},opt||{});
+  const root=$('#print-root');
+  if(!root)return 0;
+  root.className='pl-scout';
+  let html='';
+  if(opt.cover){
+    html+=`<div class="sc-cover-page">
+      <h1>${esc(sc.name)}</h1>
+      <div class="sc-csub">${esc(sc.subtitle||'Practice Script')} · ${sc.cards.length} Cards · ${new Date().toLocaleDateString()}</div>
+      <table class="sc-cover-tbl">
+        <thead><tr><th style="width:36px">#</th><th style="width:64px">D&amp;D</th><th style="width:46px">Hash</th><th style="width:54px">Yd</th><th>Play Call</th><th>Defense</th><th>Cue / Notes</th></tr></thead>
+        <tbody>${sc.cards.map((c,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(c.dd)}</td><td>${esc(c.hash)}</td><td>${esc(c.ydln)}</td><td><b>${esc(c.playName)}</b></td><td>${esc(c.defName)}</td><td>${esc(c.notes)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  }
+  const per=opt.perPage||1;
+  if(per===1){
+    sc.cards.forEach((c,i)=>{html+=`<div class="ppage">${docSVG(scoutCardSVG12(sc,c,i,sc.opts))}</div>`});
+  }else{
+    const cls=per===2?'sc-grid-2':'sc-grid-4';
+    for(let i=0;i<sc.cards.length;i+=per){
+      const chunk=sc.cards.slice(i,i+per);
+      html+=`<div class="ppage"><div class="${cls}">${chunk.map((c,k)=>docSVG(scoutCardSVG12(sc,c,i+k,sc.opts))).join('')}</div></div>`;
+    }
+  }
+  root.innerHTML=html;
+  return sc.cards.length;
+}
+
+function scoutPrintDialog12(sc){
+  if(!sc.cards.length){toast('Add at least one card to print');return}
+  openModal('Print Scout Card Packet',`
+    <div class="field"><label>Include Script Cover Sheet</label><label class="switch"><input type="checkbox" id="spPrCov" checked><span></span></label></div>
+    <div class="field"><label>Cards per Landscape Page</label>
+      <div class="seg" id="spPrPer"><button data-v="1" class="on">1 / page (Field)</button><button data-v="2">2 / page</button><button data-v="4">4 / page</button></div>
+    </div>
+    <p class="muted">Prints using your current Scout Display toggles (${sc.opts.layer==='both'?'Both':sc.opts.layer==='off'?'Offense Only':'Defense Only'}${sc.opts.flip?', Scout POV 180°':''}). Pick "Save as PDF" in the print dialog for a PDF packet.</p>
+    <div class="row"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="spPrGo">Print / PDF</button></div>`);
+  $$('#spPrPer button').forEach(b=>b.onclick=()=>$$('#spPrPer button').forEach(x=>x.classList.toggle('on',x===b)));
+  $('#spPrGo').onclick=()=>{
+    const cover=$('#spPrCov').checked,perPage=+$('#spPrPer .on').dataset.v||1;
+    closeModal();
+    if(scoutBuildPrintPacket12(sc,{cover,perPage}))setTimeout(()=>window.print(),150);
+  };
+}
+
+function scoutOpen12(mode,cardIdx){
+  SCOUT12.open=true;
+  if(mode)SCOUT12.mode=mode;
+  if(cardIdx!=null)SCOUT12.cardIdx=cardIdx;
+  scoutRender12();
+}
+
+/* ---------- Keyboard shortcuts + Backup/Import hooks + Action wiring ---------- */
+document.addEventListener('keydown',e=>{
+  if(!SCOUT12.open||SCOUT12.mode!=='card')return;
+  if(!$('#modal').hidden)return;
+  const tag=(document.activeElement&&document.activeElement.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  const {sc}=scoutCur12();
+  if(e.key==='ArrowRight'){e.preventDefault();if(SCOUT12.cardIdx<sc.cards.length-1){SCOUT12.cardIdx++;scoutRender12()}}
+  else if(e.key==='ArrowLeft'){e.preventDefault();if(SCOUT12.cardIdx>0){SCOUT12.cardIdx--;scoutRender12()}}
+  else if(e.key==='Escape'){e.preventDefault();SCOUT12.mode='script';scoutRender12()}
+  else if(e.key==='f'||e.key==='F'){e.preventDefault();const {d:d2,sc:s2}=scoutCur12();s2.opts.flip=!s2.opts.flip;scoutSet12(d2);scoutRender12()}
+});
+
+{const _e=exportJSON;exportJSON=function(){
+  const book=getBook();
+  download(new Blob([JSON.stringify({app:'play-designer',version:3,exported:new Date().toISOString(),plays:book,library:libGet8(),scout:scoutGet12()},null,1)],{type:'application/json'}),`playbook-${new Date().toISOString().slice(0,10)}.json`);
+  toast(`Exported ${book.length} plays + library + scout scripts`);
+}}
+{const _i=importText;importText=function(txt){
+  const n=_i(txt);
+  try{
+    const d=JSON.parse(txt);
+    if(d&&d.scout&&Array.isArray(d.scout.scripts)){
+      const cur=scoutGet12();
+      d.scout.scripts.forEach(s=>{
+        const ns=scoutNormScript12(s);
+        const i=cur.scripts.findIndex(x=>x.id===ns.id);
+        if(i>=0)cur.scripts[i]=ns;else cur.scripts.push(ns);
+      });
+      scoutSet12(cur);
+    }
+  }catch(_){}
+  return n;
+}}
+
+Object.assign(A,{scoutOpen:()=>scoutOpen12('script')});
+
 {const _rq=renderQuick8;renderQuick8=function(){_rq();const a=$('#qAdd'),b=$('#qAdd2');if(a&&b)b.innerHTML=a.innerHTML}}
 
 boot();
-window.PD={offInfo8,offSig8,autoAlign8,alignBase8,inferAr8,lmBase8,lmLabel8,lmKey8,arFromKey8,defPresets8,applyDefPreset8,snapDef8,legacyToPreset8,applyProt8,protName8,protSig8,applyRunTpl8,libList8,libSet8,libGet8,libAll8,libFind8,libRestore8,libMigrate8,snapForm8,applyFormation8,snapRoutes8,applyRoutes8,applyLib8,previewSVG8,hook8,renderAll8,renderLib8,openDD8,closeDD8,libApplyId8,LIB_KEY,LIB_CATS,SEEDS8:()=>SEEDS8,openPanel,getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={offInfo8,offSig8,autoAlign8,alignBase8,inferAr8,lmBase8,lmLabel8,lmKey8,arFromKey8,defPresets8,applyDefPreset8,snapDef8,legacyToPreset8,applyProt8,protName8,protSig8,applyRunTpl8,libList8,libSet8,libGet8,libAll8,libFind8,libRestore8,libMigrate8,snapForm8,applyFormation8,snapRoutes8,applyRoutes8,applyLib8,previewSVG8,hook8,renderAll8,renderLib8,openDD8,closeDD8,libApplyId8,LIB_KEY,LIB_CATS,SEEDS8:()=>SEEDS8,openPanel,scoutOpen12,scoutGet12,scoutSet12,scoutParseRows12,scoutCardSVG12,scoutBuildPrintPacket12,scoutExportCardPNG12,SCOUT12,getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
