@@ -1,7 +1,7 @@
 // Football Play Designer service worker.
 // Pages: network-first (fresh every time you're online, cached copy if offline or the network is slow).
 // Other files: served from cache and refreshed in the background.
-const VERSION = 'v13-2026-12-18-playcall';
+const VERSION = 'v13.1-2026-12-18-linework';
 const PREFIX = 'pd-root-';
 const CACHE = PREFIX + VERSION;
 const BASE = new URL('./', self.location).pathname;

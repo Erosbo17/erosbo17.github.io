@@ -514,7 +514,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v13-2026-12-18-playcall';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v13.1-2026-12-18-linework';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -4853,21 +4853,21 @@ function pcDrawCombo13(pl,p1,p2,dl,lb){
   const tx=dl.x;
   const lx=Math.min(p1.x,p2.x),rx=Math.max(p1.x,p2.x);
   const leftP=p1.x<=p2.x?p1:p2, rightP=p1.x<=p2.x?p2:p1;
-  pcPlRoute13(pl,leftP,[[leftP.x,leftP.y-0.55],[tx-0.42,ty]],{style:'block',end:'none'});
-  pcPlRoute13(pl,rightP,[[rightP.x,rightP.y-0.55],[tx+0.42,ty]],{style:'block',end:'none'});
+  pcPlRoute13(pl,leftP,[[leftP.x,leftP.y-0.55],[tx-0.38,ty]],{style:'block',end:'none',w:0.78});
+  pcPlRoute13(pl,rightP,[[rightP.x,rightP.y-0.55],[tx+0.38,ty]],{style:'block',end:'none',w:0.78});
   // One shared thick horizontal T-bar directly below the DL
-  pcFreeLine13(pl,[[tx-0.78,ty],[tx+0.78,ty]],{style:'block',end:'none',w:1.9});
+  pcFreeLine13(pl,[[tx-0.66,ty],[tx+0.66,ty]],{style:'block',end:'none',w:1.45});
   if(lb){
     // Crisp dashed climb line cleanly below LB letter
     const ly=lb.y+2.35;
-    pcFreeLine13(pl,[[tx,ty-0.12],[lb.x,ly]],{style:'option',end:'t'});
+    pcFreeLine13(pl,[[tx,ty-0.12],[lb.x,ly]],{style:'option',end:'t',w:0.78});
   }
 }
 function pcDrawSoloBlock13(pl,p,target,opts){
   const dx=target.x-p.x,dy=target.y-p.y,l=Math.hypot(dx,dy)||1;
   const stop=opts&&opts.stop!=null?opts.stop:1.05;
   const ex=target.x-(dx/l)*stop, ey=target.y-(dy/l)*stop;
-  pcPlRoute13(pl,p,[[p.x+(dx/l)*0.55,p.y+(dy/l)*0.55],[ex,ey]],Object.assign({style:'block',end:'t'},opts||{}));
+  pcPlRoute13(pl,p,[[p.x+(dx/l)*0.55,p.y+(dy/l)*0.55],[ex,ey]],Object.assign({style:'block',end:'t',w:0.78},opts||{}));
 }
 
 /* ---------- Front-Aware Zone Blocking Solver (Wide Zone / Inside Zone) ---------- */
@@ -4987,17 +4987,21 @@ function pcSolvePower13(pl,dir,frontName,hStartPos,hEndPos,hasMotion){
 
   // 4. LT (BST) clean hinge backside
   if(LT){
-    pcPlRoute13(pl,LT,[[LT.x-s*0.15,LT.y+0.55],[LT.x-s*0.15,LT.y+1.95]],{style:'block',end:'t'});
+    pcPlRoute13(pl,LT,[[LT.x-s*0.15,LT.y+0.52],[LT.x-s*0.15,LT.y+1.58]],{style:'block',end:'t',w:0.78});
   }
 
-  // 5. LG (BSG) Smooth Coaching-Clinic Cubic-Bezier Pull Curve -> wraps up playside gap to S
+  // 5. LG (BSG) Pro-Visio Tight Heel-Skimming Pull (cleanly ABOVE Q, tight rounded turn off RT hip straight to S)
   if(LG){
     const sTgt=S?[S.x-s*0.15,S.y+2.35]:[bx+s*4.2,-3.2];
-    const p0=[LG.x,LG.y+0.55];
-    const pMid=[bx+s*2.1,2.85];
-    const seg1=pcSampleCubic13(p0,[LG.x-s*0.05,2.65],[bx+s*0.55,3.15],pMid,10);
-    const seg2=pcSampleCubic13(pMid,[bx+s*3.55,2.52],[bx+s*3.95,0.65],sTgt,12);
-    pcPlRoute13(pl,LG,[p0,...seg1,...seg2],{style:'block',end:'t',curved:true});
+    const heelY=1.58; // skims tight along OL heels cleanly above under-center Q (y=2.25)
+    const rtX=RT?RT.x:bx+s*3.1;
+    const p0=[LG.x,LG.y+0.52];
+    const pFlat1=[LG.x+s*0.55,heelY];
+    const pFlat2=[rtX+s*0.15,heelY];
+    const pUp=[rtX+s*0.95,0.2];
+    const turn1=pcSampleCubic13(p0,[LG.x,heelY-0.05],[LG.x+s*0.2,heelY],pFlat1,5);
+    const turn2=pcSampleCubic13(pFlat2,[rtX+s*0.8,heelY],[rtX+s*0.88,1.15],pUp,8);
+    pcPlRoute13(pl,LG,[p0,...turn1,pFlat2,...turn2,sTgt],{style:'block',end:'t',curved:false,w:0.8});
   }
 
   // 6. H (21p Fullback): optional Hum motion + Textbook J-Block Kick-Out on strong E
@@ -5008,15 +5012,16 @@ function pcSolvePower13(pl,dir,frontName,hStartPos,hEndPos,hasMotion){
       // Ghost dashed H marker at destination
       pl.players.push({id:uid(),team:'O',label:'H',x:+hOrigin[0].toFixed(2),y:+hOrigin[1].toFixed(2),color:'#111',shape:'circle',ghost:true});
     }
-    const eTgt=sE?[sE.x-s*0.55,sE.y+0.55]:[bx+s*4.95,-0.55];
-    const jStart=[hOrigin[0]+s*0.85,hOrigin[1]-0.1];
-    const jTurn=[bx+s*4.45,2.1];
-    const j1=pcSampleCubic13(jStart,[hOrigin[0]+s*1.95,hOrigin[1]-0.1],[bx+s*4.05,4.15],jTurn,10);
-    const j2=pcSampleCubic13(jTurn,[bx+s*4.75,0.9],[bx+s*4.7,-0.2],eTgt,10);
+    const eTgt=sE?[sE.x-s*0.5,sE.y+0.62]:[bx+s*4.95,-0.55];
+    const jStart=[hOrigin[0]+s*0.62,hOrigin[1]-0.58];
+    const jPre=[bx+s*3.85,2.65];
+    const jPost=[bx+s*4.6,0.55];
+    const jBend=pcSampleCubic13(jPre,[bx+s*4.32,2.05],[bx+s*4.52,1.35],jPost,8);
+    const jPts=[jStart,jPre,...jBend,eTgt];
     if(hasMotion){
-      pcFreeLine13(pl,[jStart,...j1,...j2],{style:'block',end:'t',curved:true});
+      pcFreeLine13(pl,jPts,{style:'block',end:'t',curved:false,w:0.8});
     }else{
-      pcPlRoute13(pl,H,[jStart,...j1,...j2],{style:'block',end:'t',curved:true});
+      pcPlRoute13(pl,H,jPts,{style:'block',end:'t',curved:false,w:0.8});
     }
   }
 
@@ -5024,19 +5029,19 @@ function pcSolvePower13(pl,dir,frontName,hStartPos,hEndPos,hasMotion){
   if(A){
     const a0=[A.x+s*0.7,A.y+0.1];
     const aPts=pcSampleCubic13(a0,[A.x+s*1.55,A.y+0.2],[bx+s*2.35,6.95],[bx+s*2.65,5.75],10);
-    pcPlRoute13(pl,A,[a0,...aPts],{style:'route',end:'arrow',curved:true});
+    pcPlRoute13(pl,A,[a0,...aPts],{style:'route',end:'arrow',curved:true,w:0.82});
   }
 
   // 8. Q: UC reverse open away (dashed)
   if(Q){
     const q0=[Q.x-s*0.5,Q.y+0.45];
     const qPts=pcSampleCubic13(q0,[Q.x-s*1.35,Q.y+1.45],[Q.x-s*1.15,Q.y+2.55],[Q.x-s*0.25,Q.y+3.05],8);
-    pcPlRoute13(pl,Q,[q0,...qPts],{style:'option',end:'none',curved:true});
+    pcPlRoute13(pl,Q,[q0,...qPts],{style:'option',end:'none',curved:true,w:0.75});
   }
 
   // 9. WRs inside run blocking
-  if(Z)pcPlRoute13(pl,Z,[[Z.x,Z.y-0.6],[Z.x-s*0.4,-3.8]],{style:'block',end:'t'});
-  if(X)pcPlRoute13(pl,X,[[X.x,X.y-0.6],[X.x+s*4.2,-7.5]],{style:'block',end:'t'});
+  if(Z)pcPlRoute13(pl,Z,[[Z.x,Z.y-0.6],[Z.x-s*0.4,-3.8]],{style:'block',end:'t',w:0.78});
+  if(X)pcPlRoute13(pl,X,[[X.x,X.y-0.6],[X.x+s*4.2,-7.5]],{style:'block',end:'t',w:0.78});
 }
 
 /* ---------- Pass Protection T-Bars ---------- */
@@ -5230,7 +5235,7 @@ function pcBuildPlayFromCall13(rawCall,pack,frontPref){
   // QB & RB(s)
   const qbLabel=(pack&&pack.positions&&pack.positions.QB)||'Q';
   const rbLabel=(pack&&pack.positions&&pack.positions.RB)||'A';
-  const qy=isShotgun||isGun||isPistol?4.8:2.15;
+  const qy=isShotgun||isGun||isPistol?4.8:2.25;
   addO(qbLabel,0,qy);
 
   let hStartPos=null, hEndPos=null, hasHumMotion=false;
