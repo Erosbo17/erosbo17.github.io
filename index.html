@@ -433,12 +433,88 @@ body.fs-dark #stage{background:#24272d}
   .sc-grid-4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;width:100%;height:7.8in}
   .sc-grid-2 svg,.sc-grid-4 svg{width:100%;height:100%;display:block}
 }
+
+/* ---------- v13: Type a Play Call Bar, Local Rule Packs Modal & Portrait Sheet ---------- */
+#pcBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:#0f172a;border-bottom:1px solid rgba(148,163,184,.22);color:#f8fafc;z-index:12;flex-shrink:0}
+#pcBar .pc-row{display:flex;align-items:center;gap:6px;flex:1 1 320px;min-width:0}
+#pcBar .pc-ctls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#pcInput{flex:1 1 200px;min-width:140px;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:#1e293b;color:#f8fafc;font:500 13px/1 system-ui,-apple-system,sans-serif;outline:none}
+#pcInput::placeholder{color:#94a3b8}
+#pcInput:focus{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.22)}
+#pcBar select{height:34px;padding:0 8px;border-radius:8px;border:1px solid rgba(148,163,184,.32);background:#1e293b;color:#f8fafc;font:500 12px/1 system-ui,-apple-system,sans-serif;max-width:190px;cursor:pointer}
+#pcBar .pc-btn{height:34px;padding:0 11px;border-radius:8px;border:1px solid rgba(148,163,184,.32);background:#1e293b;color:#f8fafc;font:600 12px/1 system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#pcBar .pc-btn:hover{background:#334155}
+#pcBar .pc-btn.primary{background:#2563eb;border-color:#3b82f6;color:#fff}
+#pcBar .pc-btn.primary:hover{background:#1d4ed8}
+#pcBar .pc-btn.sheet{background:#0f766e;border-color:#14b8a6;color:#fff}
+#pcBar .pc-btn.sheet:hover{background:#115e59}
+#pcBar .pc-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#38bdf8;color:#0f172a;font:700 11px/1 system-ui,sans-serif}
+#pcAmbig{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#fef3c7;font:500 12px/1.3 system-ui,sans-serif}
+#pcAmbig[hidden]{display:none}
+#pcAmbig button{height:26px;padding:0 10px;border-radius:999px;border:1px solid #fbbf24;background:#f59e0b;color:#0f172a;font:700 12px/1 system-ui,sans-serif;cursor:pointer}
+#pcAmbig button:hover{background:#fbbf24}
+#pcStatus{font:500 11.5px/1.2 system-ui,sans-serif;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+#pcStatus b{color:#38bdf8;font-weight:700}
+
+/* Rule Packs Modal & Portrait Sheet Modal */
+.pc-modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.pc-modal-bg[hidden]{display:none}
+.pc-modal{background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,.28);border-radius:14px;width:min(620px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);font-family:system-ui,-apple-system,sans-serif}
+.pc-modal.wide{width:min(860px,100%)}
+.pc-mh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(148,163,184,.2)}
+.pc-mh h3{margin:0;font-size:16px;font-weight:700}
+.pc-mb{padding:16px;overflow:auto;flex:1 1 auto}
+.pc-mf{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid rgba(148,163,184,.2)}
+.pc-privacy{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-size:12.5px;margin-bottom:12px}
+.pc-pack{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#1e293b;border:1px solid rgba(148,163,184,.2);margin-bottom:8px}
+.pc-pack .pc-pn{font-weight:700;font-size:14px;color:#f8fafc}
+.pc-pack .pc-pd{font-size:12px;color:#94a3b8;margin-top:2px}
+.pc-pack .pc-pa{display:flex;gap:6px;flex-shrink:0}
+.pc-drop{border:2px dashed rgba(148,163,184,.4);border-radius:10px;padding:16px;text-align:center;color:#cbd5e1;font-size:13px;cursor:pointer;margin-bottom:12px}
+.pc-drop:hover{border-color:#38bdf8;background:rgba(56,189,248,.07)}
+
+/* Portrait Coaching Sheet Preview (8.5x11 clean white, zero branding) */
+.pc-sheet-wrap{background:#cbd5e1;padding:14px;border-radius:10px;display:flex;justify-content:center;overflow:auto}
+.pc-sheet{width:680px;background:#fff;color:#111;padding:24px 26px 22px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-family:Georgia,'Times New Roman',serif}
+.pc-sheet-hdr{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:800;text-decoration:underline;margin:0 0 12px;color:#111}
+.pc-sheet-frame{border:2px solid #111}
+.pc-sheet-meta{display:flex;justify-content:space-between;padding:8px 12px 4px;font-size:12.5px;line-height:1.45}
+.pc-sheet-meta b{text-decoration:underline;font-weight:700}
+.pc-sheet-field{padding:4px 8px 8px;display:flex;justify-content:center}
+.pc-sheet-field svg{width:100%;height:auto;max-height:390px;display:block;background:#fff}
+.pc-sheet-notes{display:grid;grid-template-columns:92px 1fr;border-top:2px solid #111;min-height:68px}
+.pc-sheet-notes-l{border-right:2px solid #111}
+.pc-sheet-notes-r{padding:6px 10px;font-size:11.5px;line-height:1.4}
+.pc-sheet-notes-r h4{margin:0 0 3px;font-size:12.5px;text-decoration:underline}
+.pc-sheet-assign{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #111}
+.pc-sheet-col{padding:9px 12px;font-size:11.5px;line-height:1.45}
+.pc-sheet-col:first-child{border-right:2px solid #111}
+.pc-sheet-col p{margin:0 0 6px}
+.pc-sheet-col p:last-child{margin-bottom:0}
+
+@media(max-width:720px){
+  #pcBar{padding:6px 8px;gap:5px}
+  #pcBar select{max-width:135px;font-size:11.5px;height:32px}
+  #pcInput{height:32px;font-size:12.5px}
+  #pcBar .pc-btn{height:32px;padding:0 9px;font-size:11.5px}
+  #pcStatus{display:none}
+  .pc-sheet{width:100%;padding:14px}
+}
+@media print{
+  body.pc-printing *{visibility:hidden!important}
+  body.pc-printing .pc-sheet,body.pc-printing .pc-sheet *{visibility:visible!important}
+  body.pc-printing .pc-sheet{position:fixed;inset:0;width:100%;height:auto;box-shadow:none;padding:18px;margin:0}
+}
+
+.pc-modal .pc-btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:#1e293b;color:#f8fafc;font:600 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.pc-modal .pc-btn.primary{background:#2563eb;border-color:#3b82f6;color:#fff}
+.pc-modal .pc-btn:hover{filter:brightness(1.12)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v12-2026-12-17-scout';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v13-2026-12-18-playcall';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -1027,7 +1103,7 @@ function routeSVG(play,r,o){
 function playerPB(p,o){
   const st=o.st,R=pR(p,st),x=f(p.x),y=f(p.y),colored=st.colorPlayers||p.hl;
   const fill=colored?(p.color||'#ffffff'):'#ffffff',tc=lum(fill)>0.55?INK:'#ffffff';
-  const sk=`stroke="${INK}" stroke-width="${f(R*0.11)}"`;
+  const sk=`stroke="${INK}" stroke-width="${f(R*0.11)}"${p.ghost?` stroke-dasharray="${f(R*0.42)} ${f(R*0.28)}"`:``}`;
   let lab0=dLab(p,st);const isOL=p.team==='O'&&OL.has(lab0);
   let sh=p.shape||(p.team==='D'?'tri':'circle');
   if(p.team==='O'&&sh==='circle'&&lab0==='C')sh='square';
@@ -1935,7 +2011,7 @@ function boot(){
   S.ui.curved=S.settings.curved!==false;
   renderStatic();
   if(!lsGet(LS.seeded,false)){if(!getBook().length)setBook(samplePlays());lsSet(LS.seeded,true)}
-  seedGreece();seedRun();seedRun2();
+  seedRun();seedRun2();
   const cur=lsGet(LS.cur,null);
   if(cur&&cur.play){S.play=normPlay(cur.play);S.dirty=!!cur.dirty}
   else{S.play=blankPlay();placeFormation(S.play,'O','Shotgun 2x2');S.dirty=false}
@@ -2313,29 +2389,6 @@ function jeSheetSVG(play,st){
   const nl=wrapLines(play.notes,12.5,x1-x0-150);nl.slice(0,4).forEach((l,i)=>s+=T(x0+124,nTop+42+i*16,l,12.5));
   s+=`<rect x="${x0}" y="${bTop}" width="${x1-x0}" height="${bBot-bTop}" fill="none" stroke="${I}" stroke-width="1.6"/><line x1="${(x0+x1)/2}" x2="${(x0+x1)/2}" y1="${bTop}" y2="${bBot}" stroke="${I}" stroke-width="1.6"/>`;
   return s;
-}
-/* ---- the Greece example from Erik's sheet, rebuilt (also seeded into the playbook once) ---- */
-function greecePlay(){
-  const p=blankPlay(),bx=p.ball;p.name='Greece Mirrored Z Comeback';p.category='Pass';placeFormation(p,'O','Trips Right');
-  p.formation='GUN RIGHT 7';p.personnel='(10)';p.protection='80';p.concept='Greece';
-  const P=l=>p.players.find(q=>q.team==='O'&&q.label===l),put=(q,dx,y,label,sub)=>{q.x=f(bx+dx);q.y=y;if(label)q.label=label;if(sub)q.sub=sub};
-  put(P('X'),-15,1,null,'VERT\nMOR');put(P('H'),-8.5,2,null,'SEAM / POST');put(P('Y'),9,2,null,'SEAM / SIT');put(P('Z'),16,1,null,'COMEBACK');
-  const Q=P('QB'),A=P('RB');put(Q,0,5,'Q');put(A,-2,5,'A','CHECK\nHOB');
-  const rt=(q,pts,br)=>{const r=mkRoute(q.id,pts,'route',false);if(br)r.br=br;p.routes.push(r);return r};
-  const rx=rt(P('X'),[[-0.9,-3.7,'s'],[-0.8,-15.2]]);
-  const rh=rt(P('H'),[[1.1,-4.8,'s'],[1.1,-12,'s'],[1.1,-17.2]],[{at:2,pts:[[4,-4]],style:'option',curved:false}]);
-  const ry=rt(P('Y'),[[-1.2,-4.9,'s'],[-1.2,-13.6,'s'],[-1.2,-17.2]],[{at:2,pts:[[-3.1,1.6]],style:'option',curved:false}]);
-  const rz=rt(P('Z'),[[0,-13.5,'s'],[1.9,-11.9]],[{at:1,pts:[[0.5,-4]],style:'option',curved:false}]);
-  rt(A,[[1,-8.1,'s'],[1.6,-6.9]]);
-  const att=(r,b,text,ax,ay)=>p.texts.push({id:uid(),x:0,y:0,text,color:'#111111',size:1,f:'serif',b:false,att:{r:r.id,b},ax,ay});
-  const free=(text,dx,y)=>p.texts.push({id:uid(),x:f(bx+dx),y,text,color:'#111111',size:1,f:'serif',b:false});
-  att(rh,null,'MOFC',0,-1.3);att(rh,0,'MOFO',0.6,-1.1);att(ry,null,'MOFC',0,-1.3);att(ry,0,'MOFO',-1.5,-1.2);att(rz,0,'MOFO',0.5,-1.1);
-  free('10 YDS',-5.5,-9.6);free('10-15 YDS',11.3,-11.8);free('14-12 YDS',20.6,-12.9);free('3 P/H',2.6,5);
-  return p;
-}
-function seedGreece(){
-  const K='pd_seed_greece_v1';if(lsGet(K,false))return;
-  const b=getBook();if(!b.some(q=>q.name==='Greece Mirrored Z Comeback'))setBook([...b,greecePlay()]);lsSet(K,true);
 }
 /* ================= end phase 3 ================= */
 /* ================= phase 4: run game, custom formation buttons, defender display =================
@@ -2972,7 +3025,7 @@ function ftbText(t){
 const TITLES_KEY='pd_titles_v1';
 const DEF_TITLES={Pass:'Passing Game',Run:'Run Game',RPO:'RPO Game',Screen:'Screen Game',Defense:'Defense',Special:'Special Teams',_:'Playbook'};
 const TITLE_CATS=['Pass','Run','RPO','Screen','Defense','Special','_'];
-const OLD_DEF=k=>'Jenkins Elite '+DEF_TITLES[k];
+const OLD_DEF=k=>'Legacy '+DEF_TITLES[k];
 function getTitles(){let t=lsGet(TITLES_KEY,null);if(!t||typeof t!=='object')t={};const o={program:typeof t.program==='string'?t.program:'',t:{}};
   TITLE_CATS.forEach(k=>{const v=t.t&&t.t[k];if(typeof v==='string'&&v.trim()&&v.trim()!==OLD_DEF(k)&&v.trim()!==DEF_TITLES[k])o.t[k]=v.trim()});return o}
 function setTitles(o){lsSet(TITLES_KEY,{program:(o.program||'').trim(),t:o.t||{}})}
@@ -4638,10 +4691,1014 @@ document.addEventListener('keydown',e=>{
 
 Object.assign(A,{scoutOpen:()=>scoutOpen12('script')});
 
+/* ---------- v13: Type a Play Call + Multi-Playbook Local Rule Packs + Smooth Pull/J-Block + Portrait Sheet ---------- */
+const PC13_KEY='pd_rulepacks_v1';
+const PC13_PREF='pd_playcall_pref_v1';
+
+const PC13={
+  lastCall:'',
+  lastPackId:'auto',
+  lastResolvedPack:null,
+  lastMeta:null,
+  pendingAmbig:null
+};
+
+/* ---------- Local Rule Pack Storage (browser localStorage only — never uploaded) ---------- */
+function pcPacksGet13(){
+  try{const a=JSON.parse(localStorage.getItem(PC13_KEY)||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}
+}
+function pcPacksSet13(list){
+  try{localStorage.setItem(PC13_KEY,JSON.stringify(list||[]))}catch(_){}
+  pcRefreshBookSelect13();
+}
+function pcImportPack13(obj){
+  if(!obj||typeof obj!=='object'||!obj.name)throw new Error('Invalid rule pack JSON (missing "name").');
+  const id=String(obj.id||obj.name).toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
+  const pack=Object.assign({schema:'pd-rulepack-v1',id},obj,{id});
+  const list=pcPacksGet13();
+  const idx=list.findIndex(x=>x.id===id);
+  if(idx>=0)list[idx]=pack; else list.push(pack);
+  pcPacksSet13(list);
+  return pack;
+}
+function pcRemovePack13(id){
+  pcPacksSet13(pcPacksGet13().filter(x=>x.id!==id));
+}
+
+/* ---------- Verbiage Auto-Detection ---------- */
+function pcScorePack13(callLow,pack){
+  let score=0;const hits=[];
+  const kws=Array.isArray(pack.keywords)?pack.keywords:[];
+  kws.forEach(k=>{
+    const term=String(typeof k==='string'?k:k.term||'').toLowerCase().trim();
+    const w=typeof k==='object'&&k.weight?+k.weight:3;
+    if(!term)return;
+    const re=new RegExp('(?:^|[\\s\\-_/,(])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|[\\s\\-_/,)0-9])','i');
+    if(re.test(callLow)||callLow.includes(term)){score+=w;hits.push(term)}
+  });
+  if(pack.fastballs){
+    Object.keys(pack.fastballs).forEach(fb=>{
+      if(callLow===fb.toLowerCase()||callLow.includes(fb.toLowerCase())){score+=10;hits.push(fb)}
+    });
+  }
+  return{pack,score,hits};
+}
+function pcDetectPack13(call,selectedId){
+  const packs=pcPacksGet13();
+  if(selectedId&&selectedId!=='auto'&&selectedId!=='generic'){
+    const p=packs.find(x=>x.id===selectedId);
+    if(p)return{pack:p,ambiguous:false,candidates:[p]};
+  }
+  if(selectedId==='generic'||!packs.length)return{pack:null,ambiguous:false,candidates:[]};
+  const low=' '+String(call||'').toLowerCase().trim()+' ';
+  const scored=packs.map(p=>pcScorePack13(low,p)).filter(r=>r.score>0).sort((a,b)=>b.score-a.score);
+  if(!scored.length)return{pack:null,ambiguous:false,candidates:[]};
+  if(scored.length===1)return{pack:scored[0].pack,ambiguous:false,candidates:[scored[0].pack]};
+  const top=scored[0],sec=scored[1];
+  if(top.score>=sec.score*1.35+2)return{pack:top.pack,ambiguous:false,candidates:[top.pack]};
+  return{pack:null,ambiguous:true,candidates:scored.filter(r=>r.score>=top.score*0.65).map(r=>r.pack)};
+}
+
+/* ---------- Cubic Bezier Sampler (for silky-smooth pull-guard & J-block curves) ---------- */
+function pcSampleCubic13(p0,c1,c2,p3,steps){
+  const out=[];const n=steps||12;
+  for(let i=1;i<=n;i++){
+    const t=i/n,u=1-t;
+    const x=u*u*u*p0[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*p3[0];
+    const y=u*u*u*p0[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*p3[1];
+    out.push([+x.toFixed(2),+y.toFixed(2)]);
+  }
+  return out;
+}
+function pcAbsRoute13(pid,absPts,opts){
+  const p0=absPts[0];
+  const pts=absPts.slice(1).map(q=>[+(q[0]-p0[0]).toFixed(2),+(q[1]-p0[1]).toFixed(2)]);
+  return Object.assign({id:uid(),pid:pid||null,ox:pid?0:p0[0],oy:pid?0:p0[1],pts,style:'route'},opts||{});
+}
+function pcPlRoute13(pl,p,absPts,opts){
+  const p0=absPts[0];
+  const pts=absPts.slice(1).map(q=>[+(q[0]-p0[0]).toFixed(2),+(q[1]-p0[1]).toFixed(2)]);
+  const r=Object.assign({id:uid(),pid:p.id,ox:+(p0[0]-p.x).toFixed(2),oy:+(p0[1]-p.y).toFixed(2),pts,style:'route'},opts||{});
+  pl.routes.push(r);
+  return r;
+}
+function pcFreeLine13(pl,absPts,opts){
+  const p0=absPts[0];
+  const pts=absPts.slice(1).map(q=>[+(q[0]-p0[0]).toFixed(2),+(q[1]-p0[1]).toFixed(2)]);
+  const r=Object.assign({id:uid(),pid:null,ox:+p0[0].toFixed(2),oy:+p0[1].toFixed(2),pts,style:'block',end:'none'},opts||{});
+  pl.routes.push(r);
+  return r;
+}
+
+/* ---------- Tight Pro-Style OL + Dynamic Defensive Front Builder ---------- */
+function pcBuildDefense13(pl,frontName,strDir){
+  const bx=pl.ball,s=strDir>=0?1:-1;
+  const DL='#1d4ed8',LB='#15803d',DB='#9a3412';
+  const add=(label,x,y,color)=>pl.players.push({id:uid(),team:'D',label,x:+(bx+x).toFixed(2),y:+y.toFixed(2),color,shape:'letter'});
+  if(!frontName||frontName==='Offense Only')return;
+  if(frontName==='4-3 Over'){
+    add('E',-s*3.9,-1.25,DL);
+    add('N',-s*0.8,-1.25,DL);
+    add('T', s*2.35,-1.25,DL);
+    add('E', s*5.45,-1.25,DL);
+    add('W',-s*2.8,-4.5,LB);
+    add('M', s*0.35,-4.5,LB);
+    add('S', s*4.6,-4.5,LB);
+    add('C',-s*16.8,-6.2,DB);
+    add('C', s*16.8,-6.2,DB);
+    add('FS',-s*4.5,-10.8,DB);
+    add('SS', s*6.2,-9.8,DB);
+  }else if(frontName==='4-3 Under'){
+    add('E',-s*3.9,-1.25,DL);
+    add('T',-s*2.35,-1.25,DL);
+    add('N', s*0.8,-1.25,DL);
+    add('E', s*3.9,-1.25,DL);
+    add('S', s*5.75,-1.45,LB);
+    add('W',-s*2.6,-4.6,LB);
+    add('M', s*1.15,-4.6,LB);
+    add('C',-s*16.8,-6.2,DB);
+    add('C', s*16.8,-6.2,DB);
+    add('FS',-s*4.2,-10.6,DB);
+    add('SS', s*6.5,-9.6,DB);
+  }else if(frontName==='4-2-5'){
+    add('E',-s*3.9,-1.25,DL);
+    add('N',-s*0.8,-1.25,DL);
+    add('T', s*2.35,-1.25,DL);
+    add('E', s*5.35,-1.25,DL);
+    add('W',-s*1.85,-4.5,LB);
+    add('M', s*1.85,-4.5,LB);
+    add('N*',s*9.2,-4.4,DB);
+    add('C',-s*16.8,-6.2,DB);
+    add('C', s*16.8,-6.2,DB);
+    add('FS',-s*5.2,-10.8,DB);
+    add('SS', s*5.2,-10.8,DB);
+  }else if(frontName==='3-4 Odd'){
+    add('E',-s*3.15,-1.25,DL);
+    add('N', 0,-1.25,DL);
+    add('E', s*3.15,-1.25,DL);
+    add('J',-s*5.2,-2.2,LB);
+    add('W',-s*1.65,-4.6,LB);
+    add('M', s*1.65,-4.6,LB);
+    add('S', s*5.6,-2.2,LB);
+    add('C',-s*16.8,-6.2,DB);
+    add('C', s*16.8,-6.2,DB);
+    add('FS',-s*5.0,-10.8,DB);
+    add('SS', s*5.0,-10.8,DB);
+  }
+}
+
+/* ---------- Combo Double-Team Helper (shared thick bar + dashed LB climb) ---------- */
+function pcDrawCombo13(pl,p1,p2,dl,lb){
+  const ty=dl.y+0.88;
+  const tx=dl.x;
+  const lx=Math.min(p1.x,p2.x),rx=Math.max(p1.x,p2.x);
+  const leftP=p1.x<=p2.x?p1:p2, rightP=p1.x<=p2.x?p2:p1;
+  pcPlRoute13(pl,leftP,[[leftP.x,leftP.y-0.55],[tx-0.42,ty]],{style:'block',end:'none'});
+  pcPlRoute13(pl,rightP,[[rightP.x,rightP.y-0.55],[tx+0.42,ty]],{style:'block',end:'none'});
+  // One shared thick horizontal T-bar directly below the DL
+  pcFreeLine13(pl,[[tx-0.78,ty],[tx+0.78,ty]],{style:'block',end:'none',w:1.9});
+  if(lb){
+    // Crisp dashed climb line cleanly below LB letter
+    const ly=lb.y+2.35;
+    pcFreeLine13(pl,[[tx,ty-0.12],[lb.x,ly]],{style:'option',end:'t'});
+  }
+}
+function pcDrawSoloBlock13(pl,p,target,opts){
+  const dx=target.x-p.x,dy=target.y-p.y,l=Math.hypot(dx,dy)||1;
+  const stop=opts&&opts.stop!=null?opts.stop:1.05;
+  const ex=target.x-(dx/l)*stop, ey=target.y-(dy/l)*stop;
+  pcPlRoute13(pl,p,[[p.x+(dx/l)*0.55,p.y+(dy/l)*0.55],[ex,ey]],Object.assign({style:'block',end:'t'},opts||{}));
+}
+
+/* ---------- Front-Aware Zone Blocking Solver (Wide Zone / Inside Zone) ---------- */
+function pcSolveZone13(pl,dir,frontName,stayTag,isWide){
+  const D=pl.players.filter(p=>p.team==='D');
+  const findO=l=>pl.players.find(p=>p.team==='O'&&p.label===l);
+  const OL=['LT','LG','C','RG','RT'].map(findO).filter(Boolean);
+  const Y=findO('Y');
+  const inlineY=Y&&Math.abs(Y.y-1.15)<0.8&&Math.abs(Y.x-pl.ball)<6.5?Y:null;
+  const blockers=OL.slice();
+  if(inlineY)blockers.push(inlineY);
+  blockers.sort((a,b)=>dir>0?b.x-a.x:a.x-b.x); // playside to backside
+
+  if(!D.length){
+    blockers.forEach(b=>pcPlRoute13(pl,b,[[b.x,b.y-0.5],[b.x+dir*(isWide?1.4:0.8),b.y-2.2]],{style:'block',end:'t'}));
+    return;
+  }
+  const DL=D.filter(d=>d.y>-2.5);
+  const LBs=D.filter(d=>d.y<=-2.5&&d.y>-7.5&&['W','M','S','J'].includes(d.label));
+  const usedDL=new Set(), usedLB=new Set(), assigned=new Set();
+
+  // STAY tag: backside inline TE man-blocks backside EMOL
+  if(stayTag&&inlineY&&(inlineY.x-pl.ball)*dir<0){
+    const bsE=DL.filter(d=>(d.x-pl.ball)*dir<0).sort((a,b)=>Math.abs(a.x-inlineY.x)-Math.abs(b.x-inlineY.x))[0];
+    if(bsE){
+      pcDrawSoloBlock13(pl,inlineY,bsE,{stop:0.95});
+      usedDL.add(bsE.id); assigned.add(inlineY.id);
+    }
+  }
+
+  // Covered vs Uncovered dynamic pairing (playside -> backside)
+  const availDL=()=>DL.filter(d=>!usedDL.has(d.id));
+  const nearestLB=(x)=>LBs.filter(l=>!usedLB.has(l.id)).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
+
+  for(let i=0;i<blockers.length;i++){
+    const b=blockers[i];
+    if(assigned.has(b.id))continue;
+    // Check playside shade / head-up DL within 1.45 yds
+    const cov=availDL().filter(d=>{
+      const off=(d.x-b.x)*dir;
+      return off>=-0.35&&off<=1.65;
+    }).sort((a,b2)=>Math.abs(a.x-b.x)-Math.abs(b2.x-b.x))[0];
+
+    const nextB=blockers[i+1];
+    if(cov&&nextB&&!assigned.has(nextB.id)){
+      // Check if nextB is uncovered (or shares this DL) -> COMBO!
+      const nextCov=availDL().filter(d=>d.id!==cov.id&&Math.abs(d.x-nextB.x)<=1.15)[0];
+      if(!nextCov&&Math.abs(cov.x-nextB.x)<=2.5){
+        const lb=nearestLB((cov.x+nextB.x)/2);
+        pcDrawCombo13(pl,b,nextB,cov,lb);
+        usedDL.add(cov.id); if(lb)usedLB.add(lb.id);
+        assigned.add(b.id); assigned.add(nextB.id);
+        continue;
+      }
+    }
+    if(cov){
+      pcDrawSoloBlock13(pl,b,cov,{stop:0.95});
+      usedDL.add(cov.id); assigned.add(b.id);
+    }else{
+      // Uncovered: look for combo with next covered lineman or climb to LB
+      const nextDL=nextB&&!assigned.has(nextB.id)?availDL().filter(d=>Math.abs(d.x-nextB.x)<=1.25)[0]:null;
+      if(nextDL&&Math.abs(nextDL.x-b.x)<=2.55){
+        const lb=nearestLB((nextDL.x+b.x)/2);
+        pcDrawCombo13(pl,b,nextB,nextDL,lb);
+        usedDL.add(nextDL.id); if(lb)usedLB.add(lb.id);
+        assigned.add(b.id); assigned.add(nextB.id);
+      }else{
+        const lb=nearestLB(b.x);
+        if(lb){pcDrawSoloBlock13(pl,b,lb,{stop:2.35});usedLB.add(lb.id);}
+        else pcPlRoute13(pl,b,[[b.x,b.y-0.5],[b.x+dir*1.1,b.y-2.4]],{style:'block',end:'t'});
+        assigned.add(b.id);
+      }
+    }
+  }
+}
+
+/* ---------- Smooth Cubic-Bezier Power Solver (Pull-Guard + J-Block + Combo) ---------- */
+function pcSolvePower13(pl,dir,frontName,hStartPos,hEndPos,hasMotion){
+  const bx=pl.ball,s=dir>=0?1:-1;
+  const findO=l=>pl.players.find(p=>p.team==='O'&&p.label===l);
+  const D=pl.players.filter(p=>p.team==='D');
+  const findD=(lbl,side)=>D.filter(d=>d.label===lbl).sort((a,b)=>side?(b.x-a.x)*side:Math.abs(a.x-bx)-Math.abs(b.x-bx))[0];
+
+  const LT=findO(s>0?'LT':'RT'), LG=findO(s>0?'LG':'RG'), C=findO('C');
+  const RG=findO(s>0?'RG':'LG'), RT=findO(s>0?'RT':'LT');
+  const Y=findO('Y'), H=findO('H'), A=findO('A')||findO('RB'), Q=findO('Q')||findO('QB');
+  const Z=findO('Z'), X=findO('X');
+
+  const T=findD('T',s)||D.filter(d=>d.y>-2.5&&(d.x-bx)*s>0.6&&(d.x-bx)*s<3.8)[0];
+  const N=findD('N')||D.filter(d=>d.y>-2.5&&(d.x-bx)*s<=0.6&&(d.x-bx)*s>-2.6)[0];
+  const sE=D.filter(d=>d.y>-2.5&&(d.x-bx)*s>3.2).sort((a,b)=>(b.x-a.x)*s)[0];
+  const W=findD('W',-s)||D.filter(d=>d.y<=-2.5&&d.y>-7&&(d.x-bx)*s<-0.6)[0];
+  const M=findD('M')||D.filter(d=>d.y<=-2.5&&d.y>-7&&Math.abs(d.x-bx)<2.2)[0];
+  const S=findD('S',s)||D.filter(d=>d.y<=-2.5&&d.y>-7&&(d.x-bx)*s>1.8)[0];
+
+  // 1. RG + RT Combo on 3-tech T -> dashed climb to W (vs 4-3 Over / 4-2-5) or M
+  if(RG&&RT&&T){
+    pcDrawCombo13(pl,RG,RT,T,W||M);
+  }else if(RG&&RT){
+    pcPlRoute13(pl,RG,[[RG.x,RG.y-0.55],[RG.x+s*0.5,RG.y-2.1]],{style:'block',end:'t'});
+    pcPlRoute13(pl,RT,[[RT.x,RT.y-0.55],[RT.x-s*0.3,RT.y-2.1]],{style:'block',end:'t'});
+  }
+
+  // 2. Y (Playside TE) down / inside block on M
+  if(Y&&M){
+    pcDrawSoloBlock13(pl,Y,M,{stop:2.35});
+  }else if(Y){
+    pcPlRoute13(pl,Y,[[Y.x,Y.y-0.55],[Y.x-s*2.2,-3.0]],{style:'block',end:'t'});
+  }
+
+  // 3. C blocks back on weak 1-tech N
+  if(C&&N){
+    pcDrawSoloBlock13(pl,C,N,{stop:0.95});
+  }else if(C){
+    pcPlRoute13(pl,C,[[C.x,C.y-0.55],[C.x-s*0.9,-0.6]],{style:'block',end:'t'});
+  }
+
+  // 4. LT (BST) clean hinge backside
+  if(LT){
+    pcPlRoute13(pl,LT,[[LT.x-s*0.15,LT.y+0.55],[LT.x-s*0.15,LT.y+1.95]],{style:'block',end:'t'});
+  }
+
+  // 5. LG (BSG) Smooth Coaching-Clinic Cubic-Bezier Pull Curve -> wraps up playside gap to S
+  if(LG){
+    const sTgt=S?[S.x-s*0.15,S.y+2.35]:[bx+s*4.2,-3.2];
+    const p0=[LG.x,LG.y+0.55];
+    const pMid=[bx+s*2.1,2.85];
+    const seg1=pcSampleCubic13(p0,[LG.x-s*0.05,2.65],[bx+s*0.55,3.15],pMid,10);
+    const seg2=pcSampleCubic13(pMid,[bx+s*3.55,2.52],[bx+s*3.95,0.65],sTgt,12);
+    pcPlRoute13(pl,LG,[p0,...seg1,...seg2],{style:'block',end:'t',curved:true});
+  }
+
+  // 6. H (21p Fullback): optional Hum motion + Textbook J-Block Kick-Out on strong E
+  if(H){
+    const hOrigin=hEndPos||[H.x,H.y];
+    if(hasMotion&&hStartPos){
+      pcPlRoute13(pl,H,[[hStartPos[0]+s*0.75,hStartPos[1]],[hOrigin[0]-s*0.85,hOrigin[1]]],{style:'motion',end:'arrow'});
+      // Ghost dashed H marker at destination
+      pl.players.push({id:uid(),team:'O',label:'H',x:+hOrigin[0].toFixed(2),y:+hOrigin[1].toFixed(2),color:'#111',shape:'circle',ghost:true});
+    }
+    const eTgt=sE?[sE.x-s*0.55,sE.y+0.55]:[bx+s*4.95,-0.55];
+    const jStart=[hOrigin[0]+s*0.85,hOrigin[1]-0.1];
+    const jTurn=[bx+s*4.45,2.1];
+    const j1=pcSampleCubic13(jStart,[hOrigin[0]+s*1.95,hOrigin[1]-0.1],[bx+s*4.05,4.15],jTurn,10);
+    const j2=pcSampleCubic13(jTurn,[bx+s*4.75,0.9],[bx+s*4.7,-0.2],eTgt,10);
+    if(hasMotion){
+      pcFreeLine13(pl,[jStart,...j1,...j2],{style:'block',end:'t',curved:true});
+    }else{
+      pcPlRoute13(pl,H,[jStart,...j1,...j2],{style:'block',end:'t',curved:true});
+    }
+  }
+
+  // 7. A (21p Tailback): smooth drop/open step curved upfield RIGHT tracking behind LG's pull
+  if(A){
+    const a0=[A.x+s*0.7,A.y+0.1];
+    const aPts=pcSampleCubic13(a0,[A.x+s*1.55,A.y+0.2],[bx+s*2.35,6.95],[bx+s*2.65,5.75],10);
+    pcPlRoute13(pl,A,[a0,...aPts],{style:'route',end:'arrow',curved:true});
+  }
+
+  // 8. Q: UC reverse open away (dashed)
+  if(Q){
+    const q0=[Q.x-s*0.5,Q.y+0.45];
+    const qPts=pcSampleCubic13(q0,[Q.x-s*1.35,Q.y+1.45],[Q.x-s*1.15,Q.y+2.55],[Q.x-s*0.25,Q.y+3.05],8);
+    pcPlRoute13(pl,Q,[q0,...qPts],{style:'option',end:'none',curved:true});
+  }
+
+  // 9. WRs inside run blocking
+  if(Z)pcPlRoute13(pl,Z,[[Z.x,Z.y-0.6],[Z.x-s*0.4,-3.8]],{style:'block',end:'t'});
+  if(X)pcPlRoute13(pl,X,[[X.x,X.y-0.6],[X.x+s*4.2,-7.5]],{style:'block',end:'t'});
+}
+
+/* ---------- Pass Protection T-Bars ---------- */
+function pcDrawPassProt13(pl,prot){
+  const findO=l=>pl.players.find(p=>p.team==='O'&&p.label===l);
+  const OL=['LT','LG','C','RG','RT'].map(findO).filter(Boolean);
+  const sd=prot&&prot.slideDir?prot.slideDir:1;
+  OL.forEach(p=>{
+    const off=prot&&prot.type==='half_slide'?((p.x-pl.ball)*sd>=-0.2?sd*0.65:0):0;
+    pcPlRoute13(pl,p,[[p.x,p.y+0.35],[p.x+off,p.y+1.25]],{style:'block',end:'t'});
+  });
+}
+
+/* ---------- Built-In Generic Public Concepts (zero private verbiage) ---------- */
+const PC13_GENERIC_RUNS={
+  'inside zone':{label:'Inside Zone',type:'inside_zone',dir:1,aiming:'Playside Guard inside hip'},
+  'outside zone':{label:'Outside Zone',type:'wide_zone',dir:1,aiming:'Outside leg of playside TE'},
+  'wide zone':{label:'Wide Zone',type:'wide_zone',dir:1,aiming:'Outside leg of playside TE'},
+  'power':{label:'Power',type:'power',dir:1,defaultPers:'21',aiming:'Playside B-gap behind pulling guard'},
+  'counter':{label:'Counter',type:'power',dir:1,defaultPers:'11',aiming:'Playside B-gap behind pullers'},
+  'iso':{label:'Iso',type:'inside_zone',dir:1,defaultPers:'21',aiming:'Playside A/B gap behind lead FB'}
+};
+const PC13_GENERIC_PASS={
+  'mesh':{label:'Mesh',category:'dropback',routes:{
+    X:{label:'Shallow Cross 5',pts:[[0,-5],[16,-5]]},
+    H:{label:'Shallow Cross 5',pts:[[0,-5],[-14,-5]]},
+    Y:{label:'Sit / Over 10',pts:[[0,-10],[-4,-10]]},
+    Z:{label:'Corner 12',pts:[[0,-10],[4,-16]]},
+    A:{label:'Wheel / Flat',pts:[[3,-1],[8,-5]]}
+  }},
+  'smash':{label:'Smash',category:'dropback',routes:{
+    Z:{label:'5-yd Hitch',pts:[[0,-5.5],[-1,-4.5]]},
+    Y:{label:'Corner 10-12',pts:[[0,-9],[5.5,-15]]},
+    X:{label:'5-yd Hitch',pts:[[0,-5.5],[1,-4.5]]},
+    H:{label:'Corner 10-12',pts:[[0,-9],[-5.5,-15]]},
+    A:{label:'Check-Release',pts:[[-2,-1],[-5,-3]]}
+  }},
+  'flood':{label:'Flood',category:'dropback',routes:{
+    Z:{label:'Go / Clear',pts:[[0,-16]]},
+    Y:{label:'10-yd Out',pts:[[0,-10],[6,-10]]},
+    A:{label:'Flat 3',pts:[[3,-1],[10,-3]]},
+    X:{label:'Backside Dig 12',pts:[[0,-12],[10,-12]]},
+    H:{label:'Check-Down 6',pts:[[0,-6],[4,-6]]}
+  }},
+  'four verts':{label:'Four Verts',category:'dropback',routes:{
+    X:{label:'Go',pts:[[0,-17]]},
+    H:{label:'Seam',pts:[[0,-17]]},
+    Y:{label:'Seam',pts:[[0,-17]]},
+    Z:{label:'Go',pts:[[0,-17]]},
+    A:{label:'Check-Down',pts:[[0,-4],[4,-5]]}
+  }},
+  'slants':{label:'Slants',category:'quick',routes:{
+    X:{label:'Slant',pts:[[0,-4],[5,-8]]},
+    H:{label:'Flat',pts:[[0,-2],[-5,-3]]},
+    Y:{label:'Slant',pts:[[0,-4],[-5,-8]]},
+    Z:{label:'Slant',pts:[[0,-4],[-5,-8]]},
+    A:{label:'Flat',pts:[[3,-1],[7,-3]]}
+  }},
+  'curl-flat':{label:'Curl-Flat',category:'dropback',routes:{
+    X:{label:'12-yd Curl',pts:[[0,-12],[1.5,-10]]},
+    H:{label:'Flat',pts:[[0,-2],[-6,-4]]},
+    Y:{label:'12-yd Curl',pts:[[0,-12],[-1.5,-10]]},
+    Z:{label:'Flat',pts:[[0,-2],[5,-4]]},
+    A:{label:'Check',pts:[[-2,0],[-5,-2]]}
+  }},
+  'stick':{label:'Stick',category:'quick',routes:{
+    Z:{label:'Go',pts:[[0,-16]]},
+    Y:{label:'5-yd Stick',pts:[[0,-5],[1.5,-5]]},
+    A:{label:'Flat',pts:[[3,-1],[9,-3]]},
+    X:{label:'Slant',pts:[[0,-4],[5,-8]]},
+    H:{label:'Flat',pts:[[0,-2],[-5,-3]]}
+  }}
+};
+
+/* ---------- Core Play Call Parser & Canvas Builder ---------- */
+function pcBuildPlayFromCall13(rawCall,pack,frontPref){
+  let call=String(rawCall||'').trim();
+  if(!call)return null;
+  let low=call.toLowerCase();
+
+  // Fastball codeword expansion if pack has fastballs
+  let expandedFrom='';
+  if(pack&&pack.fastballs){
+    for(const[k,v]of Object.entries(pack.fastballs)){
+      if(low===k.toLowerCase()){expandedFrom=k.toUpperCase();call=v;low=call.toLowerCase();break}
+    }
+  }
+
+  const bx=MID; // center of field
+  const pl=blankPlay();
+  pl.ball=bx;
+  pl.name=expandedFrom?`${expandedFrom} (${call})`:call;
+  pl.players=[]; pl.routes=[]; pl.texts=[]; pl.zones=[];
+
+  // 1. Detect Run vs Pass concept from pack (or generic)
+  let runSpec=null, passSpec=null, protSpec=null;
+  const matchBest=(dict)=>{
+    if(!dict)return null;
+    let best=null,bestLen=0;
+    for(const[k,v]of Object.entries(dict)){
+      const names=[k,...(v.aliases||[])];
+      for(const n of names){
+        const nl=String(n).toLowerCase();
+        if(nl&&low.includes(nl)&&nl.length>bestLen){best=Object.assign({_key:k},v);bestLen=nl.length}
+      }
+    }
+    return best;
+  };
+  if(pack){
+    runSpec=matchBest(pack.runs);
+    passSpec=matchBest(pack.passConcepts);
+    protSpec=matchBest(pack.protections);
+    // Disambiguate when a call has both a run prefix and a pass/screen/RPO (e.g. RPO / X-Screen)
+    if(runSpec&&passSpec&&(passSpec.category==='rpo'||passSpec.category==='screen'||passSpec.category==='pa'))runSpec=null;
+  }
+  if(!runSpec&&!passSpec){
+    runSpec=matchBest(PC13_GENERIC_RUNS);
+    if(!runSpec)passSpec=matchBest(PC13_GENERIC_PASS);
+  }
+  const isRun=!!runSpec;
+  pl.category=isRun?'Run':'Pass';
+
+  // 2. Detect Formation & Direction
+  let formSpec=null, formName='Base Right', strDir=1;
+  if(pack&&pack.formations){
+    let bestLen=0;
+    for(const[k,v]of Object.entries(pack.formations)){
+      if(low.includes(k.toLowerCase())&&k.length>bestLen){formSpec=v;formName=v.label||k;strDir=v.dir||1;bestLen=k.length}
+    }
+  }
+  if(!formSpec){
+    strDir=/\bleft\b/i.test(low)?-1:1;
+    const isTrips=/\btrips\b|\btwins\b/i.test(low);
+    formName=(isTrips?'Trips ':'Pro ')+(strDir>0?'Right':'Left');
+    formSpec={
+      label:formName,dir:strDir,teInline:true,
+      slots:isTrips?{
+        Y:{x:strDir*4.65,y:1.15,on:true},
+        H:{x:strDir*10.8,y:2.0,on:false},
+        Z:{x:strDir*17.0,y:2.0,on:false},
+        X:{x:-strDir*17.0,y:1.0,on:true}
+      }:{
+        Y:{x:strDir*4.65,y:1.15,on:true},
+        Z:{x:strDir*16.8,y:2.0,on:false},
+        X:{x:-strDir*16.8,y:1.0,on:true},
+        H:{x:-strDir*9.5,y:2.0,on:false}
+      }
+    };
+  }
+  const s=strDir;
+
+  // 3. QB Depth & Personnel
+  const isPistol=/\bpistol\b/i.test(low);
+  const isShotgun=/\bshotgun\b/i.test(low);
+  const isGun=!isShotgun&&/\bgun\b/i.test(low);
+  const isOpen=/\bopen\b/i.test(low);
+  const isYo=/\byo\b/i.test(low);
+  const hasStay=/\bstay\b/i.test(low);
+  const is21=/\b21\b|\bh\s*lite\b|\bh\s*heavy\b|\bhum\s+heavy\b/i.test(low)||(runSpec&&runSpec.defaultPers==='21');
+  const pers=is21?'21':(formSpec.defaultPers||(pack&&pack.defaults&&pack.defaults.personnel)||'11');
+
+  // 4. Add Tight Pro-Style Offensive Line (LT=-3.1, LG=-1.55, C=0, RG=+1.55, RT=+3.1)
+  const OL_COL='#111111';
+  const addO=(label,x,y,shape)=>pl.players.push({id:uid(),team:'O',label,x:+(bx+x).toFixed(2),y:+y.toFixed(2),color:OL_COL,shape:shape||'circle'});
+  addO('LT',-3.1,1.0);
+  addO('LG',-1.55,1.0);
+  addO('C',0,1.0,'square');
+  addO('RG',1.55,1.0);
+  addO('RT',3.1,1.0);
+
+  // 5. Skill Positions
+  const slots=JSON.parse(JSON.stringify(formSpec.slots||{}));
+  // Handle Gun/Open detaching Y when pack uses variations
+  if((isGun||isOpen)&&slots.Y&&Math.abs(slots.Y.x)<6){
+    slots.Y.x=s*10.2; slots.Y.y=2.0;
+  }
+  if(isYo&&slots.Y){slots.Y.y=2.05; if(slots.F)slots.F.y=1.05;}
+
+  // Handle numeric H tags (6,7,8,9,10,11) if pack has hNumberTags
+  if(pack&&pack.hNumberTags){
+    for(const[num,tag]of Object.entries(pack.hNumberTags)){
+      if(new RegExp('(?:^|\\s)'+num+'(?:\\s|-|$)').test(low)){
+        slots.H={x:tag.x,y:tag.y,on:false};
+        if(tag.shiftYIn&&slots.Y)slots.Y.x=tag.shiftYIn;
+        if(tag.shiftZIn&&slots.Z)slots.Z.x=tag.shiftZIn;
+        break;
+      }
+    }
+  }
+
+  // QB & RB(s)
+  const qbLabel=(pack&&pack.positions&&pack.positions.QB)||'Q';
+  const rbLabel=(pack&&pack.positions&&pack.positions.RB)||'A';
+  const qy=isShotgun||isGun||isPistol?4.8:2.15;
+  addO(qbLabel,0,qy);
+
+  let hStartPos=null, hEndPos=null, hasHumMotion=false;
+  if(is21){
+    addO(rbLabel,0,7.5);
+    const hasLite=/\blite\b/i.test(low);
+    const hasHeavy=/\bheavy\b/i.test(low);
+    hasHumMotion=/\bhum\b/i.test(low)&&hasLite&&hasHeavy;
+    const hxStart=hasLite?-s*1.55:(hasHeavy?s*1.55:0);
+    const hy=5.55;
+    hStartPos=[bx+hxStart,hy];
+    hEndPos=hasHumMotion?[bx+s*1.55,hy]:hStartPos;
+    delete slots.H;
+    addO('H',hxStart,hy);
+  }else if(isShotgun||isGun){
+    addO(rbLabel,-s*1.9,5.0);
+  }else if(isPistol){
+    addO(rbLabel,0,7.5);
+  }else{
+    addO(rbLabel,0,6.6);
+  }
+
+  // Place receivers / TE
+  for(const[lbl,pos]of Object.entries(slots)){
+    addO(lbl,pos.x,pos.y);
+  }
+
+  // 6. Determine Defensive Front
+  let front=frontPref||'Auto';
+  if(front==='Auto'){
+    front=isRun?((pack&&pack.defaults&&pack.defaults.runFront)||'4-3 Over'):((pack&&pack.defaults&&pack.defaults.passFront)||'Offense Only');
+  }
+  pcBuildDefense13(pl,front,s);
+
+  // 7. Draw Run Scheme OR Pass Concept
+  const assignL=[], assignR=[];
+  let notes=[];
+
+  if(isRun){
+    let runDir=runSpec.dir||s;
+    if(/\bleft\b/i.test(low)&&!pack)runDir=-1;
+    if(/\bright\b/i.test(low)&&!pack)runDir=1;
+
+    if(runSpec.type==='power'){
+      pcSolvePower13(pl,runDir,front,hStartPos,hEndPos,hasHumMotion);
+    }else if(runSpec.type==='wide_zone'||runSpec.type==='inside_zone'||runSpec.type==='iso'||runSpec.type==='jet'){
+      pcSolveZone13(pl,runDir,front,hasStay,runSpec.type==='wide_zone'||runSpec.type==='jet');
+      const rb=pl.players.find(p=>p.team==='O'&&p.label===rbLabel);
+      const q=pl.players.find(p=>p.team==='O'&&p.label===qbLabel);
+      const Y=pl.players.find(p=>p.team==='O'&&p.label==='Y');
+      const X=pl.players.find(p=>p.team==='O'&&p.label==='X');
+      const Z=pl.players.find(p=>p.team==='O'&&p.label==='Z');
+      const F=pl.players.find(p=>p.team==='O'&&p.label==='F');
+      if(rb){
+        const aimX=runSpec.type==='wide_zone'?bx+runDir*5.0:bx+runDir*1.85;
+        const r0=[rb.x+runDir*0.5,rb.y-0.3];
+        const rPts=pcSampleCubic13(r0,[bx+runDir*1.8,rb.y-0.7],[aimX-runDir*0.3,2.8],[aimX,-0.8],12);
+        pcPlRoute13(pl,rb,[r0,...rPts],{style:'route',end:'arrow',curved:true});
+      }
+      if(q){
+        const q0=[q.x-runDir*0.45,q.y+0.35];
+        const qPts=pcSampleCubic13(q0,[q.x-runDir*1.8,q.y+1.4],[q.x-runDir*3.6,q.y+1.8],[q.x-runDir*4.6,q.y+0.4],8);
+        pcPlRoute13(pl,q,[q0,...qPts],{style:'option',end:'arrow',curved:true});
+      }
+      if(Z)pcPlRoute13(pl,Z,[[Z.x,Z.y-0.6],[Z.x-runDir*0.3,-4.2]],{style:'block',end:'t'});
+      if(X)pcPlRoute13(pl,X,[[X.x,X.y-0.6],[X.x+runDir*2.5,-6.2]],{style:'block',end:'t'});
+      if(F)pcPlRoute13(pl,F,[[F.x,F.y-0.6],[F.x-runDir*0.6,-4.2]],{style:'block',end:'t'});
+    }
+
+    if(runSpec.assignments){
+      const entries=Object.entries(runSpec.assignments);
+      const mid=Math.ceil(entries.length/2);
+      entries.slice(0,mid).forEach(([k,v])=>assignL.push([k,v]));
+      entries.slice(mid).forEach(([k,v])=>assignR.push([k,v]));
+    }else{
+      assignL.push(['OL',`Dynamic ${runSpec.label} blocking solved vs ${front}`]);
+      assignL.push(['Y',hasStay?'STAY — man-block backside EMOL':'Playside/backside zone track']);
+      assignR.push([rbLabel,runSpec.aiming||'Track playside gap']);
+      assignR.push([qbLabel,'Open, hand off cleanly, carry out backside boot']);
+    }
+    notes=(runSpec.notes||[`${runSpec.label} vs ${front}. Dynamic front-aware blocking.`]).slice();
+  }else{
+    // Pass play
+    const concept=passSpec||PC13_GENERIC_PASS['mesh'];
+    const prot=protSpec||(pack&&pack.protections&&concept.defaultProt&&pack.protections[concept.defaultProt])||{label:'Half-Slide',type:'half_slide',slideDir:s};
+    pcDrawPassProt13(pl,prot);
+
+    const routes=concept.routes||{};
+    for(const[pos,rt]of Object.entries(routes)){
+      const p=pl.players.find(q=>q.team==='O'&&q.label===pos);
+      if(!p)continue;
+      if(rt.block){
+        pcPlRoute13(pl,p,[[p.x,p.y-0.5],[p.x+(p.x>=bx?0.8:-0.8),p.y-1.6]],{style:'block',end:'t'});
+      }else if(rt.pts&&rt.pts.length){
+        const abs=[[p.x,p.y-0.45],...rt.pts.map(q=>[p.x+q[0],p.y+q[1]])];
+        pcPlRoute13(pl,p,abs,{style:'route',end:'arrow'});
+        if(rt.conv&&rt.conv.length>=2){
+          const cAbs=rt.conv.map(q=>[p.x+q[0],p.y+q[1]]);
+          pcFreeLine13(pl,cAbs,{style:'option',end:'arrow'});
+        }
+        if(rt.label){
+          const last=abs[abs.length-1];
+          pl.texts.push({id:uid(),x:+last[0].toFixed(2),y:+(last[1]-0.95).toFixed(2),text:rt.label,color:'#b91c1c',size:1.15});
+        }
+      }
+      assignL.length<=assignR.length?assignL.push([pos,rt.label||'Route']):assignR.push([pos,rt.label||'Route']);
+    }
+    if(concept.qbDrop)assignR.push([qbLabel,concept.qbDrop]);
+    notes=(concept.notes||[`${concept.label} (${prot.label||'Protection'}).`]).slice();
+  }
+
+  pl.personnel=`(${pers})`;
+  pl.formation=formName.toUpperCase();
+  pl.concept=isRun?(runSpec.label||'RUN').toUpperCase():(passSpec?passSpec.label:'PASS').toUpperCase();
+  pl.protection=isRun?`${(runSpec.label||'RUN').toUpperCase()} (VS. ${front.toUpperCase()})`:((protSpec&&protSpec.label)||'BASE').toUpperCase();
+  pl.defense=front;
+  pl.notes=notes.join(' ');
+
+  PC13.lastMeta={
+    category:isRun?'Run Game':'Passing Game',
+    personnel:`(${pers})`,
+    formation:call.toUpperCase(),
+    scheme:isRun?`${(runSpec.label||'RUN').toUpperCase()} (VS. ${front.toUpperCase()})`:((protSpec&&protSpec.label)||(passSpec&&passSpec.label)||'BASE').toUpperCase(),
+    play:isRun?(runSpec.label||call).toUpperCase():(passSpec?passSpec.label:call).toUpperCase(),
+    situation:`VS. ${front.toUpperCase()}`,
+    notes,
+    assignL,
+    assignR
+  };
+
+  return pl;
+}
+
+/* ---------- Apply Play Call to Live Interactive Canvas ---------- */
+function pcRunCall13(overridePackId){
+  const inp=$('#pcInput');if(!inp)return;
+  const call=inp.value.trim();
+  if(!call){toast('Type a play call first');inp.focus();return}
+  PC13.lastCall=call;
+
+  const bookSel=$('#pcBook');
+  const chosenId=overridePackId||(bookSel?bookSel.value:'auto');
+  const frontSel=$('#pcFront');
+  const frontVal=frontSel?frontSel.value:'Auto';
+
+  const det=pcDetectPack13(call,chosenId);
+  const ambig=$('#pcAmbig');
+  if(det.ambiguous&&!overridePackId){
+    PC13.pendingAmbig=det.candidates;
+    if(ambig){
+      ambig.hidden=false;
+      ambig.innerHTML=`<span>Matches multiple playbooks — pick one:</span>`+det.candidates.map(p=>`<button type="button" data-pc-pick="${esc(p.id)}">${esc(p.name)}</button>`).join('')+`<button type="button" data-pc-pick="generic" style="background:#334155;border-color:#64748b;color:#f8fafc">Generic</button>`;
+    }
+    return;
+  }
+  if(ambig)ambig.hidden=true;
+  PC13.lastResolvedPack=det.pack;
+
+  const pl=pcBuildPlayFromCall13(call,det.pack,frontVal);
+  if(!pl)return;
+
+  S.play=normPlay(pl);
+  S.ui.sel=null;
+  S.settings.fieldStyle='playbook';
+  S.settings.pbLook='pro';
+  commit();
+  render();
+  if(typeof renderTree==='function')renderTree();
+  if(typeof renderSheet==='function')try{renderSheet()}catch(_){}
+
+  const st=$('#pcStatus');
+  if(st){
+    const who=det.pack?det.pack.name:'Generic';
+    st.innerHTML=`Using <b>${esc(who)}</b> · ${esc(PC13.lastMeta.situation)}`;
+  }
+  toast(`Drew “${call}” (${det.pack?det.pack.name:'Generic'})`);
+}
+
+/* ---------- Portrait Coaching Sheet Modal + Print + PNG Export ---------- */
+function pcOpenPortrait13(){
+  const modal=$('#pcPortraitModal');if(!modal)return;
+  const m=PC13.lastMeta||{
+    category:S.play.category==='Run'?'Run Game':'Passing Game',
+    personnel:(S.play.meta&&S.play.meta.personnel)||'(11)',
+    formation:(S.play.meta&&S.play.meta.formation)||S.play.name||'PLAY',
+    scheme:(S.play.meta&&S.play.meta.protection)||S.play.category||'PLAY',
+    play:S.play.name||'PLAY',
+    situation:(S.play.meta&&S.play.meta.situation)||'OFFENSE ONLY',
+    notes:S.play.meta&&S.play.meta.notes?[S.play.meta.notes]:[''],
+    assignL:[],assignR:[]
+  };
+  const st2=Object.assign({},S.settings,{fieldStyle:'playbook',cleanField:true,pbLook:'pro',colorPlayers:false,psize:0.9,full:false});
+  const R=playRegion(st2,S.play);
+  const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(R.x0)} ${f(R.y0)} ${f(R.x1-R.x0)} ${f(R.y1-R.y0)}" preserveAspectRatio="xMidYMid meet">${playSVG(S.play,{R,st:st2,interactive:false})}</svg>`;
+  const schemeLbl=m.category==='Run Game'?'Scheme':'Protection';
+  const html=`
+    <div class="pc-sheet" id="pcSheetCard">
+      <h2 class="pc-sheet-hdr">${esc(m.category)}</h2>
+      <div class="pc-sheet-frame">
+        <div class="pc-sheet-meta">
+          <div>
+            <div><b>Personnel:</b> ${esc(m.personnel)}</div>
+            <div><b>Formation:</b> ${esc(m.formation)}</div>
+            <div><b>${schemeLbl}:</b> ${esc(m.scheme)}</div>
+            <div><b>Play:</b> ${esc(m.play)}</div>
+          </div>
+          <div style="text-align:right">
+            <div><b>Situation:</b></div>
+            <div style="font-weight:700">${esc(m.situation)}</div>
+          </div>
+        </div>
+        <div class="pc-sheet-field">${svgStr}</div>
+        <div class="pc-sheet-notes">
+          <div class="pc-sheet-notes-l"></div>
+          <div class="pc-sheet-notes-r">
+            <h4>Notes:</h4>
+            ${(m.notes||[]).map(n=>`<div>${esc(n)}</div>`).join('')}
+          </div>
+        </div>
+        <div class="pc-sheet-assign">
+          <div class="pc-sheet-col">
+            ${(m.assignL||[]).map(([k,v])=>`<p><b>${esc(k)}</b> - ${esc(v)}</p>`).join('')||'<p class="muted">Edit assignments in sheet box</p>'}
+          </div>
+          <div class="pc-sheet-col">
+            ${(m.assignR||[]).map(([k,v])=>`<p><b>${esc(k)}</b> - ${esc(v)}</p>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  $('#pcPortraitBody').innerHTML=`<div class="pc-sheet-wrap">${html}</div>`;
+  modal.hidden=false;
+}
+
+function pcDownloadPortraitPNG13(){
+  const card=$('#pcSheetCard');if(!card)return;
+  const svgEl=card.querySelector('svg');if(!svgEl)return;
+  const m=PC13.lastMeta||{category:'Play Sheet',personnel:'',formation:'',scheme:'',play:S.play.name||'play',situation:'',notes:[],assignL:[],assignR:[]};
+  const W=1275,H=1650; // crisp 150 DPI 8.5x11 portrait
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#111111';ctx.strokeStyle='#111111';
+
+  // Header
+  ctx.font='800 44px Arial,Helvetica,sans-serif';ctx.textAlign='center';
+  ctx.fillText(m.category,W/2,78);
+  const hw=ctx.measureText(m.category).width;
+  ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-hw/2,86);ctx.lineTo(W/2+hw/2,86);ctx.stroke();
+
+  // Outer frame
+  const fx=54,fy=108,fw=W-108,fh=H-150;
+  ctx.lineWidth=3;ctx.strokeRect(fx,fy,fw,fh);
+
+  // Meta text
+  ctx.textAlign='left';ctx.font='22px Georgia,serif';
+  const schemeLbl=m.category==='Run Game'?'Scheme: ':'Protection: ';
+  ctx.fillText('Personnel: '+m.personnel,fx+22,fy+38);
+  ctx.fillText('Formation: '+m.formation,fx+22,fy+68);
+  ctx.fillText(schemeLbl+m.scheme,fx+22,fy+98);
+  ctx.fillText('Play: '+m.play,fx+22,fy+128);
+  ctx.textAlign='right';
+  ctx.fillText('Situation:',fx+fw-22,fy+38);
+  ctx.font='700 22px Georgia,serif';
+  ctx.fillText(m.situation,fx+fw-22,fy+68);
+
+  // Notes & Assignments dividers
+  const notesY=fy+860, assignY=fy+1010;
+  ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(fx,notesY);ctx.lineTo(fx+fw,notesY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(fx+150,notesY);ctx.lineTo(fx+150,assignY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(fx,assignY);ctx.lineTo(fx+fw,assignY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(fx+fw/2,assignY);ctx.lineTo(fx+fw/2,fy+fh);ctx.stroke();
+
+  // Notes text
+  ctx.textAlign='left';ctx.font='700 22px Georgia,serif';ctx.fillText('Notes:',fx+172,notesY+34);
+  ctx.font='19px Georgia,serif';
+  const wrap=(txt,x,y,maxW,lh)=>{
+    const words=String(txt||'').split(/\s+/);let line='',cy=y;
+    for(const w of words){
+      const test=line?line+' '+w:w;
+      if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,cy);line=w;cy+=lh}else line=test;
+    }
+    if(line){ctx.fillText(line,x,cy);cy+=lh}
+    return cy;
+  };
+  let ny=notesY+64;
+  (m.notes||[]).forEach(n=>{ny=wrap(n,fx+172,ny,fw-195,26)});
+
+  // Assignments
+  let ayL=assignY+36, ayR=assignY+36;
+  (m.assignL||[]).forEach(([k,v])=>{ayL=wrap(`${k} - ${v}`,fx+22,ayL,fw/2-44,26)+10});
+  (m.assignR||[]).forEach(([k,v])=>{ayR=wrap(`${k} - ${v}`,fx+fw/2+22,ayR,fw/2-44,26)+10});
+
+  // Render SVG diagram into canvas
+  const xml=new XMLSerializer().serializeToString(svgEl);
+  const blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=()=>{
+    const boxW=fw-36,boxH=notesY-(fy+145);
+    const scale=Math.min(boxW/img.width,boxH/img.height);
+    const dw=img.width*scale,dh=img.height*scale;
+    ctx.drawImage(img,fx+18+(boxW-dw)/2,fy+140+(boxH-dh)/2,dw,dh);
+    URL.revokeObjectURL(url);
+    cv.toBlob(b=>{
+      if(b)download(b,(m.play||'play-sheet').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-portrait.png');
+      toast('Downloaded Portrait Sheet PNG');
+    },'image/png');
+  };
+  img.src=url;
+}
+
+/* ---------- Rule Packs Modal UI ---------- */
+function pcRefreshBookSelect13(){
+  const sel=$('#pcBook');if(!sel)return;
+  const cur=sel.value||'auto';
+  const packs=pcPacksGet13();
+  sel.innerHTML=`<option value="auto">Auto (by verbiage)</option>`+
+    packs.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')+
+    `<option value="generic">Generic</option>`;
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  const badge=$('#pcPackCount');
+  if(badge){badge.textContent=String(packs.length);badge.hidden=!packs.length}
+}
+function pcRenderPacksModal13(){
+  const box=$('#pcPackList');if(!box)return;
+  const packs=pcPacksGet13();
+  if(!packs.length){
+    box.innerHTML=`<div style="color:#94a3b8;font-size:13px;padding:10px 0">No private rule packs imported yet. Import a <code>.json</code> rule pack above to enable your team's custom terminology and Auto verbiage detection.</div>`;
+    return;
+  }
+  box.innerHTML=packs.map(p=>`
+    <div class="pc-pack">
+      <div>
+        <div class="pc-pn">${esc(p.name)} <span style="font-weight:500;font-size:11px;color:#38bdf8">(${(p.keywords||[]).length} keywords · ${Object.keys(p.runs||{}).length} runs · ${Object.keys(p.passConcepts||{}).length} passes)</span></div>
+        <div class="pc-pd">${esc(p.description||'Local browser rule pack')}</div>
+      </div>
+      <div class="pc-pa">
+        <button type="button" class="pc-btn" data-pc-use="${esc(p.id)}">Use</button>
+        <button type="button" class="pc-btn" data-pc-del="${esc(p.id)}" style="color:#fca5a5;border-color:rgba(248,113,113,.35)">Remove</button>
+      </div>
+    </div>`).join('');
+}
+function pcOpenPacksModal13(){
+  pcRenderPacksModal13();
+  $('#pcPacksModal').hidden=false;
+}
+
+/* ---------- Mount Play Call Bar & Modals into DOM ---------- */
+function pcMount13(){
+  if($('#pcBar'))return;
+  const center=$('#center');if(!center)return;
+
+  const bar=document.createElement('div');
+  bar.id='pcBar';
+  bar.innerHTML=`
+    <div class="pc-row">
+      <input type="text" id="pcInput" placeholder="Type a play call (e.g. Right 21 - 24 Power, Gun Trips - Mesh)..." autocomplete="off" spellcheck="false">
+      <button type="button" class="pc-btn primary" id="pcDraw">Draw Play</button>
+    </div>
+    <div class="pc-ctls">
+      <select id="pcBook" title="Playbook verbiage parser"></select>
+      <select id="pcFront" title="Defensive front">
+        <option value="Auto">Auto (Run: 4-3 Over / Pass: Off Only)</option>
+        <option value="Offense Only">Offense Only</option>
+        <option value="4-3 Over">4-3 Over</option>
+        <option value="4-3 Under">4-3 Under</option>
+        <option value="4-2-5">4-2-5</option>
+        <option value="3-4 Odd">3-4 Odd</option>
+      </select>
+      <button type="button" class="pc-btn" id="pcPacksBtn" title="Import local private playbook .json rule packs">Playbooks <span class="pc-badge" id="pcPackCount" hidden>0</span></button>
+      <button type="button" class="pc-btn sheet" id="pcPortraitBtn" title="Clean 8.5x11 Portrait Coaching Sheet">Portrait Sheet</button>
+      <span id="pcStatus"></span>
+    </div>
+    <div id="pcAmbig" hidden></div>`;
+  center.insertBefore(bar,center.firstChild);
+
+  // Rule Packs Modal
+  const pm=document.createElement('div');
+  pm.id='pcPacksModal';pm.className='pc-modal-bg';pm.hidden=true;
+  pm.innerHTML=`
+    <div class="pc-modal">
+      <div class="pc-mh"><h3>Local Playbook Rule Packs</h3><button type="button" class="pc-btn" id="pcPacksClose">✕</button></div>
+      <div class="pc-mb">
+        <div class="pc-privacy">🔒 <span><b>Local browser only — never uploaded.</b> Imported rule packs stay strictly in your device's browser storage and are never sent to any server.</span></div>
+        <label class="pc-drop" for="pcFileIn">
+          <b>+ Import Playbook Rule Pack (.json)</b><br>
+          <span style="font-size:12px;color:#94a3b8">Tap to choose one or more <code>.json</code> rule-pack files</span>
+          <input type="file" id="pcFileIn" accept=".json,application/json" multiple hidden>
+        </label>
+        <div id="pcPackList"></div>
+      </div>
+      <div class="pc-mf"><button type="button" class="pc-btn primary" id="pcPacksDone">Done</button></div>
+    </div>`;
+  document.body.appendChild(pm);
+
+  // Portrait Sheet Modal
+  const shm=document.createElement('div');
+  shm.id='pcPortraitModal';shm.className='pc-modal-bg';shm.hidden=true;
+  shm.innerHTML=`
+    <div class="pc-modal wide">
+      <div class="pc-mh"><h3>Portrait Coaching Sheet (8.5 × 11)</h3><button type="button" class="pc-btn" id="pcPortraitClose">✕</button></div>
+      <div class="pc-mb" id="pcPortraitBody"></div>
+      <div class="pc-mf">
+        <button type="button" class="pc-btn" id="pcPortraitPng">Download PNG</button>
+        <button type="button" class="pc-btn primary" id="pcPortraitPrint">Print / Save PDF</button>
+      </div>
+    </div>`;
+  document.body.appendChild(shm);
+
+  pcRefreshBookSelect13();
+
+  // Events
+  $('#pcDraw').addEventListener('click',()=>pcRunCall13());
+  $('#pcInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pcRunCall13()}});
+  $('#pcFront').addEventListener('change',()=>{if(PC13.lastCall)pcRunCall13(PC13.lastResolvedPack?PC13.lastResolvedPack.id:undefined)});
+  $('#pcBook').addEventListener('change',()=>{if(PC13.lastCall)pcRunCall13()});
+  $('#pcPacksBtn').addEventListener('click',pcOpenPacksModal13);
+  $('#pcPortraitBtn').addEventListener('click',pcOpenPortrait13);
+  $('#pcPacksClose').addEventListener('click',()=>{pm.hidden=true});
+  $('#pcPacksDone').addEventListener('click',()=>{pm.hidden=true});
+  pm.addEventListener('click',e=>{if(e.target===pm)pm.hidden=true});
+  $('#pcPortraitClose').addEventListener('click',()=>{shm.hidden=true});
+  shm.addEventListener('click',e=>{if(e.target===shm)shm.hidden=true});
+  $('#pcPortraitPng').addEventListener('click',pcDownloadPortraitPNG13);
+  $('#pcPortraitPrint').addEventListener('click',()=>{
+    document.body.classList.add('pc-printing');
+    window.print();
+    setTimeout(()=>document.body.classList.remove('pc-printing'),400);
+  });
+
+  // Ambiguity pill selection
+  $('#pcAmbig').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-pc-pick]');
+    if(b)pcRunCall13(b.dataset.pcPick);
+  });
+
+  // Pack list actions
+  $('#pcPackList').addEventListener('click',e=>{
+    const del=e.target.closest('button[data-pc-del]');
+    if(del){pcRemovePack13(del.dataset.pcDel);pcRenderPacksModal13();toast('Rule pack removed');return}
+    const use=e.target.closest('button[data-pc-use]');
+    if(use){$('#pcBook').value=use.dataset.pcUse;pm.hidden=true;toast('Switched playbook parser');if(PC13.lastCall)pcRunCall13(use.dataset.pcUse)}
+  });
+
+  // File import
+  $('#pcFileIn').addEventListener('change',async e=>{
+    const files=[...(e.target.files||[])];
+    let ok=0;
+    for(const f of files){
+      try{
+        const txt=await f.text();
+        pcImportPack13(JSON.parse(txt));
+        ok++;
+      }catch(err){toast('Import error: '+err.message)}
+    }
+    e.target.value='';
+    pcRenderPacksModal13();
+    if(ok)toast(`Imported ${ok} rule pack${ok>1?'s':''} (stored locally)`);
+  });
+}
+
+{const _b13=boot;boot=function(){_b13();try{pcMount13()}catch(e){console.warn('pc13',e)}}}
+
 {const _rq=renderQuick8;renderQuick8=function(){_rq();const a=$('#qAdd'),b=$('#qAdd2');if(a&&b)b.innerHTML=a.innerHTML}}
 
 boot();
-window.PD={offInfo8,offSig8,autoAlign8,alignBase8,inferAr8,lmBase8,lmLabel8,lmKey8,arFromKey8,defPresets8,applyDefPreset8,snapDef8,legacyToPreset8,applyProt8,protName8,protSig8,applyRunTpl8,libList8,libSet8,libGet8,libAll8,libFind8,libRestore8,libMigrate8,snapForm8,applyFormation8,snapRoutes8,applyRoutes8,applyLib8,previewSVG8,hook8,renderAll8,renderLib8,openDD8,closeDD8,libApplyId8,LIB_KEY,LIB_CATS,SEEDS8:()=>SEEDS8,openPanel,scoutOpen12,scoutGet12,scoutSet12,scoutParseRows12,scoutCardSVG12,scoutBuildPrintPacket12,scoutExportCardPNG12,SCOUT12,getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={offInfo8,offSig8,autoAlign8,alignBase8,inferAr8,lmBase8,lmLabel8,lmKey8,arFromKey8,defPresets8,applyDefPreset8,snapDef8,legacyToPreset8,applyProt8,protName8,protSig8,applyRunTpl8,libList8,libSet8,libGet8,libAll8,libFind8,libRestore8,libMigrate8,snapForm8,applyFormation8,snapRoutes8,applyRoutes8,applyLib8,previewSVG8,hook8,renderAll8,renderLib8,openDD8,closeDD8,libApplyId8,LIB_KEY,LIB_CATS,SEEDS8:()=>SEEDS8,openPanel,scoutOpen12,scoutGet12,scoutSet12,scoutParseRows12,scoutCardSVG12,scoutBuildPrintPacket12,scoutExportCardPNG12,SCOUT12,pcPacksGet13,pcImportPack13,pcRemovePack13,pcDetectPack13,pcRunCall13,pcOpenPortrait13,PC13,getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
