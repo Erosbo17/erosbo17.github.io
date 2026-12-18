@@ -514,7 +514,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v13.1-2026-12-18-linework';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v13.2-2026-12-18-power-rb';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -5025,11 +5025,10 @@ function pcSolvePower13(pl,dir,frontName,hStartPos,hEndPos,hasMotion){
     }
   }
 
-  // 7. A (21p Tailback): smooth drop/open step curved upfield RIGHT tracking behind LG's pull
+  // 7. A (21p Tailback): Power = straight DOWNHILL at the playside A-gap (slight playside lean, never a wide path)
   if(A){
-    const a0=[A.x+s*0.7,A.y+0.1];
-    const aPts=pcSampleCubic13(a0,[A.x+s*1.55,A.y+0.2],[bx+s*2.35,6.95],[bx+s*2.65,5.75],10);
-    pcPlRoute13(pl,A,[a0,...aPts],{style:'route',end:'arrow',curved:true,w:0.82});
+    const a0=[A.x+s*0.22,A.y-0.86];
+    pcPlRoute13(pl,A,[a0,[bx+s*0.42,4.25]],{style:'route',end:'arrow',curved:false,w:0.82});
   }
 
   // 8. Q: UC reverse open away (dashed)
