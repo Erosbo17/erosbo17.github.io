@@ -344,7 +344,34 @@ body.fs-dark #stage{background:#24272d}
 .svpick label{display:flex;gap:8px;align-items:flex-start;padding:7px 6px;border-radius:8px;cursor:pointer}
 .svpick label:hover{background:var(--panel2)}
 .svpick small{display:block;color:var(--muted);font-weight:600}
-@media print{#filmPane,#liveRead,#bFilm{display:none!important}#center.film-on #filmSplit{display:flex;flex-direction:column}#filmSplit>#work{flex:1}}
+@media print{#filmPane,#liveRead,#bFilm,#filmPip,#panelTab,#focusExit,#bFocus{display:none!important}#center.film-on #filmSplit{display:flex;flex-direction:column}#filmSplit>#work{flex:1}}
+/* ---- v14: collapse chrome, film picture-in-picture, focus mode ---- */
+#panelTab{display:none;position:fixed;right:0;top:42%;z-index:28;writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid var(--border);border-right:0;border-radius:0 10px 10px 0;background:var(--panel);color:var(--text);font:800 12px/1 inherit;letter-spacing:.08em;padding:14px 7px;cursor:pointer;box-shadow:var(--shadow)}
+body.panel-off #panelTab{display:block}
+body.panel-off main{grid-template-columns:78px minmax(0,1fr)}
+body.panel-off #panel{display:none}
+#pcBar.pc-min{padding:4px 8px}
+#pcBar.pc-min .pc-row,#pcBar.pc-min .pc-ctls,#pcBar.pc-min #pcAmbig{display:none}
+#pcBar .pc-minbtn{margin-left:auto}
+#sheetBox.sheet-min .sb-body{display:none!important}
+#sheetBox.sheet-min .sb-head{min-height:32px}
+#filmPip{position:fixed;z-index:36;width:min(280px,72vw);background:#0b1120;color:#fff;border:1px solid #334155;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.4);overflow:hidden;touch-action:none}
+#filmPip[hidden]{display:none}
+#filmPip .pip-bar{display:flex;align-items:center;gap:4px;padding:4px 6px;background:#111827;cursor:grab;user-select:none}
+#filmPip .pip-bar span{flex:1;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#filmPip .btn{min-height:32px;min-width:32px;padding:0 8px;background:#1e293b;border-color:#334155;color:#fff}
+#filmPip video{display:block;width:100%;height:158px;background:#000;object-fit:contain}
+#focusExit{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:40;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#14532d;color:#fff;font:800 13px/1 inherit;box-shadow:var(--shadow);cursor:pointer}
+#focusExit[hidden]{display:none}
+body.focus-field header,body.focus-field #pcBar,body.focus-field #pageHead,body.focus-field #sheetBox,body.focus-field #panel,body.focus-field #panelTab,body.focus-field #filmPane,body.focus-field #filmPip{display:none!important}
+body.focus-field #center.film-on #filmSplit{flex-direction:column}
+body.focus-field main{grid-template-columns:78px minmax(0,1fr)}
+@media (max-width:899px){
+  body.panel-off main{grid-template-columns:minmax(0,1fr)}
+  body.panel-off #panelTab{display:none}
+  body.focus-field main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  #filmPip video{height:132px}
+}
 
 /* ---------- v12 Scout Cards & Practice Script ---------- */
 .scout-btn{font-weight:700;gap:5px;border-color:var(--accent);color:var(--accentT)}
@@ -543,7 +570,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v14-2026-12-30-power-agap';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v14-2026-12-30-focus';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -557,6 +584,8 @@ body.fs-dark #stage{background:#24272d}
     <button class="btn icon" data-act="undo" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="btn icon" data-act="redo" id="bRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <button class="btn icon" data-act="filmToggle" id="bFilm" title="Film beside the card" aria-label="Film"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 6 3-6 3z" fill="currentColor" stroke="none"/></svg></button>
+    <button class="btn icon" data-act="focusToggle" id="bFocus" title="Focus: full field" aria-label="Focus mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="btn icon hide-m" data-act="panelToggle" id="bPanel" title="Show or hide the side panel" aria-label="Side panel">☰</button>
     <button class="btn hide-m scout-btn" data-act="scoutOpen" id="bScout" title="Scout Cards &amp; Practice Scripts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>Scout</button>
     <button class="btn hide-m" data-act="png" title="Export PNG"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>PNG</button>
     <button class="btn hide-m" data-act="printDlg" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>Print</button>
@@ -589,6 +618,7 @@ body.fs-dark #stage{background:#24272d}
         <button class="btn" type="button" id="filmPrev" title="Previous clip">Prev</button>
         <button class="btn" type="button" id="filmNext" title="Next clip">Next</button>
         <span class="fp-name" id="filmName">No clip loaded</span>
+        <button class="btn" type="button" id="filmMin" title="Minimize film to a floating window">Minimize</button>
         <button class="btn icon" type="button" id="filmHide" title="Hide film" aria-label="Hide film">✕</button>
       </div>
       <div class="fp-empty" id="filmEmpty">Load a clip from this device. The file stays in the browser and is never uploaded.</div>
@@ -620,7 +650,7 @@ body.fs-dark #stage{background:#24272d}
     </div>
     </div>
     <div id="sheetBox">
-      <div class="sb-head"><button class="btn" data-act="sheetToggle" id="sbToggle">Assignments ▾</button><span class="muted" id="sbSum">Auto-filled from your routes. Type to change any line.</span></div>
+      <div class="sb-head"><button class="btn" data-act="sheetToggle" id="sbToggle">Assignments ▾</button><span class="muted" id="sbSum">Auto-filled from your routes. Type to change any line.</span><button class="btn sm" data-act="sheetMin" id="sbMin" title="Hide assignments">Hide</button></div>
       <div class="sb-body">
         <div class="sb-meta">
           <label>Personnel<input type="text" data-meta="personnel" placeholder="e.g. (10) or 11" autocomplete="off" spellcheck="false"></label>
@@ -638,7 +668,7 @@ body.fs-dark #stage{background:#24272d}
     </div>
     </div>
     <aside id="panel">
-      <div class="sheethead"><div class="grab"></div><b id="sheetTitle">Formations</b><button class="btn icon" data-act="closeSheet" aria-label="Close">✕</button></div>
+      <div class="sheethead"><div class="grab"></div><b id="sheetTitle">Formations</b><button class="btn icon" data-act="panelToggle" aria-label="Collapse panel" title="Collapse panel">⟩</button><button class="btn icon" data-act="closeSheet" aria-label="Close">✕</button></div>
       <div class="ptabs">
         <button class="ptab" data-act="panel" data-tab="formations">Formations</button>
         <button class="ptab" data-act="panel" data-tab="routes">Routes</button>
@@ -711,6 +741,10 @@ body.fs-dark #stage{background:#24272d}
         <section class="tab" data-tab="more">
           <div style="margin-bottom:10px"><button class="btn primary" data-act="scoutOpen" style="width:100%">Scout Cards &amp; Practice Scripts</button></div>
           <div style="margin-bottom:10px"><button class="btn" data-act="filmToggle" style="width:100%">Film beside the card</button></div>
+          <div style="margin-bottom:10px"><button class="btn" data-act="focusToggle" style="width:100%">Focus: full field</button></div>
+          <div style="margin-bottom:10px"><button class="btn" data-act="panelToggle" style="width:100%">Show / hide side panel</button></div>
+          <div style="margin-bottom:10px"><button class="btn" data-act="pcMin" style="width:100%">Show / hide play-call bar</button></div>
+          <div style="margin-bottom:10px"><button class="btn" data-act="sheetMin" style="width:100%">Show / hide assignments</button></div>
           <h3>Sheet titles</h3>
           <div class="field" style="display:block"><label>Program / team name (optional)</label><input type="text" id="progIn" placeholder="Leave blank, or e.g. Eagles Football" autocomplete="off" spellcheck="false"></div>
           <div id="titleList"></div>
@@ -774,6 +808,11 @@ body.fs-dark #stage{background:#24272d}
 </div>
 <div id="modal" class="modal-wrap" hidden><div class="modal" role="dialog" aria-modal="true"><div class="mhead"><b id="mTitle"></b><button class="btn icon" data-act="closeModal" aria-label="Close">✕</button></div><div class="mbody" id="mBody"></div></div></div>
 <div id="liveRead" hidden></div>
+<button type="button" id="panelTab" title="Show side panel">Panel</button>
+<button type="button" id="focusExit" hidden>Exit focus</button>
+<div id="filmPip" hidden>
+  <div class="pip-bar" id="filmPipBar"><span>Film</span><button class="btn" type="button" id="filmPipPlay">Play</button><button class="btn" type="button" id="filmPipExp" title="Expand film">Expand</button><button class="btn icon" type="button" id="filmPipClose" aria-label="Close film">✕</button></div>
+</div>
 <div id="toast"></div>
 <div id="print-root"></div>
 <script>
@@ -2040,7 +2079,7 @@ document.addEventListener('keydown',e=>{
   if(mod)return;
   switch(e.key){
     case'Delete':case'Backspace':e.preventDefault();deleteSel();break;
-    case'Escape':if(S.ui.draft){S.ui.draft=null;renderCtx();render()}else if($('#panel').classList.contains('open'))closeSheet();else setSel(null);break;
+    case'Escape':if(document.body.classList.contains('focus-field')){focusSet14(false)}else if(S.ui.draft){S.ui.draft=null;renderCtx();render()}else if($('#panel').classList.contains('open'))closeSheet();else setSel(null);break;
     case'Enter':if(S.ui.draft)finishDraft();break;
     default:{const t={v:'select',r:'route',t:'text',z:'zone',b:'block'}[k];if(t)setTool(t)}
   }
@@ -6049,12 +6088,50 @@ function filmShowClip14(){
   if(nm)nm.textContent=(FILM14.i+1)+' / '+FILM14.clips.length+' · '+c.name;
   const pb=$('#filmPlay');if(pb)pb.textContent=v&&!v.paused?'Pause':'Play';
 }
-function filmSet14(on){
-  FILM14.on=!!on;const c=$('#center'),p=$('#filmPane'),b=$('#bFilm');
-  if(c)c.classList.toggle('film-on',FILM14.on);if(p)p.hidden=!FILM14.on;if(b)b.classList.toggle('on',FILM14.on);
+function filmPlaceVid14(where){
+  const v=$('#filmVid'),pane=$('#filmPane'),pip=$('#filmPip');if(!v)return;
+  if(where==='pip'&&pip){pip.appendChild(v);v.hidden=!FILM14.clips.length}
+  else if(pane){const ctl=pane.querySelector('.fp-ctl');pane.insertBefore(v,ctl||null)}
+}
+function filmPipPos14(){
+  const pip=$('#filmPip');if(!pip)return;
+  const x=S.settings.filmPipX,y=S.settings.filmPipY;
+  pip.style.left=(x!=null?x:Math.max(8,innerWidth-300))+'px';
+  pip.style.top=(y!=null?y:Math.max(8,innerHeight-240))+'px';
+  pip.style.right='auto';
+}
+function filmSet14(on,mode){
+  const next=on?(mode||'docked'):'off';
+  FILM14.on=next!=='off';FILM14.mode=next;
+  const c=$('#center'),p=$('#filmPane'),b=$('#bFilm'),pip=$('#filmPip');
+  const dock=next==='docked',mini=next==='pip';
+  if(c)c.classList.toggle('film-on',dock);
+  if(p)p.hidden=!dock;
+  if(pip)pip.hidden=!mini;
+  if(b)b.classList.toggle('on',FILM14.on);
+  if(mini){filmPlaceVid14('pip');filmPipPos14()}
+  else filmPlaceVid14('pane');
   if(!FILM14.on){const v=$('#filmVid');if(v)v.pause()}
   else filmShowClip14();
-  S.settings.filmOn=FILM14.on;saveSettings();setTimeout(()=>{layoutDock();render()},40);
+  const pp=$('#filmPipPlay'),v=$('#filmVid');if(pp&&v)pp.textContent=v.paused?'Play':'Pause';
+  S.settings.filmOn=FILM14.on;S.settings.filmMode=next;saveSettings();
+  setTimeout(()=>{layoutDock();render()},40);
+}
+function chromeApply14(){
+  document.body.classList.toggle('panel-off',!!S.settings.panelOff&&!isMobile());
+  const bar=$('#pcBar');if(bar)bar.classList.toggle('pc-min',!!S.settings.pcMin);
+  const box=$('#sheetBox');if(box)box.classList.toggle('sheet-min',!!S.settings.sheetMin);
+  const mb=$('#sbMin');if(mb)mb.textContent=S.settings.sheetMin?'Show':'Hide';
+  const pb=$('#bPanel');if(pb)pb.classList.toggle('on',!S.settings.panelOff);
+  const pcb=$('#pcMinBtn');if(pcb)pcb.textContent=S.settings.pcMin?'Play call':'Hide';
+  setTimeout(()=>{layoutDock();render()},30);
+}
+function focusSet14(on){
+  S.settings.focus=!!on;document.body.classList.toggle('focus-field',!!on);
+  const ex=$('#focusExit');if(ex)ex.hidden=!on;
+  const fb=$('#bFocus');if(fb)fb.classList.toggle('on',!!on);
+  if(on){closeSheet();closeDD8()}
+  saveSettings();setTimeout(()=>{layoutDock();render()},40);
 }
 function filmAddFiles14(files){
   [...files||[]].forEach(f=>{if(!f||!(f.type||'').startsWith('video/')&&!/\.(mp4|mov|m4v|webm|ogg)$/i.test(f.name||''))return;FILM14.clips.push({name:f.name||'Clip',url:URL.createObjectURL(f)})});
@@ -6069,6 +6146,26 @@ function pd14Mount(){
   const load=$('#filmLoad'),file=$('#filmFile'),v=$('#filmVid');
   if(load&&file){load.onclick=()=>file.click();file.onchange=()=>{filmAddFiles14(file.files);file.value=''}}
   if($('#filmHide'))$('#filmHide').onclick=()=>filmSet14(false);
+  if($('#filmMin'))$('#filmMin').onclick=()=>filmSet14(true,'pip');
+  if($('#filmPipExp'))$('#filmPipExp').onclick=()=>filmSet14(true,'docked');
+  if($('#filmPipClose'))$('#filmPipClose').onclick=()=>filmSet14(false);
+  if($('#filmPipPlay'))$('#filmPipPlay').onclick=()=>{const v=$('#filmVid');if(!v||!v.src)return;if(v.paused)v.play().catch(()=>{});else v.pause();$('#filmPipPlay').textContent=v.paused?'Play':'Pause'};
+  const pip=$('#filmPip'),bar=$('#filmPipBar');
+  if(pip&&bar){let drag=null;
+    bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,l:pip.offsetLeft,t:pip.offsetTop};bar.setPointerCapture(e.pointerId)});
+    bar.addEventListener('pointermove',e=>{if(!drag)return;const l=clamp(drag.l+e.clientX-drag.x,4,innerWidth-pip.offsetWidth-4),t=clamp(drag.t+e.clientY-drag.y,4,innerHeight-pip.offsetHeight-4);pip.style.left=l+'px';pip.style.top=t+'px'});
+    const end=()=>{if(!drag)return;drag=null;S.settings.filmPipX=pip.offsetLeft;S.settings.filmPipY=pip.offsetTop;saveSettings()};
+    bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  }
+  if($('#panelTab'))$('#panelTab').onclick=()=>{S.settings.panelOff=false;saveSettings();chromeApply14();if(isMobile())toggleSheet(S.ui.tab||'formations')};
+  if($('#focusExit'))$('#focusExit').onclick=()=>focusSet14(false);
+  A.focusToggle=()=>focusSet14(!document.body.classList.contains('focus-field'));
+  A.panelToggle=()=>{if(isMobile()){const pn=$('#panel');if(pn.classList.contains('open'))closeSheet();else toggleSheet(S.ui.tab||'formations');return}S.settings.panelOff=!S.settings.panelOff;saveSettings();chromeApply14()};
+  A.sheetMin=()=>{S.settings.sheetMin=!S.settings.sheetMin;saveSettings();chromeApply14()};
+  A.pcMin=()=>{S.settings.pcMin=!S.settings.pcMin;saveSettings();chromeApply14()};
+  const pc=$('#pcBar');
+  if(pc&&!$('#pcMinBtn')){const b=document.createElement('button');b.type='button';b.id='pcMinBtn';b.className='pc-btn pc-minbtn';b.textContent='Hide';b.title='Hide play-call bar';b.onclick=()=>{S.settings.pcMin=!S.settings.pcMin;saveSettings();chromeApply14();b.textContent=S.settings.pcMin?'Play call':'Hide'};pc.appendChild(b);if(S.settings.pcMin)b.textContent='Play call'}
+  const _op=openPanel;openPanel=function(tab){if(S.settings.panelOff&&!isMobile()){S.settings.panelOff=false;saveSettings();chromeApply14()}return _op(tab)};
   if($('#filmPrev'))$('#filmPrev').onclick=()=>{if(!FILM14.clips.length)return;FILM14.i=(FILM14.i-1+FILM14.clips.length)%FILM14.clips.length;filmShowClip14()};
   if($('#filmNext'))$('#filmNext').onclick=()=>{if(!FILM14.clips.length)return;FILM14.i=(FILM14.i+1)%FILM14.clips.length;filmShowClip14()};
   if($('#filmPlay')&&v)$('#filmPlay').onclick=()=>{if(!v.src)return;if(v.paused)v.play().catch(()=>{});else v.pause();$('#filmPlay').textContent=v.paused?'Play':'Pause'};
@@ -6076,8 +6173,11 @@ function pd14Mount(){
   if($('#filmStepB'))$('#filmStepB').onclick=()=>filmStep14(-1);
   if($('#filmStepF'))$('#filmStepF').onclick=()=>filmStep14(1);
   if($('#filmRate')&&v)$('#filmRate').onchange=()=>{v.playbackRate=+$('#filmRate').value||1};
-  A.filmToggle=()=>filmSet14(!FILM14.on);
-  if(S.settings.filmOn)filmSet14(true);
+  A.filmToggle=()=>{if(FILM14.mode==='pip')filmSet14(true,'docked');else filmSet14(!FILM14.on,'docked')};
+  chromeApply14();
+  if(S.settings.focus)focusSet14(true);
+  const fm=S.settings.filmMode|| (S.settings.filmOn?'docked':'off');
+  if(fm==='pip'||fm==='docked')filmSet14(true,fm);
   const hud=$('#liveRead');let ptr={x:0,y:0,touch:false};
   const hide=()=>{if(hud)hud.hidden=true};
   const show=(e)=>{
@@ -6098,6 +6198,7 @@ function pd14Mount(){
   svg.addEventListener('pointerup',hide,true);svg.addEventListener('pointercancel',hide,true);
   const _fd=finishDraft;finishDraft=function(silent){hide();return _fd(silent)};
 }
+{const _r14=render;render=function(){_r14();document.body.classList.toggle('panel-off',!!S.settings.panelOff&&!isMobile());document.body.classList.toggle('focus-field',!!S.settings.focus)}}
 {const _b14=boot;boot=function(){_b14();try{pd14Mount()}catch(e){console.warn('pd14',e)}}}
 
 boot();
