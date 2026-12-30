@@ -346,10 +346,17 @@ body.fs-dark #stage{background:#24272d}
 .svpick small{display:block;color:var(--muted);font-weight:600}
 @media print{#filmPane,#liveRead,#bFilm,#filmPip,#panelTab,#focusExit,#bFocus{display:none!important}#center.film-on #filmSplit{display:flex;flex-direction:column}#filmSplit>#work{flex:1}}
 /* ---- v14: collapse chrome, film picture-in-picture, focus mode ---- */
-#panelTab{display:none;position:fixed;right:0;top:42%;z-index:28;writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid var(--border);border-right:0;border-radius:0 10px 10px 0;background:var(--panel);color:var(--text);font:800 12px/1 inherit;letter-spacing:.08em;padding:14px 7px;cursor:pointer;box-shadow:var(--shadow)}
-body.panel-off #panelTab{display:block}
-body.panel-off main{grid-template-columns:78px minmax(0,1fr)}
+#panelTab{display:none!important}
+#toolStrip{display:none;flex-direction:column;gap:3px;padding:6px 4px;background:var(--panel);border-left:1px solid var(--border);overflow:auto;min-height:0}
+#toolStrip .ts{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:650 9.5px/1.05 inherit;cursor:pointer;padding:3px 2px}
+#toolStrip .ts:hover{background:var(--panel2)}
+#toolStrip .ts.on{background:var(--accent2);color:var(--accentT);border-color:var(--accent)}
+#toolStrip .ts svg{display:block}
+#toolStrip .ts-exp{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800}
+body.panel-off #toolStrip,body.focus-field #toolStrip{display:flex}
+body.panel-off main{grid-template-columns:minmax(0,1fr) 56px}
 body.panel-off #panel{display:none}
+body.panel-off #tools{display:none}
 #pcBar.pc-min{padding:4px 8px}
 #pcBar.pc-min .pc-row,#pcBar.pc-min .pc-ctls,#pcBar.pc-min #pcAmbig{display:none}
 #pcBar .pc-minbtn{margin-left:auto}
@@ -363,13 +370,18 @@ body.panel-off #panel{display:none}
 #filmPip video{display:block;width:100%;height:158px;background:#000;object-fit:contain}
 #focusExit{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:40;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#14532d;color:#fff;font:800 13px/1 inherit;box-shadow:var(--shadow);cursor:pointer}
 #focusExit[hidden]{display:none}
-body.focus-field header,body.focus-field #pcBar,body.focus-field #pageHead,body.focus-field #sheetBox,body.focus-field #panel,body.focus-field #panelTab,body.focus-field #filmPane,body.focus-field #filmPip{display:none!important}
+body.focus-field header,body.focus-field #pcBar,body.focus-field #pageHead,body.focus-field #sheetBox,body.focus-field #panel,body.focus-field #panelTab,body.focus-field #filmPane,body.focus-field #filmPip,body.focus-field #tools{display:none!important}
 body.focus-field #center.film-on #filmSplit{flex-direction:column}
-body.focus-field main{grid-template-columns:78px minmax(0,1fr)}
+body.focus-field main{grid-template-columns:minmax(0,1fr) 56px}
+body.focus-field #tools{display:none!important}
+body.focus-field #focusExit{right:68px}
 @media (max-width:899px){
-  body.panel-off main{grid-template-columns:minmax(0,1fr)}
-  body.panel-off #panelTab{display:none}
-  body.focus-field main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  body.panel-off main,body.focus-field main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  body.panel-off #tools,body.focus-field #tools{display:none!important}
+  body.panel-off #center,body.focus-field #center{order:1}
+  body.panel-off #toolStrip,body.focus-field #toolStrip{order:3;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;overflow-x:auto;border-left:0;border-top:1px solid var(--border);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));gap:2px;max-height:68px}
+  body.panel-off #toolStrip .ts,body.focus-field #toolStrip .ts{flex:0 0 52px;min-height:52px;max-height:56px}
+  body.focus-field #focusExit{right:max(8px,env(safe-area-inset-right))}
   #filmPip video{height:132px}
 }
 
@@ -570,7 +582,7 @@ body.focus-field main{grid-template-columns:78px minmax(0,1fr)}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v14-2026-12-30-focus';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v14-2026-12-30-toolstrip';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -667,6 +679,7 @@ body.focus-field main{grid-template-columns:78px minmax(0,1fr)}
       </div>
     </div>
     </div>
+    <aside id="toolStrip" aria-label="Drawing tools"></aside>
     <aside id="panel">
       <div class="sheethead"><div class="grab"></div><b id="sheetTitle">Formations</b><button class="btn icon" data-act="panelToggle" aria-label="Collapse panel" title="Collapse panel">⟩</button><button class="btn icon" data-act="closeSheet" aria-label="Close">✕</button></div>
       <div class="ptabs">
@@ -6160,12 +6173,17 @@ function pd14Mount(){
   if($('#panelTab'))$('#panelTab').onclick=()=>{S.settings.panelOff=false;saveSettings();chromeApply14();if(isMobile())toggleSheet(S.ui.tab||'formations')};
   if($('#focusExit'))$('#focusExit').onclick=()=>focusSet14(false);
   A.focusToggle=()=>focusSet14(!document.body.classList.contains('focus-field'));
-  A.panelToggle=()=>{if(isMobile()){const pn=$('#panel');if(pn.classList.contains('open'))closeSheet();else toggleSheet(S.ui.tab||'formations');return}S.settings.panelOff=!S.settings.panelOff;saveSettings();chromeApply14()};
+  A.panelToggle=()=>{if(isMobile()){const pn=$('#panel');if(pn.classList.contains('open')){closeSheet();S.settings.panelOff=true}else{S.settings.panelOff=false;toggleSheet('library')}saveSettings();render();return}S.settings.panelOff=!S.settings.panelOff;saveSettings();chromeApply14()};
+  A.tsLine= (d,el)=>applyLineKind14(el.dataset.line||'solid');
+  A.tsDbl=()=>{const s=S.ui.sel,r=s&&s.k==='route'&&S.play.routes.find(q=>q.id===s.id);if(!r||!r.tgt){setTool('block');toast('Tap a block on a defender, then Double team');return}S.ui.frow='dbl';renderFloat();toast('Pick the teammate who joins the double team')};
+  A.tsCombo=()=>{const s=S.ui.sel,r=s&&s.k==='route'&&S.play.routes.find(q=>q.id===s.id);if(!r||!r.tgt){toast('Select a double-team block, then Combo');return}S.ui.frow='combo';renderFloat();toast('Pick the backer to climb to')};
+  A.tsPull=()=>{const s=S.ui.sel,r=s&&s.k==='route'&&S.play.routes.find(q=>q.id===s.id);if(r&&isBlockR(r)){ftbAct4('btype',{dataset:{v:'pull'}},r);tidyRun(S.play);commit();render();toast('Pull');return}setTool('block');if(typeof bmState==='function'){const bm=bmState();bm.pull=true}toast('Tap the puller, then the man he kicks or wraps')};
+  A.tsColor=()=>{const o=selObj();if(!o){toast('Select a route, player, label, or zone first');return}const cur=o.color||'';const i=PAL.indexOf(cur);const next=PAL[(i+1)%PAL.length];o.color=next;if(S.ui.sel.k==='pl')o.hl=true;commit();renderCtx();render();toast('Color')};
   A.sheetMin=()=>{S.settings.sheetMin=!S.settings.sheetMin;saveSettings();chromeApply14()};
   A.pcMin=()=>{S.settings.pcMin=!S.settings.pcMin;saveSettings();chromeApply14()};
   const pc=$('#pcBar');
   if(pc&&!$('#pcMinBtn')){const b=document.createElement('button');b.type='button';b.id='pcMinBtn';b.className='pc-btn pc-minbtn';b.textContent='Hide';b.title='Hide play-call bar';b.onclick=()=>{S.settings.pcMin=!S.settings.pcMin;saveSettings();chromeApply14();b.textContent=S.settings.pcMin?'Play call':'Hide'};pc.appendChild(b);if(S.settings.pcMin)b.textContent='Play call'}
-  const _op=openPanel;openPanel=function(tab){if(S.settings.panelOff&&!isMobile()){S.settings.panelOff=false;saveSettings();chromeApply14()}return _op(tab)};
+  const _op=openPanel;openPanel=function(tab){if(S.settings.panelOff){S.settings.panelOff=false;saveSettings();chromeApply14()}return _op(tab)};
   if($('#filmPrev'))$('#filmPrev').onclick=()=>{if(!FILM14.clips.length)return;FILM14.i=(FILM14.i-1+FILM14.clips.length)%FILM14.clips.length;filmShowClip14()};
   if($('#filmNext'))$('#filmNext').onclick=()=>{if(!FILM14.clips.length)return;FILM14.i=(FILM14.i+1)%FILM14.clips.length;filmShowClip14()};
   if($('#filmPlay')&&v)$('#filmPlay').onclick=()=>{if(!v.src)return;if(v.paused)v.play().catch(()=>{});else v.pause();$('#filmPlay').textContent=v.paused?'Play':'Pause'};
@@ -6174,6 +6192,8 @@ function pd14Mount(){
   if($('#filmStepF'))$('#filmStepF').onclick=()=>filmStep14(1);
   if($('#filmRate')&&v)$('#filmRate').onchange=()=>{v.playbackRate=+$('#filmRate').value||1};
   A.filmToggle=()=>{if(FILM14.mode==='pip')filmSet14(true,'docked');else filmSet14(!FILM14.on,'docked')};
+  toolStripMount14();
+  if(isMobile()&&S.settings.panelOff==null)S.settings.panelOff=true;
   chromeApply14();
   if(S.settings.focus)focusSet14(true);
   const fm=S.settings.filmMode|| (S.settings.filmOn?'docked':'off');
@@ -6198,7 +6218,54 @@ function pd14Mount(){
   svg.addEventListener('pointerup',hide,true);svg.addEventListener('pointercancel',hide,true);
   const _fd=finishDraft;finishDraft=function(silent){hide();return _fd(silent)};
 }
-{const _r14=render;render=function(){_r14();document.body.classList.toggle('panel-off',!!S.settings.panelOff&&!isMobile());document.body.classList.toggle('focus-field',!!S.settings.focus)}}
+function toolStripSync14(){
+  const el=$('#toolStrip');if(!el)return;
+  const kind=S.ui.lineKind|| (S.ui.style==='block'?'block':S.ui.style==='motion'?'motion':S.ui.style==='option'?'dash':'solid');
+  el.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===kind||(b.dataset.kind==='route'&&S.ui.tool==='route'&&!b.dataset.line)));
+  el.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',S.ui.tool===b.dataset.tool));
+}
+function toolStripMount14(){
+  const el=$('#toolStrip');if(!el||el.dataset.ready)return;el.dataset.ready='1';
+  const ic={
+    solid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18 16 6"/><path d="m13 5 5 1-1 5"/></svg>',
+    dash:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2.4"><path d="M4 18 18 6"/></svg>',
+    dot:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.2 3.4"><path d="M4 18 18 6"/></svg>',
+    motion:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16 7 8l4 8 4-8 4 8"/></svg>',
+    block:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h14"/><path d="M18 6v12"/></svg>',
+    dbl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20 10.5 9M19 20 13.5 9M8 7.5h8"/></svg>',
+    combo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 21 10 13M17 21l-5-8M8.5 11.5h6"/><path d="M13 12 17 5"/></svg>',
+    pull:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 18c4 0 5-8 9-8h5"/><path d="m16 6 4 4-4 4"/></svg>',
+    text:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>',
+    zone:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg>',
+    color:'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#ef4444"/><circle cx="12" cy="12" r="4" fill="#3b82f6"/></svg>',
+    del:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>',
+    undo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    redo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>',
+    sel:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>'
+  };
+  const btn=(act,title,svg,extra)=>`<button type="button" class="ts" data-act="${act}" title="${title}" aria-label="${title}" ${extra||''}>${svg}<span>${title.split(' ')[0]}</span></button>`;
+  el.innerHTML=`<button type="button" class="ts ts-exp" data-act="panelToggle" title="Expand library panel" aria-label="Expand library panel">‹<span>Library</span></button>`+
+    btn('tool','Select',ic.sel,'data-tool="select"')+
+    btn('tsLine','Solid route',ic.solid,'data-kind="solid" data-line="solid"')+
+    btn('tsLine','Dashed option',ic.dash,'data-kind="dash" data-line="dash"')+
+    btn('tsLine','Dotted route',ic.dot,'data-kind="dot" data-line="dot"')+
+    btn('tsLine','Motion line',ic.motion,'data-kind="motion" data-line="motion"')+
+    btn('tsLine','Block T-end',ic.block,'data-kind="block" data-line="block"')+
+    btn('tsDbl','Double team',ic.dbl)+btn('tsCombo','Combo climb',ic.combo)+btn('tsPull','Pull block',ic.pull)+
+    btn('tool','Text label',ic.text,'data-tool="text"')+btn('tool','Coverage zone',ic.zone,'data-tool="zone"')+
+    btn('tsColor','Color',ic.color)+btn('del','Delete selected',ic.del)+btn('undo','Undo',ic.undo)+btn('redo','Redo',ic.redo);
+}
+function applyLineKind14(kind){
+  S.ui.lineKind=kind;
+  const style=kind==='dash'?'option':kind==='motion'?'motion':kind==='block'?'block':'route';
+  S.ui.style=style;markTool(kind==='block'?'block':'route');
+  const o=selObj();
+  if(S.ui.draft){S.ui.draft.style=style;S.ui.draft.curved=style==='block'?false:S.ui.curved}
+  else if(o&&S.ui.sel&&S.ui.sel.k==='route'){setLineType(o,kind==='solid'?'solid':kind==='dash'?'dash':kind==='dot'?'dot':kind);commit()}
+  renderCtx();render();toolStripSync14();
+}
+{const _fd14=finishDraft;finishDraft=function(silent){const kind=S.ui.lineKind;_fd14(silent);if(kind==='dot'&&S.ui.sel&&S.ui.sel.k==='route'){const r=S.play.routes.find(q=>q.id===S.ui.sel.id);if(r){setLineType(r,'dot');commit();render()}}}}
+{const _r14=render;render=function(){_r14();const strip=!!S.settings.panelOff||!!S.settings.focus||(isMobile()&&!$('#panel').classList.contains('open'));document.body.classList.toggle('panel-off',strip&&!S.settings.focus);document.body.classList.toggle('focus-field',!!S.settings.focus);toolStripSync14()}}
 {const _b14=boot;boot=function(){_b14();try{pd14Mount()}catch(e){console.warn('pd14',e)}}}
 
 boot();
