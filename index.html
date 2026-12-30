@@ -543,7 +543,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v14-2026-12-30-film-block-save';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v14-2026-12-30-power-agap';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -5841,12 +5841,97 @@ function applyBlkAsg14(play,data){
   });
   try{tidyRun(play)}catch(_){}syncTgt(play);if(data.concept)play.concept=data.concept;return true;
 }
+function tightenOL14(play){
+  const ol=play.players.filter(p=>p.team==='O'&&OL.has(p.label)).sort((a,b)=>a.x-b.x);
+  if(ol.length<5)return;
+  const xs=[-3.1,-1.55,0,1.55,3.1],mid=ol.length===5?ol:ol.slice(Math.floor((ol.length-5)/2),Math.floor((ol.length-5)/2)+5);
+  mid.forEach((p,i)=>{p.x=f(clampX(play.ball+xs[i]));if(p.label==='C'||i===2)p.shape=p.shape||'square'});
+}
+function heelY14(play){const ol=play.players.filter(p=>p.team==='O'&&OL.has(p.label));return(ol.length?Math.max(...ol.map(p=>p.y)):1)+0.58}
+function heelPullPts14(play,p,dir,rtX){
+  const heel=heelY14(play),s=dir,rt=rtX!=null?rtX:p.x+s*4;
+  const p0=[p.x,p.y+0.52],pFlat1=[p.x+s*0.55,heel],pFlat2=[rt+s*0.15,heel],pUp=[rt+s*0.95,0.2];
+  const turn1=pcSampleCubic13(p0,[p.x,heel-0.05],[p.x+s*0.2,heel],pFlat1,5);
+  const turn2=pcSampleCubic13(pFlat2,[rt+s*0.8,heel],[rt+s*0.88,1.15],pUp,8);
+  return[p0,...turn1,pFlat2,...turn2];
+}
+function jKickPts14(play,fb,dir){
+  const bx=play.ball,s=dir,origin=[fb.x,fb.y];
+  const jStart=[origin[0]+s*0.62,origin[1]-0.58],jPre=[bx+s*3.85,Math.min(origin[1]-0.4,2.65)],jPost=[bx+s*4.6,0.55];
+  const jBend=pcSampleCubic13(jPre,[bx+s*4.32,2.05],[bx+s*4.52,1.35],jPost,8);
+  return[jStart,jPre,...jBend];
+}
+function tightPulls14(play){
+  const heel=heelY14(play);
+  play.routes.forEach(r=>{
+    if(!PULLT.has(r.btype)&&r.btype!=='lead')return;
+    const p=findIn(play,r.pid);if(!p)return;
+    const a=routeAbs(play,r);if(!a||a.length<2)return;
+    let changed=false;
+    const pts=a.map((q,i)=>{if(i===0||i===a.length-1)return q;if(q[1]>heel+0.2){changed=true;return[q[0],heel,...q.slice(2)]}return q});
+    if(!changed)return;
+    const A=pts[0];r.ox=f(A[0]-p.x);r.oy=f(A[1]-p.y);
+    r.pts=pts.slice(1).map(q=>[f(q[0]-A[0]),f(q[1]-A[1]),...q.slice(2)]);
+  });
+}
+function applyBlkGap14(play,dir,kind){
+  dir=dir||1;play.rdir=dir;play.category='Run';
+  tightenOL14(play);
+  try{if(play.players.some(p=>p.team==='D'))autoAlign8(play,{force:true})}catch(_){}
+  const K=runCtx(play,dir);if(!K.C){toast('Load an offense with an O-line first');return false}
+  const bx=play.ball,s=dir,ps=K.ps,bs=K.bs;
+  const PSG=ps[0],PST=ps[1]||ps[ps.length-1],BSG=bs[0],BST=bs[1]||bs[bs.length-1];
+  const TE=K.tes.find(t=>(t.x-bx)*s>0)||K.tes[0]||null;
+  const FB=K.fb,RB=K.tb,QB=K.qb;
+  play.players.filter(p=>p.team==='O').forEach(p=>clearRoutesOf(play,p));
+  const DL=play.players.filter(p=>p.team==='D'&&p.y>=-2.8);
+  const LB=play.players.filter(p=>p.team==='D'&&p.y<-2.8&&p.y>=-7.5);
+  const psDL=DL.filter(q=>(q.x-bx)*s>0.4).sort((a,b)=>(a.x-b.x)*s);
+  const three=psDL.find(q=>(q.x-bx)*s<3.6)||psDL[0]||null;
+  const nose=DL.filter(q=>(q.x-bx)*s<=0.6).sort((a,b)=>Math.abs(a.x-bx)-Math.abs(b.x-bx))[0]||null;
+  const emol=DL.filter(q=>(q.x-bx)*s>3.2).sort((a,b)=>(b.x-a.x)*s)[0]||psDL[psDL.length-1]||null;
+  const psLB=LB.filter(q=>(q.x-bx)*s>1.2).sort((a,b)=>(a.x-b.x)*s)[0]||LB.slice().sort((a,b)=>Math.abs(a.x-(bx+s*4))-Math.abs(b.x-(bx+s*4)))[0]||null;
+  const bsLB=LB.filter(q=>(q.x-bx)*s<-0.4).sort((a,b)=>Math.abs(a.x-bx)-Math.abs(b.x-bx))[0]||null;
+  const mike=LB.slice().sort((a,b)=>Math.abs(a.x-bx)-Math.abs(b.x-bx))[0]||null;
+  if(PSG&&PST&&three)makeDouble(play,K,PSG,PST,three,bsLB||mike,PSG,['down','down']);
+  else{if(PSG&&three)blk(play,PSG,three,'down');if(PST&&emol)blk(play,PST,emol,'down')}
+  if(K.C&&nose)blk(play,K.C,nose,'back',{sh:-s});
+  else if(K.C)freeBlk(play,K.C,[[-s*0.9,-1.0]],'back');
+  if(BST)freeBlk(play,BST,[[-s*0.15,0.52],[-s*0.15,1.58]],'hinge');
+  if(TE&&mike)blk(play,TE,mike,'down',{path:[[TE.x-s*0.4,TE.y-0.55]]});
+  const pullTo=(g,tgt,type)=>{
+    if(!g)return;
+    const path=heelPullPts14(play,g,s,PST?PST.x:bx+s*3.1);
+    if(tgt)blk(play,g,tgt,type,{path,sh:-s});
+    else freeBlk(play,g,path.map(q=>[f(q[0]-g.x),f(q[1]-g.y)]).concat([[f(s*4.2),-1.2]]),type);
+  };
+  if(kind==='counter'){
+    pullTo(BSG,emol,'kick');
+    if(BST&&psLB){const path=heelPullPts14(play,BST,s,PST?PST.x:bx+s*3.1);blk(play,BST,psLB,'wrap',{path,sh:-s})}
+    if(RB){const r=mkRoute(RB.id,[[f(-s*1.0),-0.35],[f(bx+s*2.3-RB.x),f(2.6-RB.y)],[f(bx+s*2.5-RB.x),f(-1.1-RB.y)]],'route',false);r.name='Counter';play.routes.push(r)}
+  }else{
+    if(FB&&emol){const path=jKickPts14(play,FB,s);blk(play,FB,emol,'kick',{path,sh:-s})}
+    if(FB)pullTo(BSG,psLB,'wrap');
+    else pullTo(BSG,emol||psLB,'kick');
+    if(RB){
+      const a0=[RB.x+s*0.22,RB.y-0.86],aim=[bx+s*0.85,-1.15];
+      const r=mkRoute(RB.id,[[f(a0[0]-RB.x),f(a0[1]-RB.y)],[f(aim[0]-RB.x),f(aim[1]-RB.y)]],'route',false);
+      r.name='Power — A-gap';r.end='arrow';play.routes.push(r);
+    }
+  }
+  if(QB&&RB){const rr=play.routes.find(q=>q.pid===RB.id);qbPath(play,K,QB,kind==='counter'?'rev':'open',rr?meshPt(play,rr,QB):null)}
+  stalkWRs(play,K);
+  play.concept=(kind==='counter'?'Counter GT':'Power')+' '+(s>0?'Right':'Left');
+  play.protection='';syncTgt(play);
+  return true;
+}
 function applyBlkConcept14(play,it){
   const d=it.data||it;if(!play.players.some(p=>p.team==='O')){toast('Load an offense first');return false}
   if(d.prot||d.scheme){const P={scheme:d.scheme,dir:d.dir||'S',rb:d.rb||'check'};if(d.te)P.te=1;if(d.sl)P.sl=1;const ok=applyProt8(play,{...P,name:it.name});if(ok)play.concept=it.name||play.concept;return ok}
   if(d.runc){
     const I=offInfo8(play),dir=d.dir==='L'?-1:d.dir==='R'?1:d.dir==='W'?-I.front:I.front;
-    const ok=applyRun(play,d.runc,dir,d.gkick?{gkick:true}:{});if(ok){try{tidyRun(play)}catch(_){}play.concept=it.name||RUNC[d.runc]||play.concept;play.category='Run'}
+    if(d.runc==='power'||d.runc==='counter'){const ok=applyBlkGap14(play,dir,d.runc);if(ok)play.concept=it.name||play.concept;return ok}
+    const ok=applyRun(play,d.runc,dir,d.gkick?{gkick:true}:{});if(ok){try{tidyRun(play)}catch(_){}try{tightPulls14(play)}catch(_){}play.concept=it.name||RUNC[d.runc]||play.concept;play.category='Run'}
     return ok;
   }
   if(d.asg){const ok=applyBlkAsg14(play,d);if(ok){play.concept=it.name||play.concept;play.category=play.category==='Pass'?'Pass':'Run'}return ok}
